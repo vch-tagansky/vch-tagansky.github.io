@@ -34,7 +34,7 @@ const callbackParams = new URLSearchParams(location.search);
 const fragmentParams = new URLSearchParams(location.hash.slice(1));
 const callbackError = callbackParams.get('error_description') || fragmentParams.get('error_description') || callbackParams.get('error') || fragmentParams.get('error');
 const callbackCode = callbackParams.get('code');
-const siteUrl = 'https://arinainnosense.github.io/VCH-Tagansky/';
+const siteUrl = new URL(location.pathname, location.origin).href;
 async function start(){if(!PUBLIC_KEY.startsWith('sb_publishable_')&&!PUBLIC_KEY.startsWith('eyJ')){notice('Настройка: вставьте публичный ключ Supabase в index.html.');$('signin').disabled=true;return;}if(!window.supabase){notice('Не удалось загрузить библиотеку Supabase.');return;}db=window.supabase.createClient(URL_SUPABASE,PUBLIC_KEY,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:false}});
 $('signin').onclick=login;$('sync').onclick=login;$('logout').onclick=logout;$('exit').onclick=logout;$('staticForm').onsubmit=save;
 if(callbackError){history.replaceState(null,'',siteUrl);notice('Ошибка авторизации Discord/Supabase: '+callbackError);return;}
