@@ -184,7 +184,7 @@ function field(form,label,name,value='',kind='input'){const l=el('label',label),
 function unitSelect(form,label,name,value='',allowAll=false){const n=field(form,label,name,'','select');if(allowAll)n.add(new Option('Командование / общее',''));for(const d of departments)n.add(new Option(d.name,d.code));n.value=value;return n;}
 function submitForm(form,fn){const b=el('button','Сохранить','gold');b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await fn();}catch(err){$('pageMsg').textContent=err.message;}finally{b.disabled=false;}};}
 async function initPortal(){try{portalOwner=await rpc('vch_portal_owner');updateAdminBadge();trainingStaff=await rpc('vch_training_staff');siteContentStaff=await rpc('vch_site_content_staff');staticReviewer=await checkStaticReviewer();if(!await rpc('vch_portal_member'))return;departments=await query(db.from('vch_departments').select('*').order('code'));unitRoles=await query(db.from('vch_unit_roles').select('*'));portalReady=true;const nav=$('nav');nav.replaceChildren();nav.hidden=false;const add=(key,label)=>{const b=portalButton(label,()=>showPage(key));b.dataset.page=key;nav.append(b);};nav.append(el('small','ОСНОВНОЕ'));add('home','Главная');add('leaders','Руководство');nav.append(el('small','ПОДРАЗДЕЛЕНИЯ'));for(const d of departments){add(d.code,d.name);const unitButton=nav.lastElementChild;unitButton.classList.add('unit-nav');unitButton.replaceChildren(el('span',d.name,'unit-nav-name'),el('span',d.code,'unit-nav-code'));if(d.code==='УБ'&&(trainingStaff||portalOwner||myUnits().includes('УБ'))){for(const t of ['Лекции','Экзамен']){const b=portalButton(t,()=>showPage('УБ',t));b.classList.add('training-subnav');b.dataset.page='УБ:'+t;nav.append(b);}}}if(portalOwner||adminData||trainingStaff||siteContentStaff||staticReviewer){nav.append(el('small','РУКОВОДСТВО'));if(trainingStaff||portalOwner)add('training','Управление УБ');if(portalOwner||adminData||siteContentStaff)add('cms','Управление сайтом');if(staticReviewer)add('static-review','Подтверждение статиков');}if(isPrivateOwner()){add('owner-admin','ADMIN');nav.lastElementChild.classList.add('owner-admin-nav');}await showPage(myUnits()[0]||'profile');}catch(e){notice('Профиль получен. Новые разделы недоступны: '+e.message);}}
-async function showPage(key,tab='Главная'){if(key!=='profile'&&!portalReady)return;if(key==='owner-admin'&&!isPrivateOwner())return;if(key==='static-review'&&!staticReviewer)return;if(key==='admin'&&!adminData)return;const seq=++pageSeq;pageKey=key;$('headerProfile').classList.toggle('active',key==='profile');if(key==='profile')$('headerProfile').setAttribute('aria-current','page');else $('headerProfile').removeAttribute('aria-current');$('profile').hidden=key!=='profile';$('adminPanel').hidden=key!=='admin';$('portalPage').hidden=['profile','admin'].includes(key);for(const b of $('nav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.page===(key==='УБ'&&['Лекции','Экзамен'].includes(tab)?key+':'+tab:key==='admin'?'cms':key));if(key==='profile'){let report=$('profileTrainingReport');if(!report){report=el('section');report.id='profileTrainingReport';report.style.marginTop='32px';$('profile').append(report);}report.replaceChildren();report.hidden=true;if(portalReady&&current&&myUnits().includes('УБ')){report.hidden=false;report.append(el('h2','Моя успеваемость'));const body=el('div');report.append(body);try{await trainingReport(body,current.id,false,seq);}catch(e){if(seq===pageSeq)body.textContent=e.message;}}return;}if(key==='admin')return;const c=$('pageContent');c.replaceChildren();$('unitTabs').replaceChildren();$('pageMsg').textContent='';const d=departments.find(x=>x.code===key);$('pageTitle').textContent=d?.name||({home:'Главная',leaders:'Руководство',cms:'Управление сайтом','owner-admin':'ADMIN','static-review':'Подтверждение статиков',training:'Управление УБ',journal:'Журнал успеваемости'}[key]||key);try{if(key==='home'){const hero=el('div',null,'hero');hero.append(el('small','ИНФОРМАЦИОННО-ОБРАЗОВАТЕЛЬНЫЙ ПОРТАЛ'),el('h2','Воинская часть · Таганский ФО'),el('p','Единое пространство игрового личного состава RMRP.'),portalButton('Личный кабинет',()=>showPage('profile'),false));c.append(hero,el('h2','Подразделения'));const g=el('div',null,'unit-grid');for(const u of departments){const card=el('article',null,'unit-card');card.append(el('h3',u.code),el('strong',u.name),el('p',u.description),portalButton('Подробнее',()=>showPage(u.code)));g.append(card);}c.append(g);return;}if(key==='leaders'){const f=el('select',null,'leader-filter');f.add(new Option('Все подразделения',''));f.add(new Option('Командование','command'));for(const u of departments)f.add(new Option(u.name,u.code));const list=el('div');c.append(f,list);let request=0;const refresh=async()=>{const n=++request;const temp=el('div');await showLeaders(temp,f.value||null,seq);if(n===request&&seq===pageSeq)list.replaceChildren(temp);};f.onchange=()=>refresh().catch(e=>$('pageMsg').textContent=e.message);await refresh();return;}if(key==='journal'){if(trainingStaff||portalOwner)await showPage('training','Журнал успеваемости');return;}if(key==='training'){if(trainingStaff||portalOwner)await showTrainingCMS(c,seq,tab);return;}if(key==='owner-admin'){await showOwnerAdmin(c,seq,tab);return;}if(key==='static-review'){await staticReviewEditor(c,seq);return;}if(key==='cms'){if(portalOwner||siteContentStaff)await showCMS(c,seq);else if(adminData)c.append(portalButton('Личный состав и роли',()=>showPage('admin')));return;}if(!d)return;const allowed=(key==='УБ'&&trainingStaff)||portalOwner||myUnits().includes(key);const tabs=key==='УБ'?['Главная','Руководство','Лекции','Экзамен']:['Главная','Руководство'];for(const t of tabs){const b=portalButton(t,()=>showPage(key,t));b.disabled=t!=='Главная'&&!allowed;b.classList.toggle('active',t===tab);$('unitTabs').append(b);}if(tab!=='Главная'&&!allowed)return;if(tab==='Главная'){c.append(el('p',d.description));return;}if(tab==='Руководство'){await showLeaders(c,key,seq);return;}if(tab==='Лекции'){const rows=await query(db.from('vch_lessons').select('*').order('sort_order').order('title').order('id'));if(seq!==pageSeq)return;for(const l of rows){const box=el('details',null,'legal-section');box.append(el('summary',l.title),lectureContent(l));c.append(box);}if(!rows.length)c.append(el('p','Лекции пока не добавлены.','muted'));return;}if(tab==='Экзамен'){await trainingReport(c,current.id,false,seq,tab==='Экзамен');return;}}catch(e){if(seq===pageSeq)$('pageMsg').textContent=e.message;}}
+async function showPage(key,tab='Главная'){if(key!=='profile'&&!portalReady)return;if(key==='owner-admin'&&!isPrivateOwner())return;if(key==='static-review'&&!staticReviewer)return;if(key==='admin'&&!adminData)return;const seq=++pageSeq;pageKey=key;$('headerProfile').classList.toggle('active',key==='profile');if(key==='profile')$('headerProfile').setAttribute('aria-current','page');else $('headerProfile').removeAttribute('aria-current');$('profile').hidden=key!=='profile';$('adminPanel').hidden=key!=='admin';$('portalPage').hidden=['profile','admin'].includes(key);for(const b of $('nav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.page===(key==='УБ'&&['Лекции','Экзамен'].includes(tab)?key+':'+tab:key==='admin'?'cms':key));if(key==='profile'){let report=$('profileTrainingReport');if(!report){report=el('section');report.id='profileTrainingReport';report.style.marginTop='32px';$('profile').append(report);}report.replaceChildren();report.hidden=true;if(portalReady&&current&&myUnits().includes('УБ')){report.hidden=false;report.append(el('h2','Моя успеваемость'));const body=el('div');report.append(body);try{await trainingReport(body,current.id,false,seq);}catch(e){if(seq===pageSeq)body.textContent=e.message;}}return;}if(key==='admin')return;const c=$('pageContent');c.replaceChildren();$('unitTabs').replaceChildren();$('pageMsg').textContent='';const d=departments.find(x=>x.code===key);$('pageTitle').textContent=d?.name||({home:'Главная',leaders:'Руководство',cms:'Управление сайтом','owner-admin':'ADMIN','static-review':'Подтверждение статиков',training:'Управление УБ',journal:'Журнал успеваемости'}[key]||key);try{if(key==='home'){const hero=el('div',null,'hero');hero.append(el('small','ИНФОРМАЦИОННО-ОБРАЗОВАТЕЛЬНЫЙ ПОРТАЛ'),el('h2','Воинская часть · Таганский ФО'),el('p','Единое пространство игрового личного состава RMRP.'),portalButton('Личный кабинет',()=>showPage('profile'),false));c.append(hero,el('h2','Подразделения'));const g=el('div',null,'unit-grid');for(const u of departments){const card=el('article',null,'unit-card');card.append(el('h3',u.code),el('strong',u.name),el('p',u.description),portalButton('Подробнее',()=>showPage(u.code)));g.append(card);}c.append(g);return;}if(key==='leaders'){const f=el('select',null,'leader-filter');f.add(new Option('Все подразделения',''));f.add(new Option('Командование','command'));for(const u of departments)f.add(new Option(u.name,u.code));const list=el('div');c.append(f,list);let request=0;const refresh=async()=>{const n=++request;const temp=el('div');await showLeaders(temp,f.value||null,seq);if(n===request&&seq===pageSeq)list.replaceChildren(temp);};f.onchange=()=>refresh().catch(e=>$('pageMsg').textContent=e.message);await refresh();return;}if(key==='journal'){if(trainingStaff||portalOwner)await showPage('training','Журнал успеваемости');return;}if(key==='training'){if(trainingStaff||portalOwner)await showTrainingCMS(c,seq,tab);return;}if(key==='owner-admin'){await showOwnerAdmin(c,seq,tab);return;}if(key==='static-review'){await staticReviewEditor(c,seq);return;}if(key==='cms'){if(portalOwner||siteContentStaff)await showCMS(c,seq);else if(adminData)c.append(portalButton('Личный состав и роли',()=>showPage('admin')));return;}if(!d)return;const allowed=(key==='УБ'&&trainingStaff)||portalOwner||myUnits().includes(key);const tabs=key==='УБ'?['Главная','Руководство','Лекции','Экзамен']:['Главная','Руководство'];for(const t of tabs){const b=portalButton(t,()=>showPage(key,t));b.disabled=t!=='Главная'&&!allowed;b.classList.toggle('active',t===tab);$('unitTabs').append(b);}if(tab!=='Главная'&&!allowed)return;if(tab==='Главная'){c.append(el('p',d.description));return;}if(tab==='Руководство'){await showLeaders(c,key,seq);return;}if(tab==='Лекции'){const rows=await query(db.from('vch_lessons').select('*').order('sort_order').order('title').order('id'));if(seq!==pageSeq)return;for(const l of rows){const box=el('details',null,'legal-section');box.append(el('summary',l.title),lectureContent(l));c.append(box);}if(!rows.length)c.append(el('p','Лекции пока не добавлены.','muted'));return;}if(tab==='Экзамен'){await examTab(c,seq);return;}}catch(e){if(seq===pageSeq)$('pageMsg').textContent=e.message;}}
 
 async function staffRoleEditor(c){const rows=await query(db.from('vch_training_staff_roles').select('*'));const f=el('form',null,'cms-form'),id=field(f,'ID роли Discord','id'),label=field(f,'Название роли старшего состава','label');id.required=true;id.pattern='[0-9]{17,20}';label.required=true;submitForm(f,async()=>{await query(db.from('vch_training_staff_roles').upsert({role_id:id.value.trim(),label:label.value.trim()}));await showPage('owner-admin','Права доступа');});c.append(f);for(const r of rows){const row=el('div',null,'actions');row.append(el('span',r.label+' · '+r.role_id),portalButton('Удалить',async()=>{await query(db.from('vch_training_staff_roles').delete().eq('role_id',r.role_id));await showPage('owner-admin','Права доступа');}));c.append(row);}}
 async function trainingReport(c,id,editable,seq,examOnly=false,refresh=null){const r=await rpc('vch_training_report',{p_student:id});if(seq!==pageSeq)return;const card=r.card||{},done=r.lessons.filter(x=>x.passed).length;c.replaceChildren();c.append(el('h2',examOnly?'Персональный допуск к экзамену':`Успеваемость: ${done} из ${r.lessons.length}`));const progress=el('progress');progress.max=Math.max(1,r.lessons.length);progress.value=done;progress.style.width='100%';if(!examOnly)c.append(progress);if(!examOnly)for(const l of r.lessons){const row=el('div',null,'training-row');row.append(el('strong',l.title),el('span',l.passed?'Зачтено':'Не сдано',l.passed?'training-pass':'muted'));if(l.at)row.append(el('small',`${new Date(l.at).toLocaleString('ru-RU')} · ${l.by||'Старший состав'}`));if(editable)row.append(portalButton(l.passed?'Снять зачёт':'Зачесть',async()=>{await rpc('vch_mark_lesson',{p_student:id,p_lesson:l.id,p_passed:!l.passed});await refresh();}));c.append(row);}c.append(el('h3',card.admitted?'Допуск выдан':'Допуск не выдан',card.admitted?'training-pass':'muted'));if(examOnly){c.append(el('p','Тестирование пока не подключено.'));return;}const ticket=el('div',null,'training-row');ticket.append(el('strong','Военный билет'),el('span',card.ticket_issued?'Выдан':'Не выдан',card.ticket_issued?'training-pass':'muted'));if(card.ticket_issued&&card.ticket_issued_at)ticket.append(el('small',new Date(card.ticket_issued_at).toLocaleString('ru-RU')));if(editable)ticket.append(portalButton(card.ticket_issued?'Снять отметку':'Отметить выдачу',async()=>{if(!confirm(card.ticket_issued?'Снять отметку о выдаче военного билета?':'Подтвердить выдачу военного билета?'))return;await rpc('vch_set_training_ticket',{p_student:id,p_issued:!card.ticket_issued});await refresh();}));c.append(ticket);if(editable){const f=el('form',null,'cms-form'),note=field(f,'Комментарий старшего состава','note',card.note||'','textarea'),ad=field(f,'Персональный допуск','ad','','select');ad.add(new Option('Закрыт','false'));ad.add(new Option('Разрешён','true'));ad.value=String(!!card.admitted);submitForm(f,async()=>{await rpc('vch_save_training_card',{p_student:id,p_admitted:ad.value==='true',p_note:note.value});await refresh();});c.append(f);const h=el('details',null,'legal-section');h.append(el('summary','История изменений'));for(const v of r.history)h.append(el('p',`${new Date(v.created_at).toLocaleString('ru-RU')} · ${v.actor||'Старший состав'} · ${v.action} · ${v.detail.title|| (v.detail.admitted?'Допуск разрешён':'Допуск закрыт')}${v.action==='Лекция'?(v.detail.passed?' — зачтено':' — зачёт снят'):''}`));c.append(h);}else if(card.note)c.append(el('p',card.note));}
@@ -384,6 +384,456 @@ async function renderExam(c,settings,seq){
  try{const history=await rpc('vch_exam_history');if(seq!==pageSeq)return;c.append(el('h2','История экзаменов'));for(const r of history)c.append(el('p',`${r.score>=12?'Сдан':'Не сдан'} · ${r.score}/15 · ${new Date(r.finished_at).toLocaleString('ru-RU')}`));if(!history.length)c.append(el('p','Завершённых попыток пока нет.','muted'));}catch(e){c.append(el('p','История недоступна: '+e.message,'muted'));}
 }
 async function examEditor(ex){try{const qs=await query(db.from('vch_exam_questions').select('*'));ex.append(el('h3',`Банк вопросов: ${qs.length}`));const f=el('form',null,'cms-form');let editing=null;const q=field(f,'Вопрос','question','','textarea');q.required=true;const opts=Array.from({length:4},(_,i)=>{const a=field(f,'Вариант '+(i+1),'option'+i);a.required=true;return a;});const correct=field(f,'Правильный вариант','correct','','select');for(let i=1;i<=4;i++)correct.add(new Option(String(i),String(i)));submitForm(f,async()=>{const data={question:q.value.trim(),options:opts.map(x=>x.value.trim()),correct:Number(correct.value)};if(!data.question||data.options.some(x=>!x))throw Error('Заполните все поля');await query(editing?db.from('vch_exam_questions').update(data).eq('id',editing):db.from('vch_exam_questions').insert(data));await showPage('cms');});ex.append(f);for(const r of qs){const row=el('div',null,'actions');row.append(el('span',r.question),portalButton('Редактировать',async()=>{editing=r.id;q.value=r.question;opts.forEach((x,i)=>x.value=r.options[i]);correct.value=String(r.correct);f.scrollIntoView();}),portalButton('Удалить',async()=>{if(confirm('Удалить вопрос?')){await query(db.from('vch_exam_questions').delete().eq('id',r.id));await showPage('cms');}}));ex.append(row);}}catch(e){ex.append(el('p','Банк вопросов недоступен: '+e.message,'muted'));}}
+
+/* ============================================================
+   МОДУЛЬ ТЕСТОВ — вкладка «Экзамен» (учебный батальон)
+   ПАМЯТКА:
+   1) Сменить пароль теста: строка в QTZ_TESTS -> поле password.
+   2) Переименовать тест / сменить лист таблицы: поля name и sheet.
+   3) Добавить вопрос: дописать строку в массив своего теста:
+      {q:"Текст вопроса", options:["Вариант 1","Вариант 2","Вариант 3","Вариант 4"], correct:0}
+      correct — номер правильного варианта, отсчёт с нуля (0..3).
+      Внутри текста НЕ использовать двойные кавычки.
+   4) Новый тест: строка в QTZ_TESTS + массив с тем же id в QTZ_QUESTIONS (мин. 5 вопросов).
+   ============================================================ */
+const QTZ_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUSMVWHtUyfB9LVzMQwBS9rIYWgWa7qFaOID5Y_mV-4dHbRK4flg13HoNZHiQgQnXX2A/exec";
+const QTZ_DEMO = false;
+const QTZ_COUNT = 15;
+const QTZ_TESTS = [
+  { id: "ustav", name: "Тест по уставу", password: "USTAV2026", sheet: "Тест по уставу" },
+  { id: "test2",  name: "Тест 2",        password: "TEST2",      sheet: "Тест 2" },
+  { id: "test3",  name: "Тест 3",        password: "TEST3",      sheet: "Тест 3" }
+];
+const QTZ_QUESTIONS = {
+  ustav: [
+    {q:"Где располагается 90-я гвардейская танковая бригада?", options:["Московская область, пос. Зарайск","г. Таганрог","Ростовская область","г. Севастополь"], correct:0},
+    {q:"Какой номер у войсковой части бригады?", options:["12132","12131","11232","12312"], correct:0},
+    {q:"Чем является бригада по отношению к ВС РФ?", options:["Территориальным подразделением","Отдельным министерством","Частной организацией","Учебным центром гражданских"], correct:0},
+    {q:"В чьей собственности находится имущество бригады?", options:["Государственной","Частной","Командира бригады","Муниципальной"], correct:0},
+    {q:"Кто осуществляет общее руководство ВС РФ по ст. 3 № 52-ФЗ?", options:["Губернатор федерального округа","Министр внутренних дел","Начальник штаба бригады","Президент академии"], correct:0},
+    {q:"Кто руководит в сфере обороны по ст. 3 № 52-ФЗ?", options:["Министр обороны федерального округа","Губернатор округа","Командир бригады","Начальник УВП"], correct:0},
+    {q:"Кому подчиняется командир бригады?", options:["Губернатору, вице-губернаторам, Министру обороны и его заместителям","Только Министру обороны","Только Губернатору","Начальнику УВП"], correct:0},
+    {q:"На каком основании осуществляется комплектование бригады?", options:["Добровольно, на основании контракта","По мобилизации","По решению суда","По жребию"], correct:0},
+    {q:"Какое подразделение отвечает за набор и направление граждан?", options:["Учебный батальон","Отдел кадров","ОБС","Пресс-служба"], correct:0},
+    {q:"Когда возникает статус военнослужащего?", options:["При оформлении поступления на службу","С момента экскурсии","После первого дня в сети","После присяги в Discord"], correct:0},
+    {q:"Создаёт ли участие в экскурсии статус военнослужащего?", options:["Нет, экскурсия сама по себе такого статуса не создаёт","Да, создаёт","Только для граждан Москвы","Только с 18 лет"], correct:0},
+    {q:"На какие составы делятся военнослужащие по ст. 9 № 54-ФЗ?", options:["Солдаты и сержанты; прапорщики; младшие, старшие и высшие офицеры","Рядовые и генералы","Курсанты и ветераны","Стажёры и наёмники"], correct:0},
+    {q:"Какой язык является государственным в ВС РФ?", options:["Русский","Английский","Китайский","Татарский"], correct:0},
+    {q:"Кто разрабатывает проекты изменений Устава?", options:["Командир бригады и уполномоченные им должностные лица","Любой сержант","Пресс-служба","Учебный батальон"], correct:0},
+    {q:"Кто утверждает Устав и изменения к нему?", options:["Правительство Таганского федерального округа","Командир УБ","Начальник ОК","Совет сержантов"], correct:0},
+    {q:"Заменяет ли внутренний приказ утверждение изменений Устава?", options:["Нет, не заменяет","Да, заменяет","Только в выходные","Только для офицеров"], correct:0},
+    {q:"Что обязывает военнослужащего воинский долг?", options:["Быть верным присяге, соблюдать законы, беспрекословно выполнять законные приказы","Только защищать команду","Играть по внутренним правилам РП","Писать отчёты раз в год"], correct:0},
+    {q:"Кому докладывает военнослужащий о сделанных ему замечаниях?", options:["Своему непосредственному начальнику","Начальнику УВП","Прямо командиру бригады","Никому"], correct:0},
+    {q:"Должен ли военнослужащий проявлять разумную инициативу при выполнении долга?", options:["Да, должен","Нет, инициатива запрещена","Только офицерам","Только в бою"], correct:0},
+    {q:"Что военнослужащий обязан беречь?", options:["Военное имущество","Личные вещи командира","Свою репутацию в сети","Только оружие"], correct:0},
+    {q:"Что обязан хранить военнослужащий?", options:["Государственную тайну","Личные пароли командиров","Только форму одежды","Дневник"], correct:0},
+    {q:"Что военнослужащий должен дорожить?", options:["Воинской честью и боевой славой ВС РФ","Количество часов в игре","Списком друзей","Цветом ника"], correct:0},
+    {q:"Кто организует добровольный набор граждан на контрактную службу?", options:["Учебный батальон","Отдел кадров","УВП","ОБС"], correct:0},
+    {q:"Где находятся места приёма на службу?", options:["Призывной пункт г. Москвы и КПП-1 войсковой части № 12132, пос. Зарайск","Только в Таганроге","В любой столовой","На главной площади города"], correct:0},
+    {q:"Что проверяется при приёме на службу?", options:["Документы, соответствие требованиям, состояние здоровья, оформление контракта","Только паспорт","Только статик","Только знание игры"], correct:0},
+    {q:"Кто заключает контракт с гражданином?", options:["Гражданин и уполномоченный представитель бригады","Любой сержант","Командир УВП","Пресс-служба"], correct:0},
+    {q:"Что закрепляется в контракте о прохождении военной службы?", options:["Добровольность поступления, срок службы и условия контракта","Только зарплату","Номер анкеты","Имя руководителя"], correct:0},
+    {q:"Могут ли условия контракта ухудшать гарантии законодательства?", options:["Нет, не могут","Да, всегда","Только по праздникам","Если командир разрешил"], correct:0},
+    {q:"По какой статье ТК РФ прекращается контракт?", options:["Ст. 16 ТК РФ","Ст. 3 ТК РФ","Ст. 50 ТК РФ","Ст. 99 ТК РФ"], correct:0},
+    {q:"Сколько выговоров является основанием для увольнения?", options:["Три","Два","Пять","Один"], correct:0},
+    {q:"Где указываются основание и дата прекращения службы?", options:["В кадровом приказе","В Discord-канале","На плацу","В военном билете"], correct:0},
+    {q:"Означает ли сам факт нарушения закона автоматическую профнепригодность?", options:["Нет, не означает","Да, означает","Только для сержантов","Только для курсантов"], correct:0},
+    {q:"В каком порядке допускается запрет на работу в государственных организациях?", options:["Только в порядке ст. 16-1 ТК РФ","По устному приказу","По решению УВП","По списку бригады"], correct:0},
+    {q:"Заменяет ли локальный список бригады установленный законом реестр?", options:["Нет, не заменяет","Да, заменяет","Только для сержантов","Только в праздник"], correct:0},
+    {q:"Может ли военнослужащий прекратить контракт по собственной инициативе?", options:["Да, с соблюдением порядка и сроков ст. 16 ТК РФ","Нет, никогда","Только с разрешения УВП","Только по праздникам"], correct:0},
+    {q:"Можно ли принимать на службу граждан из действующего реестра уволенных по отрицательным мотивам?", options:["Нет, запрещено","Да, всегда","Да, если заплатил","Только офицеров"], correct:0},
+    {q:"Каким должно быть основание отказа в приёме?", options:["Объективным и документированным","Устным","Любым","Только личным мнением командира"], correct:0},
+    {q:"Кто находится под защитой государства?", options:["Военнослужащие","Только офицеры","Только гражданские","Курсанты"], correct:0},
+    {q:"В каких пределах допускается ношение, хранение и применение оружия?", options:["В пределах полномочий по ст. 17 № 52-ФЗ, № 34-ФЗ и главе III Процессуального кодекса РФ","По личному желанию","По приказу любого сержанта","Без ограничений"], correct:0},
+    {q:"Является ли приказ командира основанием отступать от закона?", options:["Нет, не является","Да, является","Только в праздники","Только на плацу"], correct:0},
+    {q:"Каким должно быть применение оружия?", options:["Законным, необходимым и соразмерным обстоятельствам","Быстрым и громким","По настроению","По приказу любого начальника"], correct:0},
+    {q:"Что обязан сделать военнослужащий при применении оружия?", options:["Принять меры безопасности окружающих и при необходимости оказать первую помощь пострадавшим","Уйти с места происшествия","Сообщить только в Discord","Ничего"], correct:0},
+    {q:"Даёт ли наличие спецсредства у военнослужащего право на его применение?", options:["Нет, не даёт","Да, даёт","Только УВП","Только офицерам"], correct:0},
+    {q:"Устанавливает ли Устав обязательные предупредительные выстрелы?", options:["Нет, не устанавливает","Да, всегда один","Да, два","Только для УВП"], correct:0},
+    {q:"Где определяются предупреждение о применении силы и оружия?", options:["В главе III Процессуального кодекса РФ","В главе I Устава","В военном билете","В контракте"], correct:0},
+    {q:"Что определяют должностные обязанности военнослужащего?", options:["Его полномочия и объём выполняемых задач","Размер зарплаты","Цвет формы","Количество отгулов"], correct:0},
+    {q:"Равны ли военнослужащие перед законом?", options:["Да, независимо от звания и должности","Нет, офицеры выше закона","Только в праздники","Только сержанты"], correct:0},
+    {q:"К каким видам ответственности может привлекаться военнослужащий?", options:["Дисциплинарной, административной, материальной, гражданско-правовой и уголовной","Только дисциплинарной","Только уголовной","Никакой"], correct:0},
+    {q:"По какой статье ТК РФ применяется дисциплинарный арест?", options:["Ст. 30 ТК РФ","Ст. 3 ТК РФ","Ст. 99 ТК РФ","Ст. 15 ТК РФ"], correct:0},
+    {q:"Освобождаются ли военнослужащие от уголовной ответственности, если получили дисциплинарное взыскание?", options:["Нет, не освобождаются","Да, освобождаются","Только офицеры","Только при одном замечании"], correct:0},
+    {q:"В какой срок военнослужащий обязан пройти курс обучения в академии УБ и УКМБ?", options:["В течение 10 дней с учётом уважительных причин и согласованного графика","В течение года","За один день","За месяц без согласования"], correct:0},
+    {q:"Как часто обязателен комплексный медицинский осмотр?", options:["Не реже одного раза в месяц","Раз в год","Раз в неделю","Не требуется"], correct:0},
+    {q:"В соответствии с чем выдаётся военный билет?", options:["Главой XI Устава, ст. 15 № 52-ФЗ и п. 9.4 ст. 9 № 54-ФЗ","Решением УВП","Приказом сержанта","Заявлением в Discord"], correct:0},
+    {q:"Может ли бригада самостоятельно расширять свои полномочия?", options:["Нет, это запрещено","Да, по желанию","Только в праздники","Только УВП"], correct:0},
+    {q:"Куда военнослужащий вправе обращаться за защитой своих прав?", options:["К вышестоящим должностным лицам, в прокуратуру и суд","Только в Discord","Только к командиру УБ","Никуда"], correct:0},
+    {q:"Что обязан сделать военнослужащий при обращении к гражданину?", options:["Представиться и предъявить удостоверение","Ничего","Попросить паспорт","Сделать фото"], correct:0},
+    {q:"Определяет ли одежда правовой статус лица?", options:["Нет, сама по себе не определяет","Да, всегда определяет","Только форма","Только галстук"], correct:0},
+    {q:"Разрешена ли грубость и незаконное применение силы к гражданским?", options:["Запрещены","Разрешены","Только в служебное время","Только офицерам"], correct:0},
+    {q:"Что обязателен при применении и использовании оружия в отношении окружающих?", options:["Обеспечение безопасности граждан","Громкие команды","Присутствие свидетелей","Доклад в рацию"], correct:0},
+    {q:"Кто несёт ответственность за неисполнение обязанностей по реализации прав военнослужащих?", options:["Командиры и начальники, виновные в этом","Только командир бригады","Пресс-служба","Учебный батальон"], correct:0},
+    {q:"Что обязателен при прекращении законного основания применения оружия?", options:["Применение прекращается немедленно","Продолжается по желанию","Продолжается сутки","Продолжается до приказа"], correct:0},
+    {q:"Каков режим работы бригады в будние дни?", options:["С 09:00 до 22:00","С 08:00 до 18:00","Круглосуточно","С 10:00 до 20:00"], correct:0},
+    {q:"Каков режим работы бригады в выходные дни?", options:["С 10:00 до 22:00","С 09:00 до 22:00","С 08:00 до 20:00","Круглосуточно"], correct:0},
+    {q:"Каков режим работы бригады в праздничные дни?", options:["С 10:00 до 20:00","С 09:00 до 22:00","С 10:00 до 22:00","Круглосуточно"], correct:0},
+    {q:"Когда установлен обеденный перерыв?", options:["С 13:00 до 14:00","С 12:00 до 13:00","С 14:00 до 15:00","С 15:00 до 16:00"], correct:0},
+    {q:"Какая максимальная индивидуальная продолжительность работы в сутки?", options:["Не более 12 часов","Не более 24 часов","Не более 8 часов","Не более 16 часов"], correct:0},
+    {q:"Включается ли перерыв для питания в рабочее время?", options:["Нет, не включается","Да, включается","Только в праздники","Только для офицеров"], correct:0},
+    {q:"Во сколько проводится вечерняя поверка?", options:["В 21:20","В 21:00","В 20:00","В 22:00"], correct:0},
+    {q:"Нужно ли разрешение на выход с территории бригады в служебное время?", options:["Да, разрешение непосредственного командира или уполномоченного должностного лица","Нет","Только в праздники","Только офицерам"], correct:0},
+    {q:"На какой срок, как правило, предоставляется разрешение на выход?", options:["До 60 минут","До 24 часов","До 5 минут","До 8 часов"], correct:0},
+    {q:"Заменяет ли военный билет разрешение на выход в служебное время?", options:["Нет, не заменяет","Да, заменяет","Только офицерам","Только в выходные"], correct:0},
+    {q:"Какова минимальная продолжительность отпуска в месяц?", options:["Не менее пяти дней","Не менее одного дня","Не менее десяти дней","Не менее двух недель"], correct:0},
+    {q:"В течение какого времени рассматривается письменное заявление на отпуск?", options:["В течение 24 часов","В течение недели","В течение месяца","Мгновенно"], correct:0},
+    {q:"Где находится спальное расположение для отдыха?", options:["Казарма № 1","Казарма № 2","Штаб","Комендатура"], correct:0},
+    {q:"Может ли военнослужащий покинуть часть по окончании служебного времени?", options:["Да, если не заступил в наряд и не несёт дежурство","Нет, никогда","Только с военным билетом","Только по праздникам"], correct:0},
+    {q:"Является ли воинское звание основанием для обязательной круглосуточной работы?", options:["Нет, не является","Да, для офицеров","Да, для сержантов","Да, для всех"], correct:0},
+    {q:"Допускаются ли произвольные удержания и штрафы из денежного довольствия?", options:["Нет, не допускаются","Да, по желанию командира","Только в праздники","Только для сержантов"], correct:0},
+    {q:"Кто обеспечивает своевременную выплату денежного довольствия?", options:["Командир бригады","Начальник УВП","Пресс-служба","Отдел кадров"], correct:0},
+    {q:"Что обязаны делать военнослужащие в служебное время на территории бригады?", options:["Находиться на территории бригады","Гулять по городу","Спать","Играть"], correct:0},
+    {q:"Может ли командир бригады вносить временные изменения в графики службы?", options:["Да, при служебной необходимости, не отменяя гарантий законодательства","Нет, никогда","Только офицерам","Только в праздники"], correct:0},
+    {q:"Кто может применять гибкий график по соглашению сторон?", options:["Для отдельных должностей, по ст. 21 ТК РФ","Для всех без исключения","Только для курсантов","Только для гражданских"], correct:0},
+    {q:"Чем устанавливается режим служебного времени бригады?", options:["Графиками подразделений","Устным распоряжением любого сержанта","Голосованием в Discord","Личным желанием"], correct:0},
+    {q:"Что обязан сделать военнослужащий при выходе после переодевания?", options:["Выйти без неоправданной задержки и сдать служебное имущество, где требуется","Остаться в казарме","Задержаться на час","Сменить статик"], correct:0},
+    {q:"Какое подразделение уполномочено обеспечивать соблюдение воинской дисциплины?", options:["Управление военной полиции [УВП]","Отдел кадров","Пресс-служба","ОБС"], correct:0},
+    {q:"Кто вправе назначать дисциплинарные взыскания?", options:["Работодатель либо прокурор в предусмотренных законом случаях","Любой сержант","Начальник ОК","Командир УБ"], correct:0},
+    {q:"Кто вправе назначить взыскание руководителю организации и его заместителям?", options:["Только сотрудники Генеральной прокуратуры","Любой офицер","Начальник УВП","Командир бригады"], correct:0},
+    {q:"Какие виды взысканий установлены Уставом?", options:["Замечание, выговор, увольнение, дисциплинарный арест до 30 минут","Штрафы и понижения","Только выговор","Только арест"], correct:0},
+    {q:"Каков максимальный срок дисциплинарного ареста?", options:["До 30 минут","До 24 часов","До 1 часа","До 7 дней"], correct:0},
+    {q:"Можно ли помещать военнослужащего на гауптвахту до принятия решения о взыскании?", options:["Нет, это не допускается","Да, всегда","Только офицеров","Только по праздникам"], correct:0},
+    {q:"Что заменяют три предупреждения (замечания)?", options:["Один выговор","Один арест","Увольнение","Ничего"], correct:0},
+    {q:"Что является основанием для расторжения договора по инициативе работодателя?", options:["Достижение трёх выговоров","Одно замечание","Два опоздания","Любой рапорт"], correct:0},
+    {q:"Через сколько дней прекращает действие взыскание, если не получено нового?", options:["Через 7 дней","Через 3 дня","Через 30 дней","Через 24 часа"], correct:0},
+    {q:"Кто вправе досрочно снять назначенное им взыскание?", options:["Работодатель","Любой командир","Пресс-служба","Сержант"], correct:0},
+    {q:"Сколько взысканий может быть применено за один дисциплинарный проступок?", options:["Только одно","Не более двух","Неограниченно","Три"], correct:0},
+    {q:"Не позднее какого срока работодатель вправе применить взыскание?", options:["Не позднее 48 часов с момента проступка","Не позднее недели","Не позднее месяца","Без срока"], correct:0},
+    {q:"Каков срок применения взыскания для сотрудника прокуратуры?", options:["Не позднее 7 дней с момента проступка","Не позднее 48 часов","Не позднее месяца","Без срока"], correct:0},
+    {q:"Может ли начальник УВП продлевать установленный законом срок взыскания?", options:["Нет, не вправе","Да, по желанию","Только в праздники","Только для сержантов"], correct:0},
+    {q:"В течение какого срока может назначаться отработка замечания или выговора?", options:["В течение шести дней","В течение месяца","В течение суток","Без срока"], correct:0},
+    {q:"Является ли отработка самостоятельным взысканием?", options:["Нет, не является","Да, является","Только для офицеров","Только в праздники"], correct:0},
+    {q:"В каких пределах назначается отработка замечания или выговора?", options:["В пределах рабочего времени","В выходные","Круглосуточно","После поверки"], correct:0},
+    {q:"Что допускается в качестве доказательств при привлечении к дисциплинарной ответственности?", options:["Объяснения, документы, законные фото- и видеоматериалы","Слухи и слухи в рации","Мнения друзей","Любые скриншоты без источника"], correct:0},
+    {q:"Куда военнослужащий вправе обжаловать дисциплинарное взыскание?", options:["В судебном порядке","Только командиру УБ","В Discord","В рации"], correct:0},
+    {q:"Кто вправе предложить вид взыскания по итогам проверки?", options:["УВП","Отдел кадров","Пресс-служба","Учебный батальон"], correct:0},
+    {q:"Влечёт ли служебная проверка автоматическое отстранение?", options:["Нет, не влечёт","Да, влечёт","Только для сержантов","Только в праздники"], correct:0},
+    {q:"Предполагается ли виновность до завершения служебной проверки?", options:["Нет, не предполагается","Да, предполагается","Только для сержантов","Только в праздники"], correct:0},
+    {q:"Какие меры поощрения предусмотрены за добросовестное исполнение обязанностей?", options:["Благодарность, премия, почётная грамота, ценный подарок","Только премия","Только повышение","Только отпуск"], correct:0},
+    {q:"Кто оформляет поощрение?", options:["Уполномоченный работодателем","Любой сержант","Пресс-служба","Сами военнослужащие"], correct:0},
+    {q:"По какому порядку снимаются взыскания прокуратуры?", options:["По специальному порядку Генерального прокурора","Внутренним приказом бригады","По желанию командира","Устным распоряжением"], correct:0},
+    {q:"Можно ли снимать взыскания прокуратуры внутренним приказом бригады?", options:["Нет, запрещено","Да, можно","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что обязателен для мотивации освобождения от ответственности или смягчения взыскания?", options:["Мотивировка выводов","Устное пожелание","Только приказ","Ничего"], correct:0},
+    {q:"По каким условиям выбирается дисциплинарное взыскание?", options:["Тяжесть проступка и обстоятельства его совершения","Звание нарушителя","Время суток","Настроение командира"], correct:0},
+    {q:"Кто вправе отменять незаконные взыскания в пределах своей компетенции?", options:["Командир бригады и начальник штаба","Пресс-служба","ОБС","Любой сержант"], correct:0},
+    {q:"Что обязателен при увольнении по законному основанию?", options:["Соблюдение процедуры и права на обжалование","Только устное решение","Только рапорт","Ничего"], correct:0},
+    {q:"Что обязателен при применении мер обеспечения производства по материалам?", options:["Наличие оснований и порядок по Процессуальному кодексу","Личное желание УВП","Устное разрешение любого","Ничего"], correct:0},
+    {q:"К каким последствиям применяется действующее дисциплинарное взыскание?", options:["В пределах, предусмотренных федеральным законодательством и Уставом","Любые по желанию","Только к сержантам","Только в праздники"], correct:0},
+    {q:"Запрещено ли оскорблять военнослужащих, сотрудников госструктур и гражданских?", options:["Да, запрещено без исключений","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что запрещено делать с наркотическими или психотропными веществами?", options:["Хранить, употреблять, изготавливать и распространять","Только хранить","Только распространять","Ничего не запрещено"], correct:0},
+    {q:"Запрещено ли использовать служебное имущество не по назначению?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Какая лицензия требуется военнослужащему, имеющему право на ношение оружия?", options:["Действующая лицензия по ст. 14 № 34-ФЗ","Любая","Водительская","Разрешение от сержанта"], correct:0},
+    {q:"Когда сдаются выданное служебное оружие и иное имущество?", options:["При прекращении исполнения обязанностей, согласно п. 5.4 ст. 5 № 34-ФЗ","Никогда","По желанию","Через год"], correct:0},
+    {q:"Запрещено ли въезжать на личном транспорте без допуска и разрешения бригады?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Кому разрешено передвигаться по городу в форме военнослужащего?", options:["Старшему офицерскому составу","Всем","Сержантам","Курсантам"], correct:0},
+    {q:"Запрещено ли спать или отдыхать в служебное время вне предусмотренных мест?", options:["Да, запрещено","Нет, разрешено","Только офицерам","Только в праздники"], correct:0},
+    {q:"Запрещены ли остановки на плацу на авиа- и автотранспорте?", options:["Да, запрещены, кроме установленных случаев","Нет, разрешены","Только для УВП","Только в праздники"], correct:0},
+    {q:"На сколько минут разрешена УВП кратковременная остановка у здания комендатуры?", options:["До 10 минут","До 30 минут","До 1 часа","Без ограничений"], correct:0},
+    {q:"Где разрешено УБ припарковаться при доставке новоприбывших из призывного пункта?", options:["У казармы, не более 10 минут","На плацу","У штаба на сутки","У комендатуры"], correct:0},
+    {q:"Где разрешено УБ припарковаться при доставке лиц на экскурсионное мероприятие?", options:["У штаба, не более 10 минут","На плацу","У казармы на сутки","У комендатуры"], correct:0},
+    {q:"Можно ли переходить плац пешком?", options:["Да, по кратчайшему пути","Нет, никогда","Только бегом","Только на авто"], correct:0},
+    {q:"Запрещено ли перемещаться по плацу бегом и на автомобилях?", options:["Да, запрещено, кроме прямых приказов командования","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Кто может приказать перемещаться по плацу бегом или на автомобилях?", options:["Командир бригады, его заместители, начальник штаба, командиры подразделений и их заместители","Любой сержант","Любой офицер","Пресс-служба"], correct:0},
+    {q:"Запрещено ли самовольно находиться в кабинете командиров?", options:["Да, запрещено","Нет, разрешено","Только сержантам","Только в праздники"], correct:0},
+    {q:"Запрещено ли посещать развлекательные заведения и участвовать в азартных играх в служебное время?", options:["Да, запрещено","Нет, разрешено","Только офицерам","Только в праздники"], correct:0},
+    {q:"Запрещено ли использовать рацию на частоте части на отвлечённые темы личного характера?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что запрещено использовать на построениях и перед вышестоящим начальством?", options:["Средства мобильной связи с выходом в интернет","Часы","Рацию","Только записные книжки"], correct:0},
+    {q:"Где разрешено использовать музыкальные инструменты и колонки?", options:["Только в казарме","Везде","На плацу","В штабе"], correct:0},
+    {q:"Кто может свободно передвигаться по штабу?", options:["Военнослужащие от звания майор и выше","Все","Только сержанты","Только курсанты"], correct:0},
+    {q:"Где разрешено курить на территории части?", options:["Только в курилке за казармой № 2","Везде","В штабе","На плацу"], correct:0},
+    {q:"Запрещено ли распивать спиртные напитки вблизи и внутри части?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли коверкать слова и употреблять нецензурные выражения при исполнении обязанностей?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли нарушать правила дорожного движения на территории части?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Когда разрешено снимать головной убор?", options:["В помещениях","Нигде","На плацу","В праздники"], correct:0},
+    {q:"Что запрещено использовать без разрешения командования?", options:["Цветографические схемы (ливреи) чужих подразделений","Свою форму","Любую рацию","Любой транспорт"], correct:0},
+    {q:"Чьи ливреи разрешены всем военнослужащим?", options:["Общие ливреи Министерства обороны и ВС РФ","Ливреи любого подразделения","Ливреи курсантов","Никакие"], correct:0},
+    {q:"Запрещено ли спать при несении службы в карауле, на постах и охране порядка?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Какую форму запрещено надевать военнослужащему?", options:["Форму, не соответствующую его подразделению и званию","Свою форму","Парадную форму","Любую"], correct:0},
+    {q:"Запрещено ли покидать место исполнения обязанностей без разрешения?", options:["Да, кроме обеда, отгула и увольнительной","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что допускается во время законного отдыха по правилам пропускного режима?", options:["Гражданская одежда","Форма чужого подразделения","Любая одежда","Только форма"], correct:0},
+    {q:"Что запрещено делать со служебным транспортом?", options:["Использовать в личных заинтересованных целях","Использовать по службе","Заправлять","Мыть"], correct:0},
+    {q:"Что запрещено делать со свистом и свистками в штабе?", options:["Использовать их","Свистеть только в праздники","Свистеть только офицерам","Ничего не запрещено"], correct:0},
+    {q:"Как долго сохраняются материалы конфликтов и нарушений при видеофиксации?", options:["Не менее 72 часов","Не менее суток","Не менее года","Не сохраняются"], correct:0},
+    {q:"На какой срок предоставляется отгул в течение смены?", options:["Как правило, до одного часа","До суток","До пяти часов","Без ограничений"], correct:0},
+    {q:"Сколько времени даётся военнослужащему на вступление в подразделение?", options:["48 часов","24 часа","7 дней","Час"], correct:0},
+    {q:"Запрещено ли находиться на службе бригады без какого-либо подразделения?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Куда запрещено посещать без допуска или служебного основания?", options:["Служебные помещения комендатуры и гауптвахту","В столовую","В казарму","На плац"], correct:0},
+    {q:"Допускается ли автоматическое увольнение по факту пяти задержаний или арестов за три дня?", options:["Нет, не допускается","Да, допускается","Только для сержантов","Только в праздники"], correct:0},
+    {q:"Запрещено ли требовать незаслуженное повышение путём давления на руководителей?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещена ли подача рапортов на повышение, отпуск, увольнение, обучение?", options:["Нет, в установленном порядке не запрещается","Да, запрещена","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли многократно обращаться с навязчивыми требованиями о повышении после мотивированного отказа?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли прекращать выполнение порученной задачи до её завершения без разрешения?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Является ли корректное обращение с жалобой или рапортом нарушением субординации?", options:["Нет, не является","Да, является","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли игнорировать текущие построения, сборы и распоряжения командующих?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Кто не обязан являться на вечернюю поверку?", options:["Военнослужащие в законном отпуске, отгуле или освобождённые по уважительным основаниям","Все","Только офицеры","Никто"], correct:0},
+    {q:"Запрещено ли отключаться от волны рации в рабочее время?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что запрещено нарушать при обращении с оружием при построении?", options:["Демонстрировать или применять его без законных оснований","Носить","Чистить","Хранить"], correct:0},
+    {q:"Запрещено ли неисполнение законных приказов уполномоченных командиров?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что обязателен при несанкционированном изменении отчётов?", options:["Исправления оформляются в установленном порядке","Ничего","Только рапорт","Только доклад"], correct:0},
+    {q:"Что делает отдел кадров [ОК]?", options:["Общебригадный кадровый контроль, ведение учёта личного состава и сопровождение кадровых процедур","Проводит задержания","Пишет новости","Готовит поставки"], correct:0},
+    {q:"Что проверяет кадровый аудит ОК?", options:["Актуальность сведений о военнослужащих, должностях, званиях, назначениях, переводах, отпусках и увольнениях","Только форму","Только оружие","Только транспорт"], correct:0},
+    {q:"Кому ОК доводит выявленные несоответствия?", options:["Командирам подразделений и командованию бригады","Гражданским","В Discord","Пресс-службе"], correct:0},
+    {q:"Что ведёт и обновляет ОК?", options:["Единую таблицу учёта личного состава бригады","Список гостей","Карму сотрудников","План закупок"], correct:0},
+    {q:"Что проверяет ОК в заявлениях на УКМБ?", options:["Полноту и корректность оформления, соответствие требованиям","Только подпись","Только дату","Только имя"], correct:0},
+    {q:"Что контролирует ОК в недельном плане подразделений?", options:["Соблюдение плана и своевременное заполнение таблиц с отчётами","Только цвет таблиц","Только имена","Только часы"], correct:0},
+    {q:"Принимает ли ОК кадровые решения?", options:["Нет, не принимает","Да, всегда","Только в праздники","Только офицерам"], correct:0},
+    {q:"Кто возглавляет управление военной полиции?", options:["Начальник УВП","Командир бригады","Начальник ОК","Командир УБ"], correct:0},
+    {q:"Что делает УВП с сообщениями о происшествиях?", options:["Принимает, документирует, проводит проверки и взаимодействует с компетентными органами","Игнорирует","Публикует","Удаляет"], correct:0},
+    {q:"Передаются ли материалы, относящиеся к компетенции прокуратуры или следствия, в эти органы?", options:["Да, в установленном порядке","Нет, остаются в УВП","Только в праздники","Только офицерам"], correct:0},
+    {q:"Для чего предназначен БСН ССО?", options:["Выполнение специальных задач, безопасность мероприятий, охрана объектов","Продажа оружия","Обучение курсантов","Публикации в сети"], correct:0},
+    {q:"Являются ли сведения о БСН ССО автоматически государственной тайной?", options:["Нет, режим секретности устанавливается только в порядке закона","Да, всегда","Только для сержантов","Только в праздники"], correct:0},
+    {q:"За что отвечает отдельный батальон снабжения [ОБС]?", options:["Поставки вооружения для ВС и других силовых структур, охрана и сопровождение конвоев","Только доставку пищи","Только патрули","Только документы"], correct:0},
+    {q:"Какие основные задачи у ОБС?", options:["Инициирование поставок, сопровождение грузов, содействие при перевозке","Обучение курсантов","Ведение таблицы учёта","Публикации новостей"], correct:0},
+    {q:"Что составляет ОБС ежедневно?", options:["Отчёты о количестве успешно выполненных поставок","Рапорты об отдыхе","Списки нарушителей","Планы отпусков"], correct:0},
+    {q:"Кто отвечает за работу учебного батальона?", options:["Командир УБ","Начальник УВП","Начальник ОК","Командир бригады"], correct:0},
+    {q:"Какие должности входят в учебный батальон?", options:["Помощник командира УБ по призыву и помощник командира УБ по КМБ","Только командир","Заместитель по финансам","Руководитель ПС"], correct:0},
+    {q:"Кто проводит экскурсии для потенциальных призывников?", options:["Помощник командира УБ по призыву","Начальник УВП","Пресс-служба","ОБС"], correct:0},
+    {q:"Кто организует занятия по огневой подготовке?", options:["Помощник командира УБ по КМБ","Начальник УВП","ОК","ПС"], correct:0},
+    {q:"От какого до какого звания УБ организует обучение военнослужащих?", options:["От Рядового до Сержанта","От Лейтенанта до Полковника","От Сержанта до Майора","Все звания"], correct:0},
+    {q:"Кем организуется церемония принятия Военной присяги?", options:["Помощником командира УБ по КМБ, по началу обучения","Пресс-службой","ОК","УВП"], correct:0},
+    {q:"Кто готовит заключение об успешном прохождении курса КМБ для оформления военного билета?", options:["Помощник командира УБ по КМБ","Начальник УВП","ОК","Командир бригады"], correct:0},
+    {q:"Каким законом руководствуется медицинская служба?", options:["№ 29-ФЗ","№ 34-ФЗ","№ 42-ФЗ","№ 52-ФЗ"], correct:0},
+    {q:"Что обеспечивает медицинская служба в части прав пациентов?", options:["Соблюдение врачебной тайны и прав пациента","Только выдачу лекарств","Только дежурства","Только перевозку"], correct:0},
+    {q:"Что включает приём и регистрация раненых в МС?", options:["Заполнение первичных медицинских карточек на лиц, получивших первую врачебную помощь","Только запись в журнал","Только звонок","Только фото"], correct:0},
+    {q:"Что проводит МС в отношении обмундирования и транспорта при заражении?", options:["Частичную дегазацию, дезактивацию, дезинфекцию","Только ремонт","Только утилизацию","Только осмотр"], correct:0},
+    {q:"Какую помощь оказывают раненым и больным в МС?", options:["Доврачебную и первую врачебную","Только психологическую","Только стоматологическую","Никакую"], correct:0},
+    {q:"Куда направляются пациенты при необходимости по работе МС?", options:["К компетентным медицинским специалистам с соблюдением № 29-ФЗ","В штаб","В УВП","В ОБС"], correct:0},
+    {q:"Что обеспечивает пресс-служба бригады?", options:["Подготовку, оформление и распространение официальной информации о деятельности бригады","Задержания","Поставки","Обучение курсантов"], correct:0},
+    {q:"Что делает пресс-служба перед публикацией сведений?", options:["Собирает и проверяет информацию, уточняет даты, должности, звания","Публикует без проверки","Спрашивает в чате","Ищет в интернете"], correct:0},
+    {q:"С кем согласуются публикации пресс-службы?", options:["С командиром бригады либо уполномоченным им должностным лицом","С любым сержантом","С гражданскими","Ни с кем"], correct:0},
+    {q:"Может ли пресс-служба самостоятельно отдавать служебные приказы?", options:["Нет, не может","Да, всегда","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что обязателен в публикациях пресс-службы?", options:["Проверенная информация и соответствие Уставу","Личное мнение автора","Слухи","Любые фото"], correct:0},
+    {q:"Форму какого подразделения обязан носить военнослужащий?", options:["Форму подразделения, к которому он отнесён","Любую понравившуюся","Форму УВП","Форму ПС"], correct:0},
+    {q:"Ношение формы других подразделений без разрешения — как расценивается?", options:["Запрещается","Разрешается","Только в праздники","Только офицерам"], correct:0},
+    {q:"Какие татуировки недопустимы при ношении установленной формы?", options:["Видимые на открытых участках тела","Любые","Только на спине","Только цветные"], correct:0},
+    {q:"Где татуировки недопустимы полностью?", options:["На лице, кистях рук и шее","На плечах","На ногах","На спине"], correct:0},
+    {q:"Какая причёска установлена для мужчин?", options:["Бритая голова, кроме старшего и высшего офицерского составов","Любая","Длинные волосы","Хвост"], correct:0},
+    {q:"Какая причёска допускается для старшего и высшего офицерского составов?", options:["Аккуратная стрижка","Бритая голова","Длинные волосы","Ирокез"], correct:0},
+    {q:"Какие волосы допускаются у женщин?", options:["Опрятные, естественного цвета, не препятствующие ношению формы и снаряжения","Любые","Неестественных цветов","Только короткие"], correct:0},
+    {q:"Можно ли окрашивать волосы в неестественные цвета?", options:["Нет, запрещено","Да, можно","Только офицерам","Только в праздники"], correct:0},
+    {q:"Каким должно быть лицо военнослужащего-мужчины?", options:["Чисто выбритым","С бородой","С бакенбардами","С усами без ограничения"], correct:0},
+    {q:"Что допускается у старшего и высшего офицерского составов на лице?", options:["Аккуратные усы и щетина","Борода","Бакенбарды","Лохматость"], correct:0},
+    {q:"Что недопустимо на лице военнослужащего?", options:["Яркий макияж, пирсинг и рисунки","Часы","Улыбка","Короткая стрижка"], correct:0},
+    {q:"Какие украшения допускаются на службе?", options:["Наручные часы, обручальное кольцо и неброские серьги для женщин","Любые","Только цепи","Только кольца на всех пальцах"], correct:0},
+    {q:"Какая символика недопустима на форме?", options:["Запрещённая законодательством","Любая","Только логотипы игр","Только красная"], correct:0},
+    {q:"Что такое субординация?", options:["Система иерархических отношений, определяющая порядок подчинения военнослужащих своим командирам","Правило ставить лайки","Порядок парковки","Список каналов"], correct:0},
+    {q:"Как правильно обратиться к военнослужащему?", options:["Товарищ Звание Фамилия, разрешите...","Эй, слушай","Привет, командир","Как дела, боец"], correct:0},
+    {q:"Что означает согласие в ответ на вопрос начальника?", options:["Так точно","Ок","Ага","Есть"], correct:0},
+    {q:"Что означает несогласие в ответ на вопрос начальника?", options:["Никак нет","Нет","Не хочу","Нельзя"], correct:0},
+    {q:"Какой ответ даётся при выполнении приказа?", options:["Есть","Ок","Ага","Ладно"], correct:0},
+    {q:"Какой ответ даётся при незнании ответа на вопрос?", options:["Не могу знать!","Не знаю","Без понятия","Спроси другого"], correct:0},
+    {q:"Как извиняется военнослужащий?", options:["Виноват, исправлюсь","Прости","Моя ошибка","Ладно-ладно"], correct:0},
+    {q:"Как приветствует военнослужащий старшего по званию?", options:["Здравия желаю, товарищ Ефрейтор Пупкин","Привет","Здорово","Добрый день, командир"], correct:0},
+    {q:"С каким словом обращаются к гражданским лицам?", options:["Гражданин или Гражданка","Товарищ","Господин","Друг"], correct:0},
+    {q:"На какое местоимение обращаются военнослужащие друг к другу по служебным вопросам?", options:["Вы","Ты","Ку","Слушай"], correct:0},
+    {q:"Распространяются ли приветствия на общение с любым человеком независимо от должности?", options:["Да, распространяются","Нет","Только на офицеров","Только на гражданских"], correct:0},
+    {q:"Запрещены ли словесные перепалки с использованием мата в рации?", options:["Да, запрещены","Нет, разрешены","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли засорять служебную частоту посторонним шумом?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Запрещено ли игнорировать обращения и сообщения в рацию?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Какой тег у отдела кадров?", options:["[ОК] или ОК |","[КАД]","[HR]","[ОТ]"], correct:0},
+    {q:"Какой тег у пресс-службы?", options:["[ПС] или ПС |","[ПРЕСС]","[PR]","[МИД]"], correct:0},
+    {q:"Какой тег у отделения военной полиции?", options:["[УВП] или УВП |","[ПОЛИЦИЯ]","[ВП]","[ПАТРУЛЬ]"], correct:0},
+    {q:"Какой тег у батальона специального назначения?", options:["[БСН ССО] или БСН ССО |","[СОБР]","[СПН]","[ОМОН]"], correct:0},
+    {q:"Какой тег у отдельного батальона снабжения?", options:["[ОБС] или ОБС |","[ТЫЛ]","[СНАБ]","[СКЛАД]"], correct:0},
+    {q:"Какой тег у учебного батальона?", options:["[УБ] или УБ |","[УЧЕБКА]","[УЧ]","[АКАДЕМИЯ]"], correct:0},
+    {q:"Какой тег у медицинской службы?", options:["[МС] или МС |","[МЕД]","[МЧС]","[ЗДР]"], correct:0},
+    {q:"Какой тег у академии учебного батальона?", options:["[А] или А |","[АКАД]","[УЧА]","[УБА]"], correct:0},
+    {q:"У кого нет тегов подразделений?", options:["У полковников и вышестоящих","У сержантов","У курсантов","У гражданских"], correct:0},
+    {q:"Требует ли доклад в наряде тега подразделения?", options:["Нет, не требует","Да, требует","Только в праздники","Только офицерам"], correct:0},
+    {q:"Что означает Код 1?", options:["Состояние стабильно, без происшествий, обстановка спокойная","Всеобщая тревога","Вооружённое нападение","Пожар"], correct:0},
+    {q:"Что означает Код 2?", options:["Скопление подозрительных личностей, нарушение общественного порядка","Всеобщая тревога","Пожар","Обвал"], correct:0},
+    {q:"Что означает Код 3?", options:["Проникновение на территорию, вооружённое нападение, массовое нарушение порядка","Спокойная обстановка","Праздник","Обед"], correct:0},
+    {q:"Что означает Код 4 и кто его объявляет?", options:["Всеобщая тревога, объявляет только командир бригады и его заместители","Обед, объявляет любой сержант","Праздник","Смена караула"], correct:0},
+    {q:"Что означает Код Синий?", options:["Всеобщее построение, на которое должны явиться все свободные военнослужащие","Пожарная тревога","Отбой","Обед"], correct:0},
+    {q:"С какого звания объявляется Код Синий?", options:["С Майора","С Ефрейтора","С Сержанта","С Лейтенанта"], correct:0},
+    {q:"С какого звания объявляется Код Красный запрос помощи?", options:["С Младшего Лейтенанта","С Майора","С Сержанта","С Рядового"], correct:0},
+    {q:"С какого звания объявляется Код Красный общий?", options:["С Подполковника","С Младшего Лейтенанта","С Майора","С Полковника"], correct:0},
+    {q:"Что такое воинская дисциплина?", options:["Строгое соблюдение всеми военнослужащими установленных правил и порядка","Только посещаемость","Только форма","Только часы"], correct:0},
+    {q:"На чём основывается воинская дисциплина?", options:["Осознании воинского долга и личной ответственности, правовой основе, уважении чести","Страхе наказания","Премиях","Угрозах"], correct:0},
+    {q:"Кто отвечает за состояние воинской дисциплины в бригаде?", options:["Командиры и заместители, начальник штаба, личный состав УВП","Только командир бригады","Только УВП","Только ОК"], correct:0},
+    {q:"Что предполагает единоначалие?", options:["Право командира отдавать законные приказы и обязанность подчинённого исполнять их","Право любого отдавать приказы","Обязанность исполнять любые приказы","Отмену подчинения"], correct:0},
+    {q:"Подлежат ли исполнению заведомо незаконные приказы?", options:["Нет, не подлежат","Да, подлежат всегда","Только в праздники","Только офицерам"], correct:0},
+    {q:"Куда военнослужащий вправе обратиться при разногласиях по приказу?", options:["К вышестоящему начальству или в административные органы военной службы","В Discord","К гражданским","Никуда"], correct:0},
+    {q:"Что обязаны знать командиры о подчинённых?", options:["Их нужды и запросы, добиваться их удовлетворения","Только статик","Только звания","Только имена"], correct:0},
+    {q:"В чём состоит основная задача операции поставки?", options:["Загрузка автомашин и доставка груза в полном объёме без утрат и непредвиденных задержек","Только загрузка","Только доставка до середины пути","Только отчёт"], correct:0},
+    {q:"Запрещено ли во время мероприятия самовольно прекращать выполнение порученной задачи?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Как действуют военнослужащие при угрозе безопасности?", options:["В пределах должностных полномочий, законодательства и законных распоряжений ответственного руководителя","По личному усмотрению","Как получится","Только по приказу сержанта"], correct:0},
+    {q:"Может ли приказ отменять требования законодательства о применении силы и оружия?", options:["Нет, не может","Да, всегда","Только в праздники","Только офицерам"], correct:0},
+    {q:"Как составляются отчёты?", options:["Строго по форме","В свободной форме","Устно","В рации"], correct:0},
+    {q:"Запрещено ли несанкционированно удалять или изменять утверждённые отчёты?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Когда можно удалить свой отчёт и создать новый?", options:["Если заметил ошибку сам, до его проверки","В любой момент","После проверки","Через месяц"], correct:0},
+    {q:"Кто подаёт еженедельные отчёты о работе командиру бригады?", options:["Военнослужащие в званиях майора и подполковника, ответственные за руководство подразделениями","Все сержанты","Курсанты","Гражданские"], correct:0},
+    {q:"Кто обязан оставлять недельный отчёт?", options:["Каждый сотрудник подразделения, если это требуется руководством","Только офицеры","Только сержанты","Никто"], correct:0},
+    {q:"Что обязательно при повышении до младшего лейтенанта и выше?", options:["Наличие военного билета","Наличие премии","Только стаж","Только согласие УВП"], correct:0},
+    {q:"По какой системе проходит повышение военнослужащего?", options:["Строго по системе повышения своего подразделения","По личному желанию","По стажу в игре","По количеству часов"], correct:0},
+    {q:"Запрещено ли обходить систему повышений?", options:["Да, запрещено","Нет, разрешено","Только в праздники","Только офицерам"], correct:0},
+    {q:"Кем оформляется повышение?", options:["Уполномоченным должностным лицом по представлению руководителя подразделения","Любым сержантом","Самим военнослужащим","Пресс-службой"], correct:0},
+    {q:"Запрещено ли использовать материалы из предыдущих отчётов в новый отчёт?", options:["Да, запрещено","Нет, разрешено","Только свои","Только в праздники"], correct:0},
+    {q:"Когда проводятся плановые повышения?", options:["После вечерней поверки, с 22:00","Утром","В обед","В любое время"], correct:0},
+    {q:"Какой федеральный закон регулирует оборону в уставе бригады?", options:["№ 52-ФЗ Об обороне","№ 54-ФЗ","№ 29-ФЗ","№ 42-ФЗ"], correct:0},
+    {q:"Какой федеральный закон регулирует государственную службу в уставе?", options:["№ 54-ФЗ О государственной службе","№ 52-ФЗ","№ 34-ФЗ","№ 90-ФЗ"], correct:0},
+    {q:"Каким кодексом регулируются отношения по контрактам и взысканиям?", options:["Трудовым кодексом РФ","Гражданским кодексом","Уголовным кодексом","Налоговым кодексом"], correct:0},
+    {q:"Каким кодексом регулируется применение силы и оружия?", options:["Процессуальным кодексом РФ, глава III","Гражданским кодексом","Таможенным кодексом","Жилищным кодексом"], correct:0},
+    {q:"Что является целью внутренней службы в части?", options:["Поддержание внутреннего порядка и воинской дисциплины, боевой готовности и безопасности службы","Только занятость","Только досуг","Только отчётность"], correct:0},
+    {q:"Что развивает выполнение требований внутренней службы?", options:["Чувство ответственности, самостоятельность, аккуратность и добросовестность","Только страх","Только усталость","Только дисциплинарный навык"], correct:0},
+    {q:"Что позволяет воинское товарищество, кроме повседневных задач?", options:["Выдерживать тяжёлые испытания в боевой обстановке","Играть лучше","Экономить время","Избегать докладов"], correct:0},
+    {q:"Кого военнослужащий обязан удерживать от недостойных поступков?", options:["Себя и других военнослужащих","Только гражданских","Только курсантов","Никого"], correct:0},
+    {q:"Чем военнослужащий обязан помогать товарищам?", options:["Словом и делом, выручать из опасности","Только словами","Только материально","Ничем"], correct:0},
+  ],
+  test2: [
+    { q: "Что проверяется на утреннем осмотре?", options: ["Внешний вид и состояние снаряжения", "Личные письма", "Настроение", "Расписание транспорта"], correct: 0 },
+    { q: "Как хранится личное имущество?", options: ["В отведённых местах по установленному порядку", "Где удобно", "У товарищей", "В кармане формы"], correct: 0 },
+    { q: "Когда проводится вечерняя поверка?", options: ["Перед отбоем", "После подъёма", "В обед", "По желанию"], correct: 0 },
+    { q: "Что делается по сигналу «Отбой»?", options: ["Прекращаются занятия, соблюдается тишина", "Начинаются занятия", "Завтрак", "Построение"], correct: 0 },
+    { q: "Кто первым входит в помещение подразделения?", options: ["Командир", "Младший по званию", "Любой проходящий", "Дневальный"], correct: 0 }
+  ],
+  test3: [
+    { q: "Как докладывает дневальный при прибытии командира?", options: ["«Товарищ командир, во время моего дежурства…»", "Молчит", "Уходит с поста", "Машет рукой"], correct: 0 },
+    { q: "Что означает «принять пост»?", options: ["Сменить предыдущего и доложить о приёме поста", "Осмотреться и уйти", "Проверить телефон", "Отдохнуть"], correct: 0 },
+    { q: "Как обращается курсант к преподавателю?", options: ["«Товарищ преподаватель»", "«Эй»", "«Привет»", "Без обращения"], correct: 0 },
+    { q: "Что делается перед приёмом пищи?", options: ["Мытьё рук по команде", "Прогулка", "Спортивные игры", "Проверка оружия"], correct: 0 },
+    { q: "Как реагировать на команду «Смирно»?", options: ["Принять строевую стойку", "Сесть", "Смеяться", "Повернуться спиной"], correct: 0 }
+  ]
+};
+
+(function qtzStyle(){
+  const s=document.createElement('style');
+  s.textContent='.qtz-options{display:grid;gap:8px;margin:14px 0}.qtz-options label{display:flex;gap:10px;align-items:flex-start;border:1px solid #56604d;padding:10px 12px;cursor:pointer}.qtz-options input{width:auto;min-width:0;flex:none;margin-top:3px}';
+  document.head.append(s);
+})();
+
+function qtzShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function qtzReady(){return QTZ_SCRIPT_URL && !QTZ_SCRIPT_URL.includes('ВСТАВЬ');}
+function qtzFetch(params){
+  return new Promise((resolve,reject)=>{
+    const cb='qtzcb'+Date.now()+Math.floor(Math.random()*100000);
+    const cleanup=()=>{try{delete window[cb];}catch(e){window[cb]=undefined;}s.remove();};
+    window[cb]=d=>{cleanup();(d&&d.status==='ok')?resolve(d):reject(Error((d&&d.error)||'Скрипт вернул ошибку'));};
+    const s=document.createElement('script');
+    s.onerror=()=>{cleanup();reject(Error('Ошибка сети: скрипт не отвечает'));};
+    s.src=QTZ_SCRIPT_URL+'?callback='+cb+'&'+new URLSearchParams(params).toString();
+    document.head.append(s);
+  });
+}
+
+async function examTab(c,seq){
+  let card={};
+  try{
+    const r=await rpc('vch_training_report',{p_student:current.id});
+    if(seq!==pageSeq)return;
+    card=r.card||{};
+  }catch(e){
+    if(seq!==pageSeq)return;
+    c.append(el('h2','Персональный допуск к экзамену'));
+    c.append(el('p','Не удалось проверить допуск: '+e.message,'muted'));
+    return;
+  }
+  c.replaceChildren();
+  c.append(el('h2','Персональный допуск к экзамену'));
+  c.append(el('h3',card.admitted?'Допуск выдан':'Допуск не выдан',card.admitted?'training-pass':'muted'));
+  if(card.note)c.append(el('p',card.note));
+  if(!card.admitted){c.append(el('p','Тестирование недоступно: допуск не выдан.','muted'));return;}
+  qtzShowForm(c,seq);
+}
+
+function qtzShowForm(c,seq){
+  c.replaceChildren();
+  c.append(el('h2','Анкета'),el('p','Данные подтягиваются из профиля — при необходимости исправьте.','muted'));
+  const f=el('form',null,'cms-form');
+  const fio=field(f,'Имя Фамилия','fio',current?.full_name||'');
+  const st=field(f,'Статический ID','static',current?.static_id||'');
+  submitForm(f,async()=>{
+    const fv=fio.value.trim(),sv=st.value.trim();
+    if(!fv||!sv)throw Error('Заполните имя и статик.');
+    if(!qtzReady())return qtzShowTests(c,fv,sv);
+    const r=await qtzFetch({action:'check',fio:fv,'static':sv});
+    if(seq!==pageSeq)return;
+    if(r.attempts>=3)throw Error('Лимит попыток на сегодня исчерпан. Обратитесь к руководству.');
+    qtzShowTests(c,fv,sv);
+  });
+  const btn=f.querySelector('button');btn.textContent='Продолжить';
+  c.append(f);
+}
+
+function qtzShowTests(c,fioV,stV){
+  c.replaceChildren();
+  c.append(el('h2','Выберите тест'),el('p',`${fioV} · статик ${stV}`,'muted'));
+  for(const t of QTZ_TESTS){
+    const bank=QTZ_QUESTIONS[t.id]||[];
+    const row=el('div',null,'training-row');
+    row.append(el('strong',t.name+' ('+Math.min(QTZ_COUNT,bank.length)+' вопросов)'),portalButton('Пройти',()=>qtzShowPass(c,t,fioV,stV),false));
+    c.append(row);
+  }
+  c.append(portalButton('Изменить анкету',()=>qtzShowForm(c,pageSeq)));
+}
+
+function qtzShowPass(c,t,fioV,stV){
+  c.replaceChildren();
+  c.append(el('h2',t.name),el('p','Введите пароль доступа к тесту.','muted'));
+  const f=el('form',null,'cms-form');
+  const p=field(f,'Пароль','pass');p.type='password';
+  submitForm(f,()=>{
+    if(p.value.trim().toUpperCase()!==t.password.toUpperCase())throw Error('Неверный пароль. Запросите пароль у руководства.');
+    qtzShowQuiz(c,t,fioV,stV);
+  });
+  const btn=f.querySelector('button');btn.textContent='Войти в тест';
+  c.append(f);
+  c.append(portalButton('Назад к тестам',()=>qtzShowTests(c,fioV,stV)));
+}
+
+function qtzShowQuiz(c,t,fioV,stV){
+  const bank=qtzShuffle([...(QTZ_QUESTIONS[t.id]||[])]);
+  if(bank.length<5){
+    c.replaceChildren();
+    c.append(el('h2',t.name),el('p','Банк вопросов этого теста пуст. Сообщите руководству.','muted'));
+    return;
+  }
+  const qs=bank.slice(0,Math.min(QTZ_COUNT,bank.length));
+  const answers=Array(qs.length).fill(null);
+  let i=0;
+  const box=el('div');
+  c.replaceChildren();
+  c.append(box);
+  const draw=()=>{
+    box.replaceChildren(el('small','Вопрос '+(i+1)+' из '+qs.length),el('h3',qs[i].q));
+    const opts=el('div',null,'qtz-options');
+    qs[i].options.forEach((v,j)=>{
+      const l=el('label');
+      const r=el('input');r.type='radio';r.name='q';r.checked=answers[i]===j;
+      r.onchange=()=>{answers[i]=j;draw();};
+      l.append(r,el('span',v));
+      opts.append(l);
+    });
+    box.append(opts);
+    const actions=el('div',null,'actions');
+    if(i>0){const prev=portalButton('Назад',async()=>{i--;draw();});actions.append(prev);}
+    if(i<qs.length-1){const next=portalButton('Далее',async()=>{i++;draw();},false);next.disabled=answers[i]===null;actions.append(next);}
+    else{const fin=portalButton('Завершить',async()=>{qtzFinish(c,t,fioV,stV,qs.reduce((s,q,k)=>s+(answers[k]===q.correct?1:0),0),qs.length);},false);fin.disabled=answers.some(x=>x===null);actions.append(fin);}
+    box.append(actions);
+  };
+  draw();
+}
+
+async function qtzFinish(c,t,fioV,stV,score,total){
+  c.replaceChildren();
+  c.append(el('h2','Результат'));
+  c.append(el('p',`Тест «${t.name}»: ${score} из ${total} (${Math.round(score/total*100)}%)`));
+  const msg=el('p',null,'muted');
+  if(!qtzReady()){
+    msg.textContent='Демо-режим: ссылка на скрипт не настроена, результат не сохраняется.';
+  }else{
+    try{
+      await qtzFetch({action:'save',fio:fioV,'static':stV,sheet:t.sheet,score:String(score),total:String(total)});
+      msg.textContent='Результат записан в таблицу.';
+    }catch(err){
+      msg.textContent='Не удалось записать результат в таблицу, сообщите руководству. ('+err.message+')';
+    }
+  }
+  c.append(msg);
+  const row=el('div',null,'actions');row.append(portalButton('На главную портала',()=>showPage('home')),portalButton('Пройти ещё раз',()=>qtzShowForm(c,pageSeq),false));c.append(row);
+}
 
 start().catch(e=>notice(e.message||'Ошибка запуска'));
 </script></body></html>
