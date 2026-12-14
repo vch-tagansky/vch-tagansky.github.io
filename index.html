@@ -186,7 +186,7 @@ const callbackError = callbackParams.get('error_description') || fragmentParams.
 const callbackCode = callbackParams.get('code');
 const siteUrl = new URL(location.pathname, location.origin).href;
 async function start(){if(!PUBLIC_KEY.startsWith('sb_publishable_')&&!PUBLIC_KEY.startsWith('eyJ')){notice('Настройка: вставьте публичный ключ Supabase в index.html.');$('signin').disabled=true;return;}if(!window.supabase){notice('Не удалось загрузить библиотеку Supabase.');return;}db=window.supabase.createClient(URL_SUPABASE,PUBLIC_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){current=null;pendingDiscordCredentials=null;discordCallbackSent=false;clearInterval(roleSyncTimer);clearTimeout(roleRetryTimer);const e=Error('Сессия завершена. Войдите через Discord.');e.code='auth_required';showSyncError(e);}});$('signin').onclick=login;$('sync').onclick=()=>refreshDiscordRoles(true);$('logout').onclick=logout;$('exit').onclick=logout;$('staticForm').onsubmit=save;
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){current=null;pendingDiscordCredentials=null;discordCallbackSent=false;clearInterval(roleSyncTimer);clearTimeout(roleRetryTimer);clearTimeout(roleExpiryTimer);roleRetryAt=0;const e=Error('Сессия завершена. Войдите через Discord.');e.code='auth_required';showSyncError(e);}});$('signin').onclick=login;$('sync').onclick=()=>refreshDiscordRoles(true);$('logout').onclick=logout;$('exit').onclick=logout;$('staticForm').onsubmit=save;
 if(callbackError){history.replaceState(null,'',siteUrl);notice('Ошибка авторизации Discord/Supabase: '+callbackError);return;}
 let session;
 if(callbackCode){notice('Завершаем авторизацию…');$('signin').disabled=true;try{const {data,error}=await db.auth.exchangeCodeForSession(callbackCode);if(error)throw error;session=data.session;}catch(e){notice('Не удалось создать сессию: '+e.message);return;}finally{history.replaceState(null,'',siteUrl);$('signin').disabled=false;}}else{const {data,error}=await db.auth.getSession();if(error){showSyncError(error);watchDiscordRoles();scheduleRoleRetry(error);return;}session=data.session;}
@@ -195,7 +195,7 @@ if(!session){if(sessionStorage.getItem('vch_login_pending'))notice('Возвра
  $('exit').hidden=false;
 await restoreOwnProfile(session);watchDiscordRoles();
 notice('Проверяем данные Discord…');$('signin').disabled=true;
-roleSyncBusy=true;try{await syncInitial(session);}catch(e){showSyncError(e);scheduleRoleRetry(e);}finally{roleSyncBusy=false;$('signin').disabled=false;}}
+roleSyncBusy=true;try{await syncInitial(session);}catch(e){await handleSyncFailure(e);}finally{roleSyncBusy=false;$('signin').disabled=false;}}
 let pendingDiscordCredentials=null;
 async function fetchDiscordProfile(session){
  if(!session?.user?.id)throw Error('Сессия отсутствует. Войдите через Discord.');
@@ -214,7 +214,7 @@ async function fetchDiscordProfile(session){
   if(attempt<3)await new Promise(r=>setTimeout(r,1500*(attempt+1)));
  }
  const {data,error}=result;
- if(error){let message=error.message||'Ошибка синхронизации',code='';const status=error.context?.status;try{const details=await error.context.json();if(typeof details.error==='string')message=details.error;code=details.code||'';}catch{}const e=Error(message);e.code=code||(status===401?'auth_required':'');e.status=status;throw e;}
+ if(error){let message=error.message||'Ошибка синхронизации',code='',retryAfter=0;const status=error.context?.status;try{const details=await error.context.json();if(typeof details.error==='string')message=details.error;code=details.code||'';retryAfter=Number(details.retry_after)||0;}catch{}const e=Error(message);e.code=code||(status===401?'auth_required':'');e.status=status;e.retryAfter=retryAfter;throw e;}
  if(!data?.success||!data.profile)throw Error(typeof data?.error==='string'?data.error:'Профиль не получен');
  pendingDiscordCredentials=null;discordCallbackSent=true;try{sessionStorage.removeItem('vch_discord_handoff_user');}catch{}$('reauthDiscord').hidden=true;
  const profile=data.profile; const own=await query(db.from('vch_personnel').select('department_override').eq('id',profile.id).single()); return {...profile,department_override:own.department_override};
@@ -225,8 +225,8 @@ async function restoreOwnProfile(session){
  if(current && current.id!==session.user.id)current=null;
  try{const p=await query(db.from('vch_personnel').select('*').eq('id',session.user.id).maybeSingle());if(p){current=p;render(p);await loadRoleNames();}}catch(e){console.warn('Own profile unavailable',e.code);}
 }
-function showSyncError(e){$('reauthDiscord').hidden=!['discord_reauth','identity_mismatch','auth_required'].includes(e.code);++pageSeq;portalReady=false;trainingStaff=false;examAccess=false;portalAdmin=false;portalOwner=false;siteContentStaff=false;staticReviewer=false;adminData=null;departments=[];unitRoles=[];for(const id of ['nav','portalPage','adminPanel','mobileNavToggle'])$(id).hidden=true;$('pageContent').replaceChildren();$('unitTabs').replaceChildren();$('adminPanel').hidden=true;$('peopleList').replaceChildren();$('roleList').replaceChildren();if($('profileTrainingReport')){$('profileTrainingReport').replaceChildren();$('profileTrainingReport').hidden=true;}updateAdminBadge();if(current){$('login').hidden=true;$('profile').hidden=false;$('headerProfile').hidden=false;$('staticForm').hidden=true;pageKey='profile';$('profileRetry').hidden=['discord_reauth','identity_mismatch','auth_required'].includes(e.code);}else{$('login').hidden=false;$('profile').hidden=true;$('headerProfile').hidden=true;$('exit').hidden=false;$('retrySync').hidden=false;}notice((e.code==='auth_required'?'Требуется повторный вход. ':'Проверка доступа: ')+(e.message||'Ошибка')+'. Закрытые разделы временно недоступны. После восстановления доступа сайт вернётся к сохранённой вкладке и доступному черновику экзамена.');}
-async function syncInitial(session){if(!session?.user?.id)throw Error('Сессия отсутствует. Войдите через Discord.');current=await fetchDiscordProfile(session);$('retrySync').hidden=true;$('profileRetry').hidden=true;render(current);await loadRoleNames();await loadAdmin();await initPortal();if(!portalReady)throw Error('Служебные права не подтверждены');watchDiscordRoles();notice(current.is_active?'Данные обновлены.':'Профиль получен. Проверьте статус службы.');}
+function showSyncError(e){clearTimeout(roleExpiryTimer);$('reauthDiscord').hidden=!['discord_reauth','identity_mismatch','auth_required'].includes(e.code);++pageSeq;portalReady=false;trainingStaff=false;examAccess=false;portalAdmin=false;portalOwner=false;siteContentStaff=false;staticReviewer=false;adminData=null;departments=[];unitRoles=[];for(const id of ['nav','portalPage','adminPanel','mobileNavToggle'])$(id).hidden=true;$('pageContent').replaceChildren();$('unitTabs').replaceChildren();$('adminPanel').hidden=true;$('peopleList').replaceChildren();$('roleList').replaceChildren();if($('profileTrainingReport')){$('profileTrainingReport').replaceChildren();$('profileTrainingReport').hidden=true;}updateAdminBadge();if(current){$('login').hidden=true;$('profile').hidden=false;$('headerProfile').hidden=false;$('staticForm').hidden=true;pageKey='profile';$('profileRetry').hidden=['discord_reauth','identity_mismatch','auth_required'].includes(e.code);}else{$('login').hidden=false;$('profile').hidden=true;$('headerProfile').hidden=true;$('exit').hidden=false;$('retrySync').hidden=false;}notice((e.code==='auth_required'?'Требуется повторный вход. ':'Проверка доступа: ')+(e.message||'Ошибка')+'. Закрытые разделы временно недоступны. После восстановления доступа сайт вернётся к сохранённой вкладке и доступному черновику экзамена.');}
+async function syncInitial(session){if(!session?.user?.id)throw Error('Сессия отсутствует. Войдите через Discord.');current=await fetchDiscordProfile(session);$('retrySync').hidden=true;$('profileRetry').hidden=true;render(current);await loadRoleNames();await loadAdmin();await initPortal();if(!portalReady)throw Error('Служебные права не подтверждены');watchDiscordRoles();roleRetryAt=0;clearTimeout(roleRetryTimer);armRoleExpiry();notice(current.is_active?'Данные обновлены.':'Профиль получен. Проверьте статус службы.');}
 $('retrySync').onclick=()=>refreshDiscordRoles(true);
 $('profileRetry').onclick=()=>refreshDiscordRoles(true);
 $('reauthDiscord').onclick=login;
@@ -270,12 +270,26 @@ function restoreRoute(){const stored=rememberedRoute?.user===current?.id?remembe
 }
 
 function myUnits(){const assigned=String(current?.department_override||'').trim();if(assigned){const d=departments.find(d=>d.name===assigned);return d?[d.code]:[];}const a=[...new Set(unitRoles.filter(r=>current?.roles?.includes(r.role_id)).map(r=>r.unit))];return a.some(u=>u!=='УБ')?a.filter(u=>u!=='УБ'):a;}
-let roleSyncBusy=false, roleSyncTimer=null, roleRetryTimer=null, lastRoleCheck=0;
-function scheduleRoleRetry(e){clearTimeout(roleRetryTimer);if(['auth_required','discord_reauth','identity_mismatch','not_member'].includes(e?.code)||e?.status===401||e?.status===403)return;roleRetryTimer=setTimeout(()=>{if(!document.hidden&&navigator.onLine!==false)refreshDiscordRoles(true);},15000);}
+let roleSyncBusy=false, roleSyncTimer=null, roleRetryTimer=null, lastRoleCheck=0, roleRetryAt=0, roleExpiryTimer=null;
+const ROLE_INTERVAL=30*60*1000, ROLE_VALIDITY=35*60*1000;
+function terminalSyncError(e){return ['auth_required','discord_reauth','identity_mismatch','not_member'].includes(e?.code)||e?.status===401||e?.status===403;}
+function scheduleRoleRetry(e){clearTimeout(roleRetryTimer);roleRetryAt=0;if(terminalSyncError(e))return;const delay=Math.max(30000,Math.ceil((Number(e?.retryAfter)||0)*1000));roleRetryAt=Date.now()+delay;roleRetryTimer=setTimeout(()=>{if(!document.hidden&&navigator.onLine!==false)refreshDiscordRoles(true);},Math.min(delay,2147483647));}
+function armRoleExpiry(){clearTimeout(roleExpiryTimer);const stamp=Date.parse(current?.last_sync||'');if(!Number.isFinite(stamp))return;const wait=Math.max(0,stamp+ROLE_VALIDITY-Date.now());const id=current.id, sync=current.last_sync;roleExpiryTimer=setTimeout(()=>refreshCachedExpiry(id,sync),Math.min(wait+1000,2147483647));}
+async function refreshCachedExpiry(id,sync){if(!portalReady||current?.id!==id||current?.last_sync!==sync)return;let valid=false;try{valid=await rpc('vch_portal_member')===true;}catch{}if(!portalReady||current?.id!==id||current?.last_sync!==sync)return;if(valid){roleExpiryTimer=setTimeout(()=>refreshCachedExpiry(id,sync),30000);return;}showSyncError(Error('Не удалось подтвердить актуальность прав'));if(!roleRetryAt)scheduleRoleRetry({});}
+async function handleSyncFailure(e){
+ if(!terminalSyncError(e)&&current){try{
+  const {data,error}=await db.auth.getSession();if(error||data.session?.user?.id!==current.id)throw Error('Сессия не подтверждена');
+  if(await rpc('vch_portal_member')===true){
+   if(!portalReady){await restoreOwnProfile(data.session);await loadAdmin();await initPortal();}
+   if(portalReady){armRoleExpiry();notice('Discord временно недоступен. Ранее подтверждённые права сохранены; проверка повторится автоматически.');$('profileRetry').hidden=true;scheduleRoleRetry(e);return;}
+  }
+ }catch{}}
+ showSyncError(e);scheduleRoleRetry(e);
+}
 
 function roleFingerprint(p){return JSON.stringify([p.id,[...(p.roles||[])].sort(),p.rank,p.position,p.department,p.department_override,p.service_status,p.is_active,p.access_level]);}
 async function refreshDiscordRoles(force=false){
- if(roleSyncBusy||(!force&&(document.hidden||Date.now()-lastRoleCheck<30*60*1000)))return;
+ if(roleSyncBusy||navigator.onLine===false||(roleRetryAt>Date.now())||(!force&&(document.hidden||Date.now()-lastRoleCheck<ROLE_INTERVAL)))return;
  roleSyncBusy=true;lastRoleCheck=Date.now();
  try{
   const {data,error}=await db.auth.getSession();if(error)throw error;
@@ -288,11 +302,11 @@ async function refreshDiscordRoles(force=false){
   if(changed||!portalReady||trainingStaff!==staff||siteContentStaff!==content||portalOwner!==owner||portalAdmin!==delegatedAdmin||(adminData!==null&&!admin)||staticReviewer!==reviewer||examAccess!==examRight){
    ++pageSeq;portalReady=false;$('nav').hidden=true;$('portalPage').hidden=true;$('adminPanel').hidden=true;$('pageContent').replaceChildren();$('login').hidden=true;$('retrySync').hidden=true;render(current);await loadRoleNames();await loadAdmin();await initPortal();if(!portalReady)throw Error('Не удалось обновить права доступа');
   }
-  clearTimeout(roleRetryTimer);if(pendingCourseRestore?.seq===pageSeq&&portalReady){const route=pendingCourseRestore;await showPage(route.key,route.tab);} $('profileRetry').hidden=true;updateAdminBadge();notice('Роли и права доступа обновлены.');
- }catch(e){if(current&&portalReady&&!['auth_required','discord_reauth','identity_mismatch','not_member'].includes(e.code)&&e.status!==401&&e.status!==403){let valid=false;try{valid=await rpc('vch_portal_member')===true;}catch{}if(valid){notice('Временная ошибка проверки Discord. Сессия сохранена; повторим проверку.');$('profileRetry').hidden=true;}else showSyncError(e);}else showSyncError(e);scheduleRoleRetry(e);}finally{roleSyncBusy=false;}
+  clearTimeout(roleRetryTimer);roleRetryAt=0;lastRoleCheck=Date.now();armRoleExpiry();if(pendingCourseRestore?.seq===pageSeq&&portalReady){const route=pendingCourseRestore;await showPage(route.key,route.tab);} $('profileRetry').hidden=true;updateAdminBadge();notice('Роли и права доступа обновлены.');
+ }catch(e){await handleSyncFailure(e);}finally{roleSyncBusy=false;}
 }
-let examPermissionBusy=false;async function refreshExamPermission(){if(examPermissionBusy||!portalReady||!current||document.hidden)return;examPermissionBusy=true;try{const next=await rpc('vch_personal_exam_access');if(next!==examAccess&&portalReady){await initPortal();}}catch{}finally{examPermissionBusy=false;}}function onRoleFocus(){refreshDiscordRoles(!portalReady);refreshExamPermission();}function onNetworkReturn(){refreshDiscordRoles(true);}
-function watchDiscordRoles(){lastRoleCheck=Date.now();clearInterval(roleSyncTimer);roleSyncTimer=setInterval(()=>refreshDiscordRoles(false),30*60*1000);if(!window.examPermissionTimer)window.examPermissionTimer=setInterval(refreshExamPermission,30000);window.addEventListener('focus',onRoleFocus);document.addEventListener('visibilitychange',onRoleFocus);window.addEventListener('online',onNetworkReturn);}
+let examPermissionBusy=false;async function refreshExamPermission(){if(examPermissionBusy||!portalReady||!current||document.hidden)return;examPermissionBusy=true;try{const next=await rpc('vch_personal_exam_access');if(next!==examAccess&&portalReady){await initPortal();}}catch{}finally{examPermissionBusy=false;}}function onRoleFocus(){refreshDiscordRoles(!portalReady||!!roleRetryAt);refreshExamPermission();}function onNetworkReturn(){refreshDiscordRoles(true);}
+function watchDiscordRoles(){lastRoleCheck=Date.now();clearInterval(roleSyncTimer);roleSyncTimer=setInterval(()=>{if(!document.hidden)refreshDiscordRoles(!!roleRetryAt&&Date.now()>=roleRetryAt);},30000);if(!window.examPermissionTimer)window.examPermissionTimer=setInterval(refreshExamPermission,30000);window.addEventListener('focus',onRoleFocus);document.addEventListener('visibilitychange',onRoleFocus);window.addEventListener('online',onNetworkReturn);}
 async function query(q){const {data,error}=await q;if(error)throw error;return data;}
 function portalButton(label,fn,secondary=true){const b=el('button',label,secondary?'secondary':'gold');b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){$('pageMsg').textContent=e.message||'Ошибка';}finally{b.disabled=false;}};return b;}
 function field(form,label,name,value='',kind='input'){const l=el('label',label),n=el(kind);n.name=name;n.value=value;l.append(n);form.append(l);return n;}
