@@ -407,31 +407,34 @@ async function lecturePdfModule(){
  if(!pdfModulePromise)pdfModulePromise=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';return m;}).catch(e=>{pdfModulePromise=null;throw e;});
  return pdfModulePromise;
 }
-async function importOriginalPdf(file, progress){
+async function importOriginalPdf(file, progress, isCurrent=()=>true){
  if(!file || !/\.pdf$/i.test(file.name))throw Error('Выберите PDF-файл.');
  if(file.size>30*1024*1024)throw Error('PDF больше 30 МБ.');
  const m=await lecturePdfModule();
  const task=m.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/'});
- const holder=el('div');let doc;
+ const holder=el('div');let doc;const uploaded=[];
  try{
   doc=await task.promise;
   if(!doc.numPages||doc.numPages>80)throw Error('Допустимо от 1 до 80 страниц PDF.');
   for(let n=1;n<=doc.numPages;n++){
+   if(!isCurrent())throw Error('Импорт отменён: страница закрыта.');
    progress(`Подготовка слайда ${n} из ${doc.numPages}…`);
    const page=await doc.getPage(n),base=page.getViewport({scale:1});
    const vp=page.getViewport({scale:1920/Math.max(base.width,base.height)});
-   const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.min(1920,Math.round(vp.width)));canvas.height=Math.max(1,Math.min(1920,Math.round(vp.height)));
    try{
     await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport:vp,background:'#ffffff'}).promise;
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Не удалось создать изображение страницы')),'image/png'));
     const path=crypto.randomUUID()+'.png';
+    if(!isCurrent())throw Error('Импорт отменён: страница закрыта.');
     progress(`Загрузка слайда ${n} из ${doc.numPages}…`);
-    await query(db.storage.from('vch-lesson-images').upload(path,blob,{contentType:'image/png',upsert:false}));
+    await query(db.storage.from('vch-lesson-images').upload(path,blob,{contentType:'image/png',upsert:false}));uploaded.push(path);
     const slide=el('div');slide.dataset.slideTheme='pdf';const img=el('img');img.dataset.path=path;img.alt=`Слайд ${n}`;img.setAttribute('width','100');slide.append(img);holder.append(slide);
    }finally{canvas.width=canvas.height=0;page.cleanup();}
   }
+  if(!isCurrent())throw Error('Импорт отменён: страница закрыта.');
   return {body:`PDF · ${doc.numPages} слайдов`,rich_body:cleanLecture(holder.innerHTML).innerHTML};
- }finally{await task.destroy();}
+ }catch(e){if(uploaded.length){try{await db.storage.from('vch-lesson-images').remove(uploaded);}catch{}}throw e;}finally{try{await task.destroy();}catch{}}
 }
 let lectureZipPromise;
 function lectureZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(!lectureZipPromise)lectureZipPromise=new Promise((resolve,reject)=>{const a=document.createElement('script');a.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';a.onload=()=>window.JSZip?resolve(window.JSZip):reject(Error('JSZip недоступен'));a.onerror=()=>reject(Error('Не удалось загрузить JSZip'));document.head.append(a);}).catch(e=>{lectureZipPromise=null;throw e;});return lectureZipPromise;}
@@ -604,17 +607,17 @@ async function showTrainingCMS(c,seq,tab){
  c.append(el('h2','Управление лекциями учебного батальона'));
  const lf=el('form',null,'cms-form');let lessonId=null;const lt=field(lf,'Название лекции','title');lt.required=true;
  const pdf=field(lf,'Файл PDF','pdf');pdf.type='file';pdf.accept='.pdf,application/pdf';pdf.required=true;
- const mode=el('p','Новая лекция: загрузите PDF. Каждая страница будет отдельным слайдом без изменения оформления.','muted');
+ const mode=el('p','Новая лекция: загрузите PDF до 30 МБ и 80 страниц. Каждая страница — отдельный слайд без изменения оформления.','muted');
  const status=el('p',null,'muted');status.setAttribute('role','status');
  const cancel=portalButton('Отмена',()=>{lessonId=null;lf.reset();pdf.required=true;mode.textContent='Новая лекция: загрузите PDF.';status.textContent='';cancel.hidden=true;});cancel.hidden=true;
  lf.append(mode,status,cancel);let importing=false;
  submitForm(lf,async()=>{
-  if(importing)return;const title=lt.value.trim(),file=pdf.files[0],id=lessonId;if(!title)throw Error('Введите название лекции.');if(!id&&!file)throw Error('Выберите PDF.');
+  if(importing||moving)return;const title=lt.value.trim(),file=pdf.files[0],id=lessonId;if(!title)throw Error('Введите название лекции.');if(!id&&!file)throw Error('Выберите PDF.');
   importing=true;lt.disabled=pdf.disabled=cancel.disabled=true;
-  try{const v={title};if(file)Object.assign(v,await importOriginalPdf(file,t=>status.textContent=t));
+  try{const v={title};if(file)Object.assign(v,await importOriginalPdf(file,t=>status.textContent=t,()=>seq===pageSeq));
    if(seq!==pageSeq)throw Error('Страница закрыта. Лекция не сохранена.');
    if(!id){const latest=await readLessons();v.sort_order=Math.max(0,...latest.map(r=>Number(r.sort_order)||0))+1;}
-   await query(id?db.from('vch_lessons').update(v).eq('id',id):db.from('vch_lessons').insert(v));
+   await query((id?db.from('vch_lessons').update(v).eq('id',id):db.from('vch_lessons').insert(v)).select('id').single());
    if(seq===pageSeq)await showPage('training','Лекции');
   }catch(e){status.textContent='Не удалось сохранить: '+e.message;throw e;}finally{importing=false;lt.disabled=pdf.disabled=cancel.disabled=false;}
  });
@@ -622,10 +625,11 @@ async function showTrainingCMS(c,seq,tab){
  const list=el('div',null,'lesson-order-list');c.append(list);let moving=false;
  function draw(){list.replaceChildren();if(!lessons.length)list.append(el('p','Лекции пока не добавлены.','muted'));lessons.forEach((r,i)=>{
  const row=el('div',null,'lesson-order-row');const label=el('div',null,'lesson-order-label');label.append(el('span',String(i+1).padStart(2,'0'),'lesson-order-number'),el('span',r.title));
+ if(!/data-slide-theme=["']pdf["']/.test(r.rich_body||''))label.append(el('small','Старый формат — замените PDF','muted'));
  const controls=el('div',null,'lesson-order-controls');
  const move=async(direction)=>{if(moving||importing)return;moving=true;for(const b of list.querySelectorAll('button'))b.disabled=true;try{await rpc('vch_move_lesson',{p_lesson:r.id,p_direction:direction});lessons=await readLessons();if(seq===pageSeq)$('pageMsg').textContent='Порядок лекций сохранён.';}finally{moving=false;if(seq===pageSeq)draw();}};
  const up=portalButton('↑',()=>move(-1)),down=portalButton('↓',()=>move(1));up.title='Переместить выше';down.title='Переместить ниже';up.setAttribute('aria-label','Переместить выше: '+r.title);down.setAttribute('aria-label','Переместить ниже: '+r.title);up.disabled=i===0;down.disabled=i===lessons.length-1;
- controls.append(up,down,portalButton('Название / PDF',async()=>{if(importing)return;lessonId=r.id;lt.value=r.title;pdf.value='';pdf.required=false;mode.textContent='Измените название или выберите новый PDF для замены слайдов. Без файла содержимое не меняется.';status.textContent='';cancel.hidden=false;lf.scrollIntoView();}),portalButton('Удалить',async()=>{if(!importing&&confirm('Удалить лекцию? Связанные зачёты также будут удалены.')){await query(db.from('vch_lessons').delete().eq('id',r.id));if(lessonId===r.id){lessonId=null;lf.reset();pdf.required=true;cancel.hidden=true;mode.textContent='Новая лекция: загрузите PDF.';}lessons=await readLessons();if(seq===pageSeq)draw();}}));row.append(label,controls);list.append(row);
+ controls.append(up,down,portalButton('Название / PDF',async()=>{if(importing||moving)return;lessonId=r.id;lt.value=r.title;pdf.value='';pdf.required=false;mode.textContent='Измените название или выберите новый PDF для замены слайдов. Без файла содержимое не меняется.';status.textContent='';cancel.hidden=false;lf.scrollIntoView();}),portalButton('Удалить',async()=>{if(!importing&&!moving&&confirm('Удалить лекцию? Связанные зачёты также будут удалены.')){await query(db.from('vch_lessons').delete().eq('id',r.id));if(lessonId===r.id){lessonId=null;lf.reset();pdf.required=true;cancel.hidden=true;mode.textContent='Новая лекция: загрузите PDF.';}lessons=await readLessons();if(seq===pageSeq)draw();}}));row.append(label,controls);list.append(row);
  });}draw();
 }
 
