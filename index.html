@@ -188,7 +188,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .pdf-page-fit{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:0;margin:0;background:#101416;}
 .pdf-page-fit>img{display:block;box-sizing:border-box;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:76vh!important;max-height:76dvh!important;object-fit:contain!important;object-position:center!important;flex:0 1 auto;margin:0!important;padding:0!important;border:0!important;transform:none!important;}
 @media(max-width:700px){.pdf-page-fit>img{max-height:72vh!important;max-height:72dvh!important;}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><meta name="portal-version" content="9.1.6">
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><meta name="portal-version" content="9.1.8">
 <style id="portal-v90-style">
 #profile .profile-head{gap:14px;margin-bottom:12px}#profile .profile-head img{width:64px;height:64px;object-fit:cover}#profile h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0}#profile #details{gap:12px 24px;margin:12px 0 18px}#profile #details div{min-width:0}#profile dd{overflow-wrap:anywhere}#profile .profile-roles{margin:12px 0;padding:8px 12px}#profile .profile-roles summary{cursor:pointer;font-weight:600}#profile .roles{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}#profile .role{font-size:11px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}#staticId:disabled{background:#333638!important;color:#aaa!important;cursor:not-allowed}#staticForm button:disabled{cursor:not-allowed;opacity:.55;background:#555!important;color:#ddd!important}.static-rejected{border-left-color:#d97d75}
 .static-review-table th,.static-review-table td{padding:5px 8px;line-height:1.3}.static-review-table button,.admin-users-table button,.exam-reset-compact button{min-height:28px!important;padding:5px 9px!important;font-size:12px}.static-review-table td:last-child{white-space:normal}.static-review-table td:last-child button{margin:2px}.admin-sticky-wrap{max-height:min(65vh,680px);overflow:auto;position:relative}.admin-users-table{border-collapse:separate;border-spacing:0}.admin-users-table thead th{position:sticky;top:0;z-index:5;background:#27292a}.admin-users-table td,.admin-users-table th{padding:5px 7px;overflow-wrap:anywhere}.exam-reset-compact{padding:10px!important;min-width:0;overflow-wrap:anywhere}.exam-reset-compact h3,.exam-reset-compact h4,.exam-reset-compact p{margin:6px 0;line-height:1.35}.exam-reset-compact .legal-section{padding:8px!important;margin:6px 0;min-width:0}.exam-reset-compact .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.exam-reset-compact .actions span{min-width:0;overflow-wrap:anywhere}
@@ -229,7 +229,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .regulation-arrow914{flex-shrink:0;color:#a89c8d;font-size:18px;font-weight:400}
 @media(max-width:600px){.regulation-link914{padding:14px 12px;font-size:14px}}
 </style>
-</head><body><header><span class="mark">12132</span><div><strong>В/Ч</strong><br><small>Таганский ФО · RMRP</small></div><div class="header-actions"><button type="button" id="mobileNavToggle" class="secondary" aria-controls="nav" aria-expanded="false" hidden>☰ Меню</button><button type="button" id="headerProfile" aria-label="Личный кабинет" title="Личный кабинет" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span class="profile-label">Личный кабинет</span></button></div></header><main><div id="notice" data-state="loading" hidden><span class="notice-icon" aria-hidden="true"><svg class="notice-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><svg class="notice-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg><svg class="notice-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7h.01"/></svg></span><div class="notice-body" role="status" aria-live="polite" aria-atomic="true"><strong class="notice-title" id="noticeTitle"></strong><span class="notice-detail" id="noticeDetail"></span></div><button type="button" class="notice-close" id="noticeClose" aria-label="Закрыть уведомление">×</button></div><section class="panel" id="login"><small>ИНФОРМАЦИОННО-ОБРАЗОВАТЕЛЬНЫЙ ПОРТАЛ</small><h1>Личный кабинет</h1><p class="muted">Войдите через Discord для проверки членства на сервере и получения служебных данных персонажа.</p><button id="signin">Войти через Discord</button> <button id="retrySync" class="secondary" type="button" hidden>Повторить проверку ролей</button><p class="legal-login">Перед входом ознакомьтесь с <a href="#privacy-policy" onclick="document.getElementById('privacy-policy').open=true">политикой конфиденциальности</a> и <a href="#about-project" onclick="document.getElementById('about-project').open=true">информацией о проекте</a>.</p></section><div id="layout"><nav id="nav" class="mobile-collapsed" aria-label="Навигация портала" hidden></nav><div id="workspace"><section class="panel" id="profile" hidden><div class="profile-head"><img id="profileAvatar" alt="Аватар Discord" hidden><div class="profile-title"><h1 id="name"></h1><span id="adminBadge" class="admin-badge" hidden>ADMIN</span></div></div><section id="staticReminder" class="static-reminder" role="status" hidden><strong id="staticReminderTitle"></strong><p id="staticReminderText"></p><button id="staticReminderAction" type="button">Внести статик на проверку</button></section><dl id="details"></dl><details class="profile-roles"><summary id="rolesSummary">Роли Discord</summary><div class="roles" id="roles"></div></details><form id="staticForm" hidden><h3>Статический ID</h3><input id="staticId" placeholder="123-456" pattern="[0-9]{3}-[0-9]{3}" maxlength="7" required aria-label="Статический ID"><div class="actions"><button class="gold" type="submit">Отправить на проверку</button></div><p class="muted" id="verification"></p></form><div class="actions"><button id="sync" class="secondary">Обновить данные</button><button id="profileRetry" class="secondary" hidden>Повторить проверку</button><button id="reauthDiscord" class="secondary" hidden>Переподключить Discord</button><button id="logout" class="secondary">Выйти</button></div></section><section class="panel" id="adminPanel" hidden><small>УПРАВЛЕНИЕ ПОРТАЛОМ</small><h2>Личный состав и роли</h2><p id="adminMsg" role="status"></p><div class="admin-tools"><button id="adminRefresh" class="secondary">Обновить список</button><button id="adminPeopleTab" class="secondary">Личный состав</button><button id="adminRolesTab" class="secondary">Справочник ролей</button></div><div class="admin-grid"><div class="admin-item"><small>Пользователи</small><div class="admin-count" id="peopleCount">0</div></div><div class="admin-item"><small>Неизвестные роли</small><div class="admin-count" id="unknownCount">0</div></div></div><div id="adminPeople"><h3>Личный состав</h3><input id="peopleSearch" placeholder="Поиск по имени или статику"><div id="peopleList" class="admin-grid"></div></div><div id="adminRoles" hidden><h3>Справочник ролей</h3><p class="muted">Назначайте названия и категории обнаруженным ID. Изменения статусов и званий применяются при следующей синхронизации через Discord.</p><form id="roleForm" class="admin-form" hidden><label>ID роли<input id="roleId" required pattern="[0-9]{17,20}" maxlength="20"></label><label>Название<input id="roleName" required maxlength="100"></label><label>Категория<select id="roleCategory"><option value="other">Прочее</option><option value="rank">Звание</option><option value="position">Должность</option><option value="department">Подразделение</option><option value="status">Статус службы</option></select></label><label id="roleStatusLabel" hidden>Статус<select id="roleStatus"><option value="active">Действующий</option><option value="dismissed">Уволен</option><option value="blacklisted">Чёрный список</option></select></label><label>Приоритет (больше = выше)<input id="rolePriority" type="number" min="0" max="1000" value="0" required></label><button class="gold" type="submit">Сохранить роль</button></form><div id="roleList" class="admin-grid"></div></div></section><section class="panel" id="portalPage" hidden><h1 id="pageTitle"></h1><div id="unitTabs"></div><p id="pageMsg" role="status"></p><div id="pageContent"></div></section></div></div><button id="exit" class="secondary" hidden>Выйти из аккаунта</button></main><footer class="legal-footer">
+</head><body><header><span class="mark">12132</span><div><strong>В/Ч</strong><br><small>Таганский ФО · RMRP</small></div><div class="header-actions"><button type="button" id="mobileNavToggle" class="secondary" aria-controls="nav" aria-expanded="false" hidden>☰ Меню</button><button type="button" id="headerProfile" aria-label="Личный кабинет" title="Личный кабинет" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span class="profile-label">Личный кабинет</span></button></div></header><main><div id="notice" data-state="loading" hidden><span class="notice-icon" aria-hidden="true"><svg class="notice-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><svg class="notice-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg><svg class="notice-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 11v6M12 7h.01"/></svg></span><div class="notice-body" role="status" aria-live="polite" aria-atomic="true"><strong class="notice-title" id="noticeTitle"></strong><span class="notice-detail" id="noticeDetail"></span></div><button type="button" class="notice-close" id="noticeClose" aria-label="Закрыть уведомление">×</button></div><section class="panel" id="login"><small>ИНФОРМАЦИОННО-ОБРАЗОВАТЕЛЬНЫЙ ПОРТАЛ</small><h1>Личный кабинет</h1><p class="muted">Войдите через Discord для проверки членства на сервере и получения служебных данных персонажа.</p><button id="signin">Войти через Discord</button> <button id="retrySync" class="secondary" type="button" hidden>Повторить проверку ролей</button><p class="legal-login">Перед входом ознакомьтесь с <a href="#privacy-policy" onclick="document.getElementById('privacy-policy').open=true">политикой конфиденциальности</a> и <a href="#about-project" onclick="document.getElementById('about-project').open=true">информацией о проекте</a>.</p></section><div id="layout"><nav id="nav" class="mobile-collapsed" aria-label="Навигация портала" hidden></nav><div id="workspace"><section class="panel" id="profile" hidden><div class="profile-head"><img id="profileAvatar" alt="Аватар Discord" hidden><div class="profile-title"><h1 id="name"></h1><span id="adminBadge" class="admin-badge" hidden>ADMIN</span></div></div><section id="staticReminder" class="static-reminder" role="status" hidden><strong id="staticReminderTitle"></strong><p id="staticReminderText"></p><button id="staticReminderAction" type="button">Внести статик на проверку</button></section><dl id="details"></dl><details class="profile-roles"><summary id="rolesSummary">Роли Discord</summary><div class="roles" id="roles"></div></details><form id="staticForm" hidden><h3>Статический ID</h3><input id="staticId" placeholder="123-456" pattern="[0-9]{3}-[0-9]{3}" maxlength="7" required aria-label="Статический ID"><div class="actions"><button class="gold" type="submit">Отправить на проверку</button></div><p class="muted" id="verification"></p><p id="staticStatus917" class="muted" role="status" aria-live="polite"></p></form><div class="actions"><button id="sync" class="secondary">Обновить данные</button><button id="profileRetry" class="secondary" hidden>Повторить проверку</button><button id="reauthDiscord" class="secondary" hidden>Переподключить Discord</button><button id="logout" class="secondary">Выйти</button></div><details class="legal-section" id="diagnostic917"><summary>Диагностика соединения</summary><div id="diagnosticBody917" class="legal-content"></div></details></section><section class="panel" id="adminPanel" hidden><small>УПРАВЛЕНИЕ ПОРТАЛОМ</small><h2>Личный состав и роли</h2><p id="adminMsg" role="status"></p><div class="admin-tools"><button id="adminRefresh" class="secondary">Обновить список</button><button id="adminPeopleTab" class="secondary">Личный состав</button><button id="adminRolesTab" class="secondary">Справочник ролей</button></div><div class="admin-grid"><div class="admin-item"><small>Пользователи</small><div class="admin-count" id="peopleCount">0</div></div><div class="admin-item"><small>Неизвестные роли</small><div class="admin-count" id="unknownCount">0</div></div></div><div id="adminPeople"><h3>Личный состав</h3><input id="peopleSearch" placeholder="Поиск по имени или статику"><div id="peopleList" class="admin-grid"></div></div><div id="adminRoles" hidden><h3>Справочник ролей</h3><p class="muted">Назначайте названия и категории обнаруженным ID. Изменения статусов и званий применяются при следующей синхронизации через Discord.</p><form id="roleForm" class="admin-form" hidden><label>ID роли<input id="roleId" required pattern="[0-9]{17,20}" maxlength="20"></label><label>Название<input id="roleName" required maxlength="100"></label><label>Категория<select id="roleCategory"><option value="other">Прочее</option><option value="rank">Звание</option><option value="position">Должность</option><option value="department">Подразделение</option><option value="status">Статус службы</option></select></label><label id="roleStatusLabel" hidden>Статус<select id="roleStatus"><option value="active">Действующий</option><option value="dismissed">Уволен</option><option value="blacklisted">Чёрный список</option></select></label><label>Приоритет (больше = выше)<input id="rolePriority" type="number" min="0" max="1000" value="0" required></label><button class="gold" type="submit">Сохранить роль</button></form><div id="roleList" class="admin-grid"></div></div></section><section class="panel" id="portalPage" hidden><h1 id="pageTitle"></h1><div id="unitTabs"></div><p id="pageMsg" role="status"></p><div id="pageContent"></div></section></div></div><button id="exit" class="secondary" hidden>Выйти из аккаунта</button></main><footer class="legal-footer">
 <div class="legal-wrap">
 <p class="legal-title">Игровой информационно-развлекательный ресурс</p>
 <p>Сайт создан исключительно в развлекательных, информационных и образовательных целях в рамках ролевого игрового проекта RMRP. Все имена, фамилии, звания и должности относятся к игровым персонажам. Любые совпадения с реальными лицами случайны. Ресурс не является официальным сайтом Вооружённых Сил Российской Федерации и не связан с деятельностью реальных воинских частей.</p>
@@ -284,18 +284,41 @@ function classifyAuthError(e){
 function checkAuthEpoch(epoch){if(epoch!==authEpoch)throw authFailure('Состояние входа изменилось','auth_changed',409);}
 // Limit network waits, not uploads or database mutations. Convert only temporary refresh
 // failures to network errors so auth-js preserves its stored session and handles rotation.
+const diagnostics917=[];
+function diagnostic917(kind,label,started,status){
+ diagnostics917.push({kind,label,ms:Math.round(performance.now()-started),status});
+ if(diagnostics917.length>40)diagnostics917.shift();
+}
+function friendlyError917(e){
+ const message=String(e?.message||e||'Не удалось выполнить операцию');
+ if(/AbortError|signal is aborted|TypeError: (Failed to fetch|NetworkError|Load failed)|Failed to fetch|NetworkError|Load failed|network request failed|fetch failed/i.test(message))return 'Нет устойчивой связи с сервером. Повторите операцию после восстановления соединения.';
+ return message.replace(/^TypeError:\s*/i,'');
+}
+function readRpc917(path){return /^\/rest\/v1\/rpc\/(vch_portal_bootstrap_v915|vch_portal_bootstrap_v917|vch_connection_probe_v917|vch_portal_member|vch_portal_owner|vch_portal_admin|vch_training_staff|vch_site_content_staff|vch_personal_exam_access|vch_is_admin|vch_admin_data|vch_can_review_static|vch_my_roles|vch_can_read_course_results|vch_course_page_v916|vch_course_status|vch_my_exam_request|vch_course_resume|vch_training_report|vch_training_roster_v90|vch_course_overview|vch_course_results_v90|vch_admin_users_list|vch_admin_exam_attempts|vch_static_review_list|vch_exam_request_list_v90|vch_department_review_list)$/.test(path);}
 async function portalFetch(input,init={}){
+ const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.origin);
+ if(u.origin!==URL_SUPABASE)return rawPortalFetch(input,init);
+ const method=String(init.method||(input instanceof Request?input.method:'GET')).toUpperCase(),path=u.pathname;
+ const label=path.startsWith('/rest/v1/rpc/')?path.split('/').pop():path.startsWith('/rest/v1/')?method+' '+path.split('/')[3]:path.startsWith('/auth/')?'Авторизация Supabase':path.startsWith('/functions/v1/sync-discord')?'Синхронизация Discord':path.startsWith('/storage/')?'Хранилище файлов':'Supabase';
+ const started=performance.now();
+ if(path.startsWith('/rest/v1/')&&!['GET','HEAD'].includes(method)&&!readRpc917(path)&&!path.endsWith('/vch_course_draft_save'))clearContent917();
+ try{const response=await portalFetchCore917(input,init);diagnostic917('HTTP',label,started,String(response.status));return response;}
+ catch(e){diagnostic917('HTTP',label,started,init.signal?.aborted?'Отменён':'Нет ответа');throw e;}
+}
+async function portalFetchCore917(input,init={}){
  const url=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.origin);
  if(url.origin!==URL_SUPABASE)return rawPortalFetch(input,init);
  const refresh=url.pathname==='/auth/v1/token'&&url.searchParams.get('grant_type')==='refresh_token';
  const method=String(init.method||(input instanceof Request?input.method:'GET')).toUpperCase();
  const auth=url.pathname.startsWith('/auth/v1/');
  const sync=url.pathname==='/functions/v1/sync-discord';
- const read=url.pathname.startsWith('/rest/v1/')&&(['GET','HEAD'].includes(method)||/^\/rest\/v1\/rpc\/(vch_portal_bootstrap_v915|vch_portal_member|vch_portal_owner|vch_portal_admin|vch_training_staff|vch_site_content_staff|vch_personal_exam_access|vch_is_admin|vch_admin_data|vch_can_review_static|vch_my_roles|vch_can_read_course_results|vch_course_page_v916|vch_course_status|vch_my_exam_request|vch_course_resume|vch_training_report|vch_training_roster_v90|vch_course_overview|vch_course_results_v90|vch_admin_users_list|vch_static_review_list|vch_exam_request_list_v90|vch_department_review_list)$/.test(url.pathname));
- const bootstrap=url.pathname.endsWith('/vch_portal_bootstrap_v915');
+ const read=url.pathname.startsWith('/rest/v1/')&&(['GET','HEAD'].includes(method)||readRpc917(url.pathname));
+ const bootstrap=/\/vch_portal_bootstrap_v91[57]$/.test(url.pathname);
  const signedRead=method==='POST'&&url.pathname.startsWith('/storage/v1/object/sign/');
  const pageRead=(read&&!bootstrap)||signedRead;
- if(!auth&&!sync&&!read&&!signedRead)return rawPortalFetch(input,init);
+ const draft=url.pathname==='/rest/v1/rpc/vch_course_draft_save';
+ const shortWrite=/\/rest\/v1\/rpc\/(vch_submit_static_v917|vch_submit_static_v90|vch_course_open_v917|vch_course_start|vch_course_finish|vch_request_exam|vch_admin_reset_exam_attempt)$/.test(url.pathname);
+ if(!auth&&!sync&&!read&&!signedRead&&!draft&&!shortWrite)return rawPortalFetch(input,init);
  if(refresh&&Date.now()<authRateUntil)throw new TypeError('Temporary refresh rate limit');
  const parent=init.signal||(input instanceof Request?input.signal:null);
  // v8.8: retry only read-only requests, never token exchanges or mutations.
@@ -303,7 +326,7 @@ async function portalFetch(input,init={}){
  for(let attempt=0;attempt<tries;attempt++){
   const controller=new AbortController();let timedOut=false;
   const abort=()=>controller.abort();if(parent?.aborted)abort();else parent?.addEventListener('abort',abort,{once:true});
-  const timer=setTimeout(()=>{timedOut=true;abort();},sync?40000:bootstrap?12000:pageRead?9000:20000);
+  const timer=setTimeout(()=>{timedOut=true;abort();},sync?40000:bootstrap?27000:pageRead?27000:draft?25000:shortWrite?30000:20000);
   try{
    const response=await rawPortalFetch(input,{...init,signal:controller.signal});
    if(refresh&&(response.status===408||response.status===429||response.status>=500)){
@@ -311,15 +334,15 @@ async function portalFetch(input,init={}){
     try{void response.body?.cancel().catch(()=>{});}catch{}
     throw new TypeError('Temporary Supabase Auth response '+response.status);
    }
-   if(pageRead&&response.body){
+   if((pageRead||bootstrap||draft||shortWrite)&&response.body){
     const body=await response.arrayBuffer();
     return new Response(body,{status:response.status,statusText:response.statusText,headers:response.headers});
    }
    return response;
   }catch(e){
    if(parent?.aborted)throw e;
-   if(read&&attempt+1<tries&&(timedOut||e?.name==='AbortError'||e instanceof TypeError)&&!(input instanceof Request&&input.bodyUsed)){await new Promise(r=>setTimeout(r,750));continue;}
-   if(timedOut||e?.name==='AbortError')throw new TypeError(pageRead?'Сервер не ответил вовремя. Повторите загрузку раздела.':'Сервер не ответил вовремя. Проверка будет повторена автоматически');
+   if(read&&!timedOut&&attempt+1<tries&&(e?.name==='AbortError'||e instanceof TypeError)&&!(input instanceof Request&&input.bodyUsed)){await new Promise(r=>setTimeout(r,750));continue;}
+   if(timedOut||e?.name==='AbortError')throw new TypeError(shortWrite?'Сервер не подтвердил операцию вовремя. Проверьте её результат перед повтором.':draft?'Сервер пока не подтвердил черновик.':pageRead?'Сервер не ответил вовремя. Повторите загрузку раздела.':'Сервер не ответил вовремя. Проверка будет повторена автоматически');
    throw e;
   }finally{clearTimeout(timer);parent?.removeEventListener('abort',abort);}
  }
@@ -351,7 +374,7 @@ async function start(){
    if(changed||(event==='SIGNED_IN'&&!portalReady&&!roleSyncBusy)){roleRecoveryRequested=true;setTimeout(()=>{if(!roleSyncBusy&&!discordLoginBusy&&roleRecoveryRequested){roleRecoveryRequested=false;refreshDiscordRoles(true);}},0);}
   }
  });
- $('signin').onclick=login;$('sync').onclick=()=>refreshDiscordRoles(true);$('logout').onclick=logout;$('exit').onclick=logout;$('staticForm').onsubmit=save;
+ $('signin').onclick=login;$('sync').onclick=()=>refreshDiscordRoles(true);$('logout').onclick=logout;$('exit').onclick=logout;$('staticForm').onsubmit=save;initDiagnostics917();
  roleSyncBusy=true;beginRoleWatchdog();$('signin').disabled=true;watchDiscordRoles();
  notice('Восстанавливаем сохранённую сессию…','loading','Авторизация');
  try{
@@ -400,30 +423,55 @@ async function restoreOwnProfile(session){
  const epoch=authEpoch;if(current && current.id!==session.user.id)current=null;
  try{const p=await query(db.from('vch_personnel').select('*').eq('id',session.user.id).maybeSingle());checkAuthEpoch(epoch);if(p){current=p;render(p);$('staticForm').hidden=true;}}catch(e){if(e.code==='auth_changed')throw e;console.warn('Own profile unavailable',e.code);}
 }
-function showSyncError(e){closeExamResultCard();clearTimeout(roleExpiryTimer);$('reauthDiscord').hidden=!['discord_reauth','identity_mismatch','auth_required'].includes(e.code);cancelPageReads916();++pageSeq;portalReady=false;trainingStaff=false;examAccess=false;portalAdmin=false;portalOwner=false;siteContentStaff=false;staticReviewer=false;adminData=null;departments=[];unitRoles=[];for(const id of ['nav','portalPage','adminPanel','mobileNavToggle'])$(id).hidden=true;$('pageContent').replaceChildren();$('unitTabs').replaceChildren();$('adminPanel').hidden=true;$('peopleList').replaceChildren();$('roleList').replaceChildren();if($('profileTrainingReport')){$('profileTrainingReport').replaceChildren();$('profileTrainingReport').hidden=true;}updateAdminBadge();if(current){$('login').hidden=true;$('profile').hidden=false;$('headerProfile').hidden=false;$('staticForm').hidden=true;pageKey='profile';updateStaticReminder(current);$('profileRetry').hidden=['discord_reauth','identity_mismatch','auth_required'].includes(e.code);}else{$('login').hidden=false;$('profile').hidden=true;$('headerProfile').hidden=true;$('exit').hidden=false;$('retrySync').hidden=terminalSyncError(e);}notice((e.code==='auth_required'?'Требуется повторный вход. ':'Проверка доступа: ')+(/AbortError|signal is aborted/i.test(e.message||'')?'Сетевой запрос прерван. Повторим проверку автоматически':(e.message||'Ошибка'))+'. Закрытые разделы временно недоступны. После восстановления доступа сайт вернётся к сохранённой вкладке и доступному черновику экзамена.');}
+function showSyncError(e){clearContent917();roleNames917=null;roleNamesFlight917=null;if(!current){$('staticStatus917').replaceChildren();diagnostics917.length=0;}closeExamResultCard();clearTimeout(roleExpiryTimer);$('reauthDiscord').hidden=!['discord_reauth','identity_mismatch','auth_required'].includes(e.code);cancelPageReads916();++pageSeq;portalReady=false;trainingStaff=false;examAccess=false;portalAdmin=false;portalOwner=false;siteContentStaff=false;staticReviewer=false;adminData=null;departments=[];unitRoles=[];for(const id of ['nav','portalPage','adminPanel','mobileNavToggle'])$(id).hidden=true;$('pageContent').replaceChildren();$('unitTabs').replaceChildren();$('adminPanel').hidden=true;$('peopleList').replaceChildren();$('roleList').replaceChildren();if($('profileTrainingReport')){$('profileTrainingReport').replaceChildren();$('profileTrainingReport').hidden=true;}updateAdminBadge();if(current){$('login').hidden=true;$('profile').hidden=false;$('headerProfile').hidden=false;$('staticForm').hidden=true;pageKey='profile';updateStaticReminder(current);$('profileRetry').hidden=['discord_reauth','identity_mismatch','auth_required'].includes(e.code);}else{$('login').hidden=false;$('profile').hidden=true;$('headerProfile').hidden=true;$('exit').hidden=false;$('retrySync').hidden=terminalSyncError(e);}notice((e.code==='auth_required'?'Требуется повторный вход. ':'Проверка доступа: ')+(/AbortError|signal is aborted/i.test(e.message||'')?'Сетевой запрос прерван. Повторим проверку автоматически':(e.message||'Ошибка'))+'. Закрытые разделы временно недоступны. После восстановления доступа сайт вернётся к сохранённой вкладке и доступному черновику экзамена.');}
 // 9.1.5: access is granted exclusively by a fresh authenticated database snapshot.
 function snapshotAge915(p){const stamp=Date.parse(p?.last_sync||'');return Number.isFinite(stamp)?Math.max(0,Date.now()-stamp):Infinity;}
+let bootstrap917Available=true;
+async function bootstrap917(){
+ if(bootstrap917Available){try{return await rpc('vch_portal_bootstrap_v917');}catch(e){if(!missingRpc917(e))throw e;bootstrap917Available=false;}}
+ return rpc('vch_portal_bootstrap_v915');
+}
+function missingRpc917(e){return ['PGRST202','42883'].includes(e?.code);}
+function initDiagnostics917(){
+ const details=$('diagnostic917'),body=$('diagnosticBody917'),status=el('p','Проверка выполняется только по кнопке.','muted'),list=el('pre',null,'muted');
+ const report=()=>['Портал 9.1.8','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
+ const draw=()=>{list.textContent=report();};details.addEventListener('toggle',()=>{if(details.open)draw();});
+ const test=portalButton('Проверить соединение',async()=>{
+  if(!portalReady){status.textContent='Сначала необходимо подтвердить доступ.';return;}
+  status.textContent='Проверяем ответ Supabase…';const start=performance.now();
+  try{const ok=await rpc('vch_connection_probe_v917');status.textContent=ok?'Supabase ответил за '+Math.round(performance.now()-start)+' мс.':'Проверка не подтверждена.';}catch(e){status.textContent='Проверка: '+friendlyError917(e);}draw();
+ });
+ const copy=portalButton('Скопировать отчёт',async()=>{draw();try{await navigator.clipboard.writeText(report());status.textContent='Отчёт скопирован.';}catch{status.textContent='Выделите и скопируйте отчёт вручную.';}});
+ list.style.whiteSpace='pre-wrap';list.style.overflowWrap='anywhere';body.append(test,copy,status,list);
+}
+let staticGeneration917=0;
 async function readPortalSnapshot915(session,epoch=authEpoch){
+ const staticGeneration=staticGeneration917;
  let timer;
- const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{const e=Error('Сервер портала не ответил вовремя.');e.code='bootstrap_timeout';reject(e);},27000);});
+ const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{const e=Error('Сервер портала не ответил вовремя.');e.code='bootstrap_timeout';reject(e);},32000);});
  let data;
- try{data=await Promise.race([rpc('vch_portal_bootstrap_v915'),deadline]);}finally{clearTimeout(timer);}
+ try{data=await Promise.race([bootstrap917(),deadline]);}finally{clearTimeout(timer);}
  checkAuthEpoch(epoch);
  if(!data||typeof data.rights?.member!=='boolean'||(data.profile&&data.profile.id!==session?.user?.id)||!Array.isArray(data.departments)||!Array.isArray(data.unitRoles))throw authFailure('Некорректный ответ проверки доступа','auth_required',401);
  if(data.rights.member&&!data.profile)throw authFailure('Профиль не подтверждён','auth_required',401);
- return data;
+ data.staticGeneration917=staticGeneration;return data;
 }
 function rightsChanged915(r){return trainingStaff!==r.staff||siteContentStaff!==r.content||portalOwner!==r.owner||portalAdmin!==r.delegatedAdmin||legacyAdminAllowed!==r.admin||staticReviewer!==r.reviewer||examAccess!==r.examRight||courseResultsAllowed!==r.results;}
 async function applySnapshot915(snapshot,epoch=authEpoch){
  checkAuthEpoch(epoch);
  if(!snapshot.rights.member){const e=Error('Служебный доступ не подтверждён');e.code=['dismissed','left_server','blacklisted'].includes(snapshot.profile?.service_status)?'not_member':'access_unverified';throw e;}
  const next=snapshot.profile;
+ if(current?.id===next.id&&snapshot.staticGeneration917!==undefined&&snapshot.staticGeneration917!==staticGeneration917){
+  for(const field of ['static_id','static_verified','static_rejected_at'])next[field]=current[field];
+ }
  const changed=!current||roleFingerprint(next)!==roleFingerprint(current)||rightsChanged915(snapshot.rights)||JSON.stringify(departments)!==JSON.stringify(orderDepartments(snapshot.departments))||JSON.stringify(unitRoles)!==JSON.stringify(snapshot.unitRoles);
  current=next;profileReadAt916=Date.now();
- if(!portalReady||changed){
+ if(snapshot.roleNames&&typeof snapshot.roleNames==='object')rememberRoleNames917(next,snapshot.roleNames);
+ if(!portalReady||changed){clearContent917();
+  seedLessonIndex917(snapshot,next);
   cancelPageReads916();++pageSeq;portalReady=false;$('nav').hidden=true;$('portalPage').hidden=true;$('adminPanel').hidden=true;$('pageContent').replaceChildren();$('login').hidden=true;$('retrySync').hidden=true;render(current);
   await initPortal(snapshot.rights,snapshot);checkAuthEpoch(epoch);
- }else if(pageKey==='profile'){render(current);void loadRoleNames();}
+ }else {seedLessonIndex917(snapshot,next);if(pageKey==='profile'){render(current);void loadRoleNames();}}
  if(!portalReady)throw Error('Не удалось загрузить доступ');
  $('profileRetry').hidden=true;$('retrySync').hidden=true;updateAdminBadge();armRoleExpiry();
 }
@@ -451,16 +499,71 @@ $('reauthDiscord').onclick=login;
 let discordLoginBusy=false;
 async function login(){if(discordLoginBusy)return;if(roleSyncBusy){notice('Идёт проверка текущей сессии. Если она зависла, обновите страницу.','loading');return;}discordLoginBusy=true;notice('Открываем страницу входа Discord…','loading','Авторизация');$('signin').disabled=true;try{try{sessionStorage.setItem('vch_login_pending','1');}catch{}const {data,error}=await authDeadline(db.auth.signInWithOAuth({provider:'discord',options:{scopes:'identify guilds.members.read',redirectTo:siteUrl,skipBrowserRedirect:true}}),15000);if(error)throw error;if(!data?.url)throw Error('Discord не вернул адрес входа');location.assign(data.url);}catch(e){discordLoginBusy=false;notice('Ошибка входа: '+e.message);$('signin').disabled=false;}}
 window.addEventListener('pageshow',e=>{if(e.persisted){discordLoginBusy=false;$('signin').disabled=false;if(!roleSyncBusy&&$('notice').dataset.state==='loading')notice('Вход не завершён. При необходимости повторите авторизацию.','info','Возврат на портал');}});
-function render(p){$('headerProfile').hidden=false;$('login').hidden=true;$('exit').hidden=true;$('profile').hidden=false;$('name').textContent=p.full_name||'Имя не указано';updateAdminBadge(p);const av=$('profileAvatar');av.hidden=true;if(p.avatar_url){try{const u=new URL(p.avatar_url);if(u.protocol==='https:'&&u.hostname==='cdn.discordapp.com'){av.src=u.href;av.hidden=false;}}catch{}}const fields=[['Никнейм',p.discord_nickname],['Discord ID',p.discord_id],['Звание',p.rank],['Должность',p.position],['Подразделение',p.department_override||p.department],['Статус',({active:'Действующий',pending:'Ожидает синхронизации с Discord',dismissed:'Уволен',blacklisted:'Чёрный список',left_server:'Покинул сервер'})[p.service_status]],['Статик',p.static_id]];$('details').replaceChildren();for(const [k,v] of fields){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v||'Не указано';div.append(dt,dd);$('details').append(div);}$('roles').replaceChildren();for(const id of p.roles||[]){const span=document.createElement('span');span.className='role';span.textContent=id;$('roles').append(span);}$('staticForm').hidden=!p.is_active;$('staticId').value=p.static_id||'';$('staticId').disabled=!!p.static_verified;$('staticForm').querySelector('[type=submit]').disabled=!!p.static_verified;$('rolesSummary').textContent='Роли Discord ('+(p.roles||[]).length+')';$('verification').textContent=p.static_verified?'Статик подтверждён':'Статик не подтверждён администрацией';updateStaticReminder(p);}
+function render(p){$('headerProfile').hidden=false;$('login').hidden=true;$('exit').hidden=true;$('profile').hidden=false;$('name').textContent=p.full_name||'Имя не указано';updateAdminBadge(p);const av=$('profileAvatar');av.hidden=true;if(p.avatar_url){try{const u=new URL(p.avatar_url);if(u.protocol==='https:'&&u.hostname==='cdn.discordapp.com'){av.src=u.href;av.hidden=false;}}catch{}}const fields=[['Никнейм',p.discord_nickname],['Discord ID',p.discord_id],['Звание',p.rank],['Должность',p.position],['Подразделение',p.department_override||p.department],['Статус',({active:'Действующий',pending:'Ожидает синхронизации с Discord',dismissed:'Уволен',blacklisted:'Чёрный список',left_server:'Покинул сервер'})[p.service_status]],['Статик',p.static_id]];$('details').replaceChildren();for(const [k,v] of fields){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v||'Не указано';div.append(dt,dd);$('details').append(div);}$('roles').replaceChildren();for(const id of p.roles||[]){const span=document.createElement('span');span.className='role';span.dataset.roleId=id;span.textContent=id;$('roles').append(span);}$('staticForm').hidden=!p.is_active;$('staticId').value=staticSaving917?.id===p.id?staticSaving917.value:(p.static_id||'');$('staticId').disabled=!!p.static_verified||staticSaving917?.id===p.id;$('staticForm').querySelector('[type=submit]').disabled=!!p.static_verified||staticSaving917?.id===p.id;$('rolesSummary').textContent='Роли Discord ('+(p.roles||[]).length+')';$('verification').textContent=p.static_verified?'Статик подтверждён':'Статик не подтверждён администрацией';updateStaticReminder(p);}
 function updateStaticReminder(p){const box=$('staticReminder'),action=$('staticReminderAction');box.hidden=!!(p.static_id&&p.static_verified);box.classList.toggle('static-rejected',!!p.static_rejected_at&&!p.static_id);$('staticReminderTitle').textContent=p.static_id?'Статик ожидает подтверждения':'Необходимо указать статик';$('staticReminderText').textContent=p.static_id?'Ваш игровой статик отправлен на проверку администрации.':'Внесите игровой статик в формате 123-456 и отправьте его на проверку администрации.';if(p.static_rejected_at&&!p.static_id){$('staticReminderTitle').textContent='Статик отклонён';$('staticReminderText').textContent='Укажите заново правильный актуальный статик и отправьте его на проверку.';}action.hidden=!!p.static_id||$('staticForm').hidden;action.onclick=()=>{$('staticForm').scrollIntoView({block:'center',behavior:'smooth'});$('staticId').focus({preventScroll:true});};}
-async function save(e){e.preventDefault();if(current?.static_verified)return;const button=e.submitter;button.disabled=true;notice('Сохраняем статик…','loading','Сохранение данных');try{const {error}=await db.rpc('vch_submit_static_v90',{p_static_id:$('staticId').value});if(error)throw error;const {data,error:readError}=await db.from('vch_personnel').select('*').eq('id',current.id).single();if(readError)throw readError;current=data;render(current);await loadRoleNames();notice(current.static_verified?'Статик подтверждён.':'Статик сохранён и ожидает проверки.','success');}catch(e){notice(e.message||'Ошибка сохранения');}finally{button.disabled=!!current?.static_verified;}}
+let staticSaving917=null,staticRpc917Available=true;
+function ownStatic917(p){
+ return {static_id:p.static_id??null,static_verified:!!p.static_verified,static_rejected_at:p.static_rejected_at??null};
+}
+function applyOwnStatic917(p,expectedId,epoch){
+ if(epoch!==authEpoch||current?.id!==expectedId)return false;
+ Object.assign(current,ownStatic917(p));staticGeneration917++;profileReadAt916=Date.now();
+ for(const dt of $('details').querySelectorAll('dt'))if(dt.textContent==='Статик'&&dt.nextElementSibling)dt.nextElementSibling.textContent=current.static_id||'Не указано';
+ $('staticId').value=current.static_id||'';$('staticId').disabled=!!current.static_verified||!!staticSaving917;
+ $('staticForm').querySelector('[type=submit]').disabled=!!current.static_verified||!!staticSaving917;
+ $('verification').textContent=current.static_verified?'Статик подтверждён':'Статик не подтверждён администрацией';
+ updateStaticReminder(current);return true;
+}
+async function readOwnStatic917(id){return query(db.from('vch_personnel').select('static_id,static_verified,static_rejected_at').eq('id',id).single());}
+async function submitStatic917(value,id){
+ if(staticRpc917Available){
+  try{const p=await rpc('vch_submit_static_v917',{p_static_id:value});if(!p||typeof p.static_verified!=='boolean'||p.static_id!==value)throw Error('Сервер не подтвердил сохранённый статик');return p;}
+  catch(e){if(!missingRpc917(e))throw e;staticRpc917Available=false;}
+ }
+ await rpc('vch_submit_static_v90',{p_static_id:value});return readOwnStatic917(id);
+}
+async function save(e){
+ e.preventDefault();if(!portalReady||!current||current.static_verified||staticSaving917)return;
+ const value=$('staticId').value.trim(),id=current.id,epoch=authEpoch;
+ if(!/^[0-9]{3}-[0-9]{3}$/.test(value)){notice('Формат статика: 123-456');return;}
+ const button=e.submitter||$('staticForm').querySelector('[type=submit]'),result=$('staticStatus917');
+ const job={id,value};staticSaving917=job;button.disabled=true;$('staticId').disabled=true;
+ result.replaceChildren(el('span','Сохраняем статик на сервере…'));
+ const slow=setTimeout(()=>{if(staticSaving917===job)result.textContent='Сервер отвечает медленно. Ожидаем подтверждение; повторно нажимать не нужно.';},5000);
+ try{
+  const p=await submitStatic917(value,id);
+  if(!applyOwnStatic917(p,id,epoch))return;
+  result.textContent=p.static_verified?'Статик подтверждён.':'Статик сохранён и ожидает проверки.';
+ }catch(e){
+  if(epoch!==authEpoch||current?.id!==id)return;
+  result.replaceChildren(el('span',friendlyError917(e)+' '),portalButton('Проверить сохранение',async()=>{
+   if(!portalReady||current?.id!==id||epoch!==authEpoch)return;
+   try{const p=await readOwnStatic917(id);if(!applyOwnStatic917(p,id,epoch))return;result.textContent=p.static_id===value?'Статик сохранён на сервере.':'Сервер не подтвердил этот статик. Проверьте значение и отправьте заново.';}catch(err){result.textContent=friendlyError917(err);}
+  }));
+ }finally{clearTimeout(slow);if(staticSaving917===job){staticSaving917=null;if(epoch===authEpoch&&current?.id===id){button.disabled=!!current.static_verified;$('staticId').disabled=!!current.static_verified;}}}
+}
 async function logout(){closeExamResultCard();pendingDiscordCredentials=null;discordCallbackSent=false;try{sessionStorage.removeItem('vch_discord_handoff_user');}catch{}const {error}=await db.auth.signOut({scope:'local'});if(error){notice(error.message);return;}location.replace(location.origin+location.pathname);}
 
 let adminData=null;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 function adminMsg(t){$('adminMsg').textContent=t;}
-async function rpc(name,args={}){const {data,error}=await db.rpc(name,args);if(error)throw error;return data;}
-async function loadRoleNames(){const epoch=authEpoch,id=current?.id;try{const names=await rpc('vch_my_roles');if(epoch!==authEpoch||id!==current?.id)return;for(const n of $('roles').children){n.textContent=names[n.textContent]||n.textContent;}}catch{}}
+async function rpc(name,args={}){const started=performance.now();try{const {data,error}=await db.rpc(name,args);if(error)throw error;diagnostic917('RPC',name,started,'OK');return data;}catch(e){diagnostic917('RPC',name,started,'Ошибка');throw e;}}
+let roleNames917=null,roleNamesFlight917=null;
+function roleNamesKey917(p){return JSON.stringify([p?.id,[...(p?.roles||[])].sort()]);}
+function rememberRoleNames917(p,names){roleNames917={key:roleNamesKey917(p),names,at:Date.now()};}
+async function loadRoleNames(){
+ const epoch=authEpoch,id=current?.id,key=roleNamesKey917(current);if(!id)return;
+ try{
+  let names;
+  if(roleNames917?.key===key&&Date.now()-roleNames917.at<120000)names=roleNames917.names;
+  else{
+   if(roleNamesFlight917?.key!==key){const item={key,promise:rpc('vch_my_roles')};roleNamesFlight917=item;item.promise.finally(()=>{if(roleNamesFlight917===item)roleNamesFlight917=null;}).catch(()=>{});}
+   names=await roleNamesFlight917.promise;if(epoch!==authEpoch||key!==roleNamesKey917(current))return;rememberRoleNames917(current,names);
+  }
+  if(epoch!==authEpoch||key!==roleNamesKey917(current))return;
+  for(const n of $('roles').children)n.textContent=names[n.dataset.roleId||n.textContent]||n.textContent;
+ }catch{}
+}
 async function optionalAdminCheck(){try{return (await rpc('vch_is_admin'))===true;}catch(e){console.warn('Optional admin check unavailable',e.code);return false;}}
 async function loadAdmin(known){const epoch=authEpoch;try{const allowed=typeof known==='boolean'?known:await optionalAdminCheck();checkAuthEpoch(epoch);if(!allowed){adminData=null;$('adminPanel').hidden=true;updateAdminBadge(current);return;}const next=await rpc('vch_admin_data');checkAuthEpoch(epoch);adminData=next;$('adminPanel').hidden=false;$('roleForm').hidden=!adminData.owner;updateAdminBadge(current);drawAdmin();}catch(e){adminData=null;$('adminPanel').hidden=true;updateAdminBadge(current);console.warn('Admin unavailable');}}
 function updateAdminBadge(profile=current){const badge=$('adminBadge');if(!badge)return;const isAdmin=portalAdmin;badge.hidden=!isAdmin;}
@@ -555,12 +658,31 @@ function watchDiscordRoles(){const stamp=Date.parse(current?.last_sync||'');last
 async function query(q){const {data,error}=await q;if(error)throw error;return data;}
 let profileReadAt916=0;
 const pageReads916=new Set();
-function cancelPageReads916(){for(const controller of pageReads916)controller.abort();pageReads916.clear();}
+const contentCache917=new Map();let contentGeneration917=0,initialLessonIndex917=null;
+function seedLessonIndex917(snapshot,p){if(Array.isArray(snapshot.lessonIndex))initialLessonIndex917={id:p.id,epoch:authEpoch,at:Date.now(),data:snapshot.lessonIndex};}
+const lessonSignCache917=new Map();
+function clearContent917(){contentCache917.clear();lessonSignCache917.clear();initialLessonIndex917=null;contentGeneration917++;}
+function contentScope917(){return portalReady&&current?.id&&snapshotAge915(current)<ROLE_VALIDITY?JSON.stringify([authEpoch,current.id,roleFingerprint(current),trainingStaff,portalAdmin,siteContentStaff,examAccess]):null;}
+async function cachedRead917(key,seq,make,ttl=60000){
+ const scope=contentScope917(),gen=contentGeneration917,cached=contentCache917.get(key);
+ if(seq!==pageSeq)throw Error('Раздел уже закрыт');
+ if(scope&&cached?.scope===scope&&Date.now()-cached.at<ttl)return cached.data;
+ if(scope&&key==='lesson-list'&&initialLessonIndex917?.id===current.id&&initialLessonIndex917.epoch===authEpoch&&Date.now()-initialLessonIndex917.at<ttl)return initialLessonIndex917.data;
+ const data=await pageRead916(make(),seq);
+ if(seq===pageSeq&&scope&&scope===contentScope917()&&gen===contentGeneration917){
+  const size=JSON.stringify(data)?.length||0;
+  if(size<=600000){if(contentCache917.size>=24)contentCache917.delete(contentCache917.keys().next().value);contentCache917.set(key,{scope,at:Date.now(),data});}
+ }
+ return data;
+}
+let draftCleanup917=null;
+function registerDraftCleanup917(fn){draftCleanup917?.();draftCleanup917=fn;}
+function cancelPageReads916(flush=false){draftCleanup917?.(flush);draftCleanup917=null;for(const controller of pageReads916)controller.abort();pageReads916.clear();}
 async function pageRead916(q,seq){
  if(seq!==pageSeq)throw Error('Раздел уже закрыт');
  const controller=new AbortController();pageReads916.add(controller);
  let timer;
- const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('Сервер не ответил вовремя. Повторите загрузку раздела.'));controller.abort();},22000);controller.signal.addEventListener('abort',()=>reject(Error('Загрузка раздела прекращена')),{once:true});});
+ const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('Сервер не ответил вовремя. Повторите загрузку раздела.'));controller.abort();},32000);controller.signal.addEventListener('abort',()=>reject(Error('Загрузка раздела прекращена')),{once:true});});
  try{return await Promise.race([query(q.abortSignal(controller.signal)),deadline]);}
  finally{clearTimeout(timer);pageReads916.delete(controller);}
 }
@@ -581,7 +703,7 @@ function loadPart916(target,seq,task,label='Загрузка данных…'){
  const run=async()=>{if(seq!==pageSeq)return;target.replaceChildren(el('p',label,'muted'));try{await task();}catch(e){if(seq===pageSeq)target.replaceChildren(el('p',e.message||'Не удалось загрузить данные','muted'),portalButton('Повторить загрузку',run));}};
  void run();
 }
-function portalButton(label,fn,secondary=true){const b=el('button',label,secondary?'secondary':'gold');b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){$('pageMsg').textContent=e.message||'Ошибка';}finally{b.disabled=false;}};return b;}
+function portalButton(label,fn,secondary=true){const b=el('button',label,secondary?'secondary':'gold');b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){$('pageMsg').textContent=friendlyError917(e);}finally{b.disabled=false;}};return b;}
 function field(form,label,name,value='',kind='input'){const l=el('label',label),n=el(kind);n.name=name;n.value=value;l.append(n);form.append(l);return n;}
 function unitSelect(form,label,name,value='',allowAll=false){const n=field(form,label,name,'','select');if(allowAll)n.add(new Option('Командование / общее',''));for(const d of departments)n.add(new Option(d.name,d.code));n.value=value;return n;}
 function submitForm(form,fn){const b=el('button','Сохранить','gold');b.type='submit';form.append(b);form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await fn();}catch(err){$('pageMsg').textContent=err.message;}finally{b.disabled=false;}};}
@@ -598,14 +720,14 @@ async function showPageInternal(key,tab='Главная'){closeExamResultCard();
  if(key==='users'&&!['Все пользователи','Уволенные'].includes(tab))tab='Все пользователи';
  if(key==='course-results'&&!$('nav').querySelector('[data-page="course-results"]'))return;
  if(departments.some(d=>d.code===key)){const allowed=portalAdmin||myUnits().includes(key)||(key==='УБ'&&(trainingStaff||(examAccess&&isCourseTab(tab))));if(!allowed&&tab!=='Главная')tab='Главная';}
- rememberRoute(key,tab);pendingCourseRestore=null;cancelPageReads916();const seq=++pageSeq;pageKey=key;$('headerProfile').classList.toggle('active',key==='profile');if(key==='profile')$('headerProfile').setAttribute('aria-current','page');else $('headerProfile').removeAttribute('aria-current');$('profile').hidden=key!=='profile';$('adminPanel').hidden=key!=='admin';$('portalPage').hidden=['profile','admin'].includes(key);for(const b of $('nav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.page===(key==='УБ'&&tab!=='Главная'?key+':'+(isCourseTab(tab)?'Экзамены':tab):key==='admin'?'cms':key));if(key==='УБ'&&tab!=='Главная'){const child=$('nav').querySelector('.ub-nav-children');if(child){child.hidden=false;const toggle=$('nav').querySelector('.unit-expand');toggle?.setAttribute('aria-expanded','true');if(toggle)toggle.textContent='▴';$('nav').querySelector('[data-page=УБ]')?.setAttribute('aria-expanded','true');}}if(key==='profile'){
+ rememberRoute(key,tab);pendingCourseRestore=null;cancelPageReads916(true);const seq=++pageSeq;pageKey=key;$('headerProfile').classList.toggle('active',key==='profile');if(key==='profile')$('headerProfile').setAttribute('aria-current','page');else $('headerProfile').removeAttribute('aria-current');$('profile').hidden=key!=='profile';$('adminPanel').hidden=key!=='admin';$('portalPage').hidden=['profile','admin'].includes(key);for(const b of $('nav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.page===(key==='УБ'&&tab!=='Главная'?key+':'+(isCourseTab(tab)?'Экзамены':tab):key==='admin'?'cms':key));if(key==='УБ'&&tab!=='Главная'){const child=$('nav').querySelector('.ub-nav-children');if(child){child.hidden=false;const toggle=$('nav').querySelector('.unit-expand');toggle?.setAttribute('aria-expanded','true');if(toggle)toggle.textContent='▴';$('nav').querySelector('[data-page=УБ]')?.setAttribute('aria-expanded','true');}}if(key==='profile'){
  if(current){
   updateStaticReminder(current);
   const ownProfile=current,identity=ownProfile.id,stamp=profileReadAt916;
-  if(Date.now()-stamp>30000){
+  if(!staticSaving917&&Date.now()-stamp>30000){
    void pageRead916(db.from('vch_personnel').select('static_id,static_verified,static_rejected_at').eq('id',identity).single(),seq).then(own=>{
     if(seq!==pageSeq||current!==ownProfile||profileReadAt916!==stamp)return;
-    Object.assign(current,own);profileReadAt916=Date.now();render(current);void loadRoleNames();
+    applyOwnStatic917(own,identity,authEpoch);
    }).catch(()=>{});
   }
  }
@@ -617,7 +739,7 @@ async function showPageInternal(key,tab='Главная'){closeExamResultCard();
  }
  return;
 }const c=$('pageContent');c.replaceChildren();$('unitTabs').replaceChildren();$('pageMsg').textContent='';const d=departments.find(x=>x.code===key);$('pageTitle').textContent=d?.name||({home:'Главная',leaders:'Руководство',regulations:'Уставы ВС РФ',cms:'Управление сайтом',users:'Пользователи','static-review':'Подтверждение статиков','course-results':'Сводка экзаменов',training:'Управление УБ',journal:'Журнал успеваемости'}[key]||key);const loading=el('p','Загружаем раздел…','muted page-loading916');loading.setAttribute('role','status');c.append(loading);
-try{if(key==='home'){const hero=el('div',null,'hero');hero.append(el('small','ИНФОРМАЦИОННО-ОБРАЗОВАТЕЛЬНЫЙ ПОРТАЛ'),el('h2','Воинская часть · Таганский ФО'),el('p','Единое пространство игрового личного состава RMRP.'),portalButton('Личный кабинет',()=>showPage('profile'),false));c.append(hero,el('h2','Подразделения'));const g=el('div',null,'unit-grid');for(const u of departments){const card=el('article',null,'unit-card');card.append(el('h3',u.code==='ВП'?'УВП':u.code),el('strong',u.name),richDisplay912(u.description,'unit-description912'),portalButton('Подробнее',()=>showPage(u.code)));g.append(card);}c.append(g);return;}if(key==='regulations'){showRegulations914(c);return;}if(key==='leaders'){const f=el('select',null,'leader-filter');f.add(new Option('Все подразделения',''));f.add(new Option('Командование','command'));for(const u of departments)f.add(new Option(u.name,u.code));const list=el('div');c.append(f,list);let request=0;const refresh=async()=>{const n=++request;const temp=el('div');list.replaceChildren(temp);await showLeaders(temp,f.value||null,seq);if(n!==request||seq!==pageSeq)temp.remove();};f.onchange=()=>refresh().catch(e=>$('pageMsg').textContent=e.message);await refresh();return;}if(key==='journal'){if(trainingStaff||portalOwner)await showPage('training','Журнал успеваемости');return;}if(key==='training'){if(trainingStaff||portalOwner)await showTrainingCMS(c,seq,tab);return;}if(key==='users'){await showUsers(c,seq,tab);return;}if(key==='static-review'){await staticReviewEditor(c,seq);return;}if(key==='course-results'){await showCourseResults(c,seq);return;}if(key==='cms'){if(portalOwner||siteContentStaff)await showCMS(c,seq);return;}if(!d)return;const allowed=(key==='УБ'&&trainingStaff)||portalAdmin||myUnits().includes(key);const tabs=key==='УБ'?(examAccess&&!allowed?['Главная','Экзамены']:['Главная','Система повышения','Лекции','Экзамены','Тен-коды','Правила поставочных мероприятий']):['Главная','Система повышения'];if(tab==='Руководство')tab='Главная';for(const t of tabs){const b=portalButton(t,()=>showPage(key,t));b.disabled=t!=='Главная'&&!allowed&&!(key==='УБ'&&examAccess&&isCourseTab(t));b.classList.toggle('active',t===tab||(t==='Экзамены'&&isCourseTab(tab)));$('unitTabs').append(b);}if(tab!=='Главная'&&!allowed&&!(key==='УБ'&&examAccess&&isCourseTab(tab)))return;if(tab==='Главная'){c.append(richDisplay912(d.description,'unit-description912'));return;}if(tab==='Система повышения'){await renderInfo90(c,key,'promotion',seq);return;}if(tab==='Тен-коды'){await renderInfo90(c,key,'ten_codes',seq);return;}if(tab==='Правила поставочных мероприятий'){await renderInfo90(c,key,'supply_rules',seq);return;}if(isCourseTab(tab)){const bar=el('div',null,'cms-tabs');for(const t of ['1 курс','2 курс','3 курс']){const b=portalButton(t,()=>showPage('УБ',t));b.classList.toggle('active',t===tab);bar.append(b);}c.append(bar);if(!/^[123] курс$/.test(tab)){c.append(el('p','Выберите курс.','muted'));return;}}if(tab==='Лекции'){const rows=await pageRead916(db.from('vch_lessons').select('id,title,sort_order').order('sort_order').order('title').order('id'),seq);if(seq!==pageSeq)return;for(const l of rows){const box=el('details',null,'legal-section'),body=el('div');box.append(el('summary',l.title),body);let loaded=false,busy=false;const open=async()=>{if(!box.open||loaded||busy||seq!==pageSeq)return;busy=true;body.replaceChildren(el('p','Загрузка лекции…','muted'));try{const row=await pageRead916(db.from('vch_lessons').select('*').eq('id',l.id).single(),seq);if(seq!==pageSeq||!box.isConnected)return;body.replaceChildren(lectureContent(row));loaded=true;}catch(e){if(seq===pageSeq)body.replaceChildren(el('p',e.message,'muted'),portalButton('Повторить',open));}finally{busy=false;}};box.addEventListener('toggle',open);c.append(box);}if(!rows.length)c.append(el('p','Лекции пока не добавлены.','muted'));void showLessonChanges90(c,rows,seq).catch(e=>{if(seq===pageSeq)$('pageMsg').textContent='Журнал изменений: '+e.message;});return;}if(/^[123] курс$/.test(tab)){await showCourse(c,Number(tab[0]),seq);return;}if(tab==='Экзамен'){await showCourse(c,1,seq);return;}}catch(e){if(seq===pageSeq){$('pageMsg').textContent=e.message||'Не удалось загрузить раздел';c.append(portalButton('Повторить загрузку',()=>showPage(key,tab)));if(key==='УБ'&&(/^[123] курс$/.test(tab)||tab==='Экзамен'))pendingCourseRestore={seq,key,tab};}}finally{loading.remove();}}
+try{if(key==='home'){const hero=el('div',null,'hero');hero.append(el('small','ИНФОРМАЦИОННО-ОБРАЗОВАТЕЛЬНЫЙ ПОРТАЛ'),el('h2','Воинская часть · Таганский ФО'),el('p','Единое пространство игрового личного состава RMRP.'),portalButton('Личный кабинет',()=>showPage('profile'),false));c.append(hero,el('h2','Подразделения'));const g=el('div',null,'unit-grid');for(const u of departments){const card=el('article',null,'unit-card');card.append(el('h3',u.code==='ВП'?'УВП':u.code),el('strong',u.name),richDisplay912(u.description,'unit-description912'),portalButton('Подробнее',()=>showPage(u.code)));g.append(card);}c.append(g);return;}if(key==='regulations'){showRegulations914(c);return;}if(key==='leaders'){const f=el('select',null,'leader-filter');f.add(new Option('Все подразделения',''));f.add(new Option('Командование','command'));for(const u of departments)f.add(new Option(u.name,u.code));const list=el('div');c.append(f,list);let request=0;const refresh=async()=>{const n=++request;const temp=el('div');list.replaceChildren(temp);await showLeaders(temp,f.value||null,seq);if(n!==request||seq!==pageSeq)temp.remove();};f.onchange=()=>refresh().catch(e=>$('pageMsg').textContent=e.message);await refresh();return;}if(key==='journal'){if(trainingStaff||portalOwner)await showPage('training','Журнал успеваемости');return;}if(key==='training'){if(trainingStaff||portalOwner)await showTrainingCMS(c,seq,tab);return;}if(key==='users'){await showUsers(c,seq,tab);return;}if(key==='static-review'){await staticReviewEditor(c,seq);return;}if(key==='course-results'){await showCourseResults(c,seq);return;}if(key==='cms'){if(portalOwner||siteContentStaff)await showCMS(c,seq);return;}if(!d)return;const allowed=(key==='УБ'&&trainingStaff)||portalAdmin||myUnits().includes(key);const tabs=key==='УБ'?(examAccess&&!allowed?['Главная','Экзамены']:['Главная','Система повышения','Лекции','Экзамены','Тен-коды','Правила поставочных мероприятий']):['Главная','Система повышения'];if(tab==='Руководство')tab='Главная';for(const t of tabs){const b=portalButton(t,()=>showPage(key,t));b.disabled=t!=='Главная'&&!allowed&&!(key==='УБ'&&examAccess&&isCourseTab(t));b.classList.toggle('active',t===tab||(t==='Экзамены'&&isCourseTab(tab)));$('unitTabs').append(b);}if(tab!=='Главная'&&!allowed&&!(key==='УБ'&&examAccess&&isCourseTab(tab)))return;if(tab==='Главная'){c.append(richDisplay912(d.description,'unit-description912'));return;}if(tab==='Система повышения'){await renderInfo90(c,key,'promotion',seq);return;}if(tab==='Тен-коды'){await renderInfo90(c,key,'ten_codes',seq);return;}if(tab==='Правила поставочных мероприятий'){await renderInfo90(c,key,'supply_rules',seq);return;}if(isCourseTab(tab)){const bar=el('div',null,'cms-tabs');for(const t of ['1 курс','2 курс','3 курс']){const b=portalButton(t,()=>showPage('УБ',t));b.classList.toggle('active',t===tab);bar.append(b);}c.append(bar);if(!/^[123] курс$/.test(tab)){c.append(el('p','Выберите курс.','muted'));return;}}if(tab==='Лекции'){const rows=await cachedRead917('lesson-list',seq,()=>db.from('vch_lessons').select('id,title,sort_order').order('sort_order').order('title').order('id'));if(seq!==pageSeq)return;for(const l of rows){const box=el('details',null,'legal-section'),body=el('div');box.append(el('summary',l.title),body);let loaded=false,busy=false;const open=async()=>{if(!box.open||loaded||busy||seq!==pageSeq)return;busy=true;body.replaceChildren(el('p','Загрузка лекции…','muted'));try{const row=await cachedRead917('lesson:'+l.id,seq,()=>db.from('vch_lessons').select('*').eq('id',l.id).single());if(seq!==pageSeq||!box.isConnected)return;body.replaceChildren(lectureContent(row));loaded=true;}catch(e){if(seq===pageSeq)body.replaceChildren(el('p',e.message,'muted'),portalButton('Повторить',open));}finally{busy=false;}};box.addEventListener('toggle',open);c.append(box);}if(!rows.length)c.append(el('p','Лекции пока не добавлены.','muted'));void showLessonChanges90(c,rows,seq).catch(e=>{if(seq===pageSeq)$('pageMsg').textContent='Журнал изменений: '+e.message;});return;}if(/^[123] курс$/.test(tab)){await showCourse(c,Number(tab[0]),seq);return;}if(tab==='Экзамен'){await showCourse(c,1,seq);return;}}catch(e){if(seq===pageSeq){$('pageMsg').textContent=friendlyError917(e);c.append(portalButton('Повторить загрузку',()=>showPage(key,tab)));if(key==='УБ'&&(/^[123] курс$/.test(tab)||tab==='Экзамен'))pendingCourseRestore={seq,key,tab};}}finally{loading.remove();}}
 
 function normalizeDepartment90(t){const x=String(t||'').trim().toLowerCase();return ({'управление военной полиции':'военная полиция','пресс-служба вс рф':'пресс-служба','медицинская служба центра':'медицинская служба','батальон специального назначения сил специальных операций':'батальон специального назначения ссо'})[x]||x;}
 // Department copy is stored as data, never injected as HTML.
@@ -711,7 +833,7 @@ function showRegulations914(c){
 }
 const infoTitles90={promotion:'Система повышения',ten_codes:'Тен-коды',supply_rules:'Правила поставочных мероприятий',recruitment:'Призывы',faq:'FAQ'};
 function isUBStaff90(p){const roles=p?.roles||[];return roles.includes('1559931508909932555')&&!roles.some(x=>['1559931512374173727','1575452692057170010','1573157065529237624','1573157198505316452','1573157244416032788'].includes(x));}
-async function renderInfo90(c,unit,kind,seq){const row=await pageRead916(db.from('vch_info_v90').select('body').eq('unit',unit).eq('kind',kind).maybeSingle(),seq);if(seq!==pageSeq)return;c.append(el('h2',infoTitles90[kind]),richDisplay912(row?.body||'Материалы пока не добавлены.','info-body90'));}
+async function renderInfo90(c,unit,kind,seq){const row=await cachedRead917('info:'+unit+':'+kind,seq,()=>db.from('vch_info_v90').select('body').eq('unit',unit).eq('kind',kind).maybeSingle());if(seq!==pageSeq)return;c.append(el('h2',infoTitles90[kind]),richDisplay912(row?.body||'Материалы пока не добавлены.','info-body90'));}
 async function renderMemo90(c,seq){const bar=el('div',null,'cms-tabs'),box=el('div');let revision=0;for(const k of ['recruitment','faq']){const b=portalButton(infoTitles90[k],async()=>{const r=++revision;for(const btn of bar.children)btn.classList.toggle('active',btn===b);const temp=el('div');await renderInfo90(temp,'УБ',k,seq);if(seq===pageSeq&&r===revision)box.replaceChildren(temp);});bar.append(b);}c.append(bar,box);bar.firstChild.classList.add('active');await renderInfo90(box,'УБ','recruitment',seq);}
 async function editInfo90(c,seq){const unit=el('select'),kind=el('select'),form=el('form',null,'cms-form'),body=richField912(form,'Содержимое','',true),msg=el('p',null,'muted');for(const d of departments)unit.add(new Option(d.name,d.code));const bar=el('div',null,'admin-tools');bar.append(unit,kind);c.append(bar,form,msg);let rev=0,loaded=false;const save=el('button','Сохранить','gold');save.type='submit';form.append(save);async function load(){const token=++rev;loaded=false;save.disabled=true;body.disabled=true;body.value='';const row=await query(db.from('vch_info_v90').select('body').eq('unit',unit.value).eq('kind',kind.value).maybeSingle());if(token!==rev||seq!==pageSeq)return;body.value=row?.body||'';loaded=true;save.disabled=body.disabled=false;msg.textContent='';}function kinds(){kind.replaceChildren();for(const k of unit.value==='УБ'?['promotion','ten_codes','supply_rules']:['promotion'])kind.add(new Option(infoTitles90[k],k));}unit.onchange=()=>{kinds();load().catch(e=>msg.textContent=e.message);};kind.onchange=()=>load().catch(e=>msg.textContent=e.message);form.onsubmit=async e=>{e.preventDefault();if(!loaded)return;save.disabled=unit.disabled=kind.disabled=body.disabled=true;try{await rpc('vch_save_info_v90',{p_unit:unit.value,p_kind:kind.value,p_body:richChecked912(body.value)});msg.textContent='Материал сохранён.';}catch(e){msg.textContent=e.message;}finally{save.disabled=unit.disabled=kind.disabled=body.disabled=false;}};kinds();await load();}
 async function showLessonChanges90(c,lessons,seq){
@@ -809,7 +931,7 @@ async function leaderUrls(rows){
 async function showLeaders(c,unit,seq){
  let q=db.from('vch_leadership').select('*').eq('v90_archived',false).order('sort_order').order('id');
  if(unit==='command')q=q.is('unit',null);else if(unit)q=q.eq('unit',unit);
- const rows=await pageRead916(q,seq);if(seq!==pageSeq)return;
+ const rows=await cachedRead917('leaders:'+(unit||'all'),seq,()=>q);if(seq!==pageSeq)return;
  const g=el('div',null,'leader-grid leader-layout'+(unit?' compact-layout':''));c.append(g);
  const cards=new Map(),slots=unit?rows:leaderSlots(rows);
  for(const r of slots){if(r){const card=leaderCard(r,null);if(r.photo_path)card.firstChild.textContent='Загрузка фото…';cards.set(r.id,{card,r});g.append(card);}else g.append(el('div',null,'leader-gap'));}
@@ -846,11 +968,38 @@ function cleanLecture(html){
  const align=n.getAttribute('align');if(['left','center','right','justify'].includes(align))e.style.textAlign=align;for(const ch of n.childNodes)copy(ch,e);parent.append(e);}
  for(const n of doc.body.childNodes)copy(n,out);return out;
 }
-async function hydrateLecture(root){await Promise.all([...root.querySelectorAll('img[data-path]')].map(async img=>{try{const r=await query(db.storage.from('vch-lesson-images').createSignedUrl(img.dataset.path,3600));img.src=r.signedUrl;}catch{img.alt='Изображение недоступно';}}));}
+function lessonSigner917(row){
+ const all=[...new Set([...cleanLecture(row.rich_body||'').querySelectorAll('img[data-path]')].map(img=>img.dataset.path).filter(Boolean))];
+ let flight=null;
+ return async paths=>{
+  const scope=contentScope917();if(!scope)throw Error('Доступ к лекции необходимо подтвердить');
+  const gen=contentGeneration917,store=db.storage.from('vch-lesson-images');
+  const usable=p=>{const x=lessonSignCache917.get(p);return x?.scope===scope&&Date.now()-x.at<240000?x.url:null;};
+  if(paths.some(p=>!usable(p))){
+   if(!flight){
+    const missing=[...new Set([...all,...paths])].filter(p=>!usable(p));
+    const job=(async()=>{
+     const result=await store.createSignedUrls(missing,600);
+     if(result.error)throw result.error;
+     if(gen!==contentGeneration917||scope!==contentScope917())throw Error('Доступ к материалам изменился');
+     if(!Array.isArray(result.data))throw Error('Не удалось получить ссылки на слайды');
+     for(const x of result.data)if(x.path&&x.signedUrl){if(lessonSignCache917.size>=240)lessonSignCache917.delete(lessonSignCache917.keys().next().value);lessonSignCache917.set(x.path,{scope,url:x.signedUrl,at:Date.now()});}
+    })();flight=job;job.finally(()=>{if(flight===job)flight=null;}).catch(()=>{});
+   }
+   await flight;
+  }
+  return new Map(paths.map(p=>[p,usable(p)]));
+ };
+}
+async function hydrateLecture(root,signer){
+ const images=[...root.querySelectorAll('img[data-path]')];if(!images.length)return;
+ try{const urls=await signer(images.map(img=>img.dataset.path));for(const img of images){const url=urls.get(img.dataset.path);if(url)img.src=url;else img.alt='Изображение недоступно';}}
+ catch(e){for(const img of images)img.alt='Изображение недоступно: '+friendlyError917(e);}
+}
 function slideOverflow(a){return a.scrollHeight>a.clientHeight+3||a.scrollWidth>a.clientWidth+3||[...a.querySelectorAll(':scope > [data-object="text"]')].some(o=>o.scrollHeight>o.clientHeight+3||o.scrollWidth>o.clientWidth+3);}
 function lectureSlides(row){const clean=cleanLecture(row.rich_body||'');const nodes=[...clean.children];if(nodes.length&&nodes.every(n=>n.tagName==='DIV'&&n.dataset.slideTheme))return nodes.map(n=>({theme:n.dataset.slideTheme,html:n.innerHTML}));const legacy=el('div');if(row.rich_body)legacy.append(...clean.childNodes);else legacy.textContent=row.body||'';return [{theme:'site',html:legacy.innerHTML}];}
 function lectureContent(row){
- const pages=lectureSlides(row);
+ const pages=lectureSlides(row),signer=lessonSigner917(row);
  if(row.rich_body&&cleanLecture(row.rich_body).querySelector('div[data-slide-theme]')){
   const root=el('div',null,'slide-reader'),stage=el('div',null,'lecture-page-stage'),controls=el('div',null,'slide-reader-controls'),counter=el('span'),status=el('p',null,'lecture-page-status');
   status.setAttribute('role','status');counter.setAttribute('aria-live','polite');
@@ -869,7 +1018,7 @@ function lectureContent(row){
      img.removeAttribute('width');img.removeAttribute('height');img.removeAttribute('style');
      a.replaceChildren(img);
     }
-    await hydrateLecture(a);
+    await hydrateLecture(a,signer);
     await Promise.all([...a.querySelectorAll('img')].map(img=>new Promise((resolve,reject)=>{
      if(!img.getAttribute('src')){reject(Error('Не удалось получить изображение слайда'));return;}
      if(img.complete){img.naturalWidth?resolve():reject(Error('Изображение не загрузилось'));return;}
@@ -884,7 +1033,7 @@ function lectureContent(row){
   function preload(){for(const n of [i-1,i+1])if(n>=0&&n<pages.length)load(n).catch(()=>{});for(const n of cache.keys())if(Math.abs(n-i)>2)cache.delete(n);}
   async function go(n){
    if(busy||n<0||n>=pages.length||(shown&&n===i))return;
-   busy=true;status.textContent=shown?'':'Загрузка слайда…';update();
+   busy=true;status.textContent='Загрузка слайда…';update();
    try{
     const a=await load(n);if(!root.isConnected)return;
     // Keep the previous slide mounted until the next image is fully loaded.
@@ -901,7 +1050,7 @@ function lectureContent(row){
   queueMicrotask(()=>{const details=root.closest('details');if(!details||details.open)go(0);else details.addEventListener('toggle',()=>{if(details.open&&!shown)go(0);});});
   return root;
  }
- const box=el('div',null,'legal-content lesson-body');if(row.rich_body){box.classList.add('rich-lecture');box.append(...cleanLecture(row.rich_body).childNodes);hydrateLecture(box);}else box.textContent=row.body;return box;
+ const box=el('div',null,'legal-content lesson-body');if(row.rich_body){box.classList.add('rich-lecture');box.append(...cleanLecture(row.rich_body).childNodes);void hydrateLecture(box,signer);}else box.textContent=row.body;return box;
 }
 let pdfModulePromise;
 async function lecturePdfModule(){
@@ -1000,6 +1149,7 @@ async function showCMS(c,seq){
 
 function canManageUsers(){return !!(portalAdmin||current?.roles?.includes('1559931475833524345'));}
 function isPrivateOwner(){return portalOwner===true && current?.discord_id==='921407332259348560';}
+function canResetExamAttempts918(target){return !!(portalReady&&canManageUsers()&&target&&(isPrivateOwner()||(!target.owner&&!target.admin)));}
 let ownerAdminSelection='Все пользователи';
 async function showUsers(c,seq,tab){
  if(!canManageUsers())return;
@@ -1024,7 +1174,7 @@ async function adminUsersEditor(c,seq,archived=false){
  table.append(tbody);list.append(table);if(!found.length)list.append(el('p','Нет записей','muted'));const pager=el('div',null,'journal-pager'),prev=portalButton('Назад',()=>{page--;draw();}),next=portalButton('Далее',()=>{page++;draw();});prev.disabled=page===0;next.disabled=(page+1)*limit>=found.length;pager.append(prev,el('span',`${page+1} / ${Math.max(1,Math.ceil(found.length/limit))}`),next);list.append(pager);}
  function edit(r){editor.replaceChildren();editor.append(el('h3','Редактирование: '+(r.full_name||r.discord_id)),el('p','Discord ID: '+r.discord_id,'muted'));const f=el('form',null,'cms-form');const nick=field(f,'Никнейм на портале (пусто — автоматически по Discord)','nickname',r.nickname_override||'');nick.maxLength=120;const st=field(f,'Статик (123-456)','static',r.static_id||'');st.pattern='[0-9]{3}-[0-9]{3}';st.maxLength=7;const dep=field(f,'Подразделение','department','','select');dep.add(new Option('Автоматически по Discord',''));for(const n of new Set([...departments.map(d=>d.name),'Командование','Без подразделения',...(r.department_override?[r.department_override]:[])]))dep.add(new Option(n,n));dep.value=r.department_override||'';
  const check=(label,value,note='',danger=false)=>{const l=el('label',null,'permission-row'),n=el('input'),text=el('span',label,'permission-title');n.type='checkbox';n.checked=!!value;if(note)text.append(el('small',' ('+note+')','permission-note'));if(danger)l.classList.add('permission-admin');l.append(n,text);f.append(l);return n;};const training=check('Управление УБ',r.training,'для сотрудников старшего состава УБ'),exam=check('Доступ к курсам и экзаменам',r.exam_auto||r.exam_access,r.exam_auto?'автоматически по ролям Discord':''),site=check('Управление сайтом',r.site_content,r.roles?.includes('1559931475833524345')?'доступ по роли Штаб бригады':''),review=check('Подтверждение статика',r.static_review,r.roles?.includes('1559931475833524345')?'доступ по роли Штаб бригады':'для сотрудников старшего состава ВЧ'),admin=check('ADMIN',r.admin||r.owner,'расширенные права управления',true);exam.disabled=!!r.exam_auto;admin.disabled=!owner||r.owner;
- submitForm(f,async()=>{if(!r.owner&&admin.checked!==r.admin&&!confirm(admin.checked?'Выдать расширенные права ADMIN?':'Отозвать права ADMIN?'))return;await rpc('vch_admin_user_save_v90',{p_id:r.id,p_nickname:nick.value,p_static:st.value,p_department:dep.value,p_training:training.checked,p_exam:r.exam_auto?!!r.exam_access:exam.checked,p_site:site.checked,p_review:review.checked,p_admin:r.owner?false:admin.checked});editor.replaceChildren();await load();$('pageMsg').textContent='Данные и права сохранены.';if(r.id===current?.id){const fresh=await query(db.from('vch_personnel').select('*').eq('id',r.id).single());current=fresh;render(current);$('profile').hidden=pageKey!=='profile';await loadRoleNames();}});f.append(portalButton('Отмена',()=>editor.replaceChildren()));editor.append(f);if(!portalAdmin){editor.scrollIntoView({block:'start'});return;}const resetPanel=el('section',null,'legal-section');editor.append(resetPanel);resetPanel.classList.add('exam-reset-compact');resetPanel.append(el('h3','Сброс попытки экзамена'),el('p','Сброс освобождает одну попытку выбранного курса. Сданные экзамены защищены. Сброшенный результат сохраняется в архиве попыток, но исключается из общей сводки. Для новой сдачи нужен обычный допуск.','muted'));const resetList=el('div');resetPanel.append(portalButton('Показать попытки',loadAttempts),resetList);
+ submitForm(f,async()=>{if(!r.owner&&admin.checked!==r.admin&&!confirm(admin.checked?'Выдать расширенные права ADMIN?':'Отозвать права ADMIN?'))return;await rpc('vch_admin_user_save_v90',{p_id:r.id,p_nickname:nick.value,p_static:st.value,p_department:dep.value,p_training:training.checked,p_exam:r.exam_auto?!!r.exam_access:exam.checked,p_site:site.checked,p_review:review.checked,p_admin:r.owner?false:admin.checked});editor.replaceChildren();await load();$('pageMsg').textContent='Данные и права сохранены.';if(r.id===current?.id){const fresh=await query(db.from('vch_personnel').select('*').eq('id',r.id).single());current=fresh;render(current);$('profile').hidden=pageKey!=='profile';await loadRoleNames();}});f.append(portalButton('Отмена',()=>editor.replaceChildren()));editor.append(f);if(!canResetExamAttempts918(r)){editor.scrollIntoView({block:'start'});return;}const resetPanel=el('section',null,'legal-section');editor.append(resetPanel);resetPanel.classList.add('exam-reset-compact');resetPanel.append(el('h3','Сброс попытки экзамена'),el('p','Сброс освобождает одну попытку выбранного курса. Сданные экзамены защищены. Сброшенный результат сохраняется в архиве попыток, но исключается из общей сводки. Для новой сдачи нужен обычный допуск.','muted'));const resetList=el('div');resetPanel.append(portalButton('Показать попытки',loadAttempts),resetList);
  async function loadAttempts(){const data=await rpc('vch_admin_exam_attempts',{p_student:r.id});resetList.replaceChildren();for(const course of [1,2,3]){const group=el('div',null,'legal-section'),attempts=(data.attempts||[]).filter(a=>a.course===course);group.append(el('h4',`${course} курс · Использовано ${attempts.length}/3`));if(!attempts.length)group.append(el('p','Нет попыток','muted'));for(const a of attempts){const line=el('div',null,'actions');const result=a.finished_at?`${a.score}/${a.question_count} · ${a.passed?'Сдан':'Не сдан'}`:'Не завершён';line.append(el('span',`${new Date(a.started_at).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})} МСК · ${result}`));if(!a.passed)line.append(portalButton('Сбросить попытку',async()=>{const reason=prompt('Причина сброса попытки (до 500 символов):');if(!reason||!reason.trim())return;if(reason.trim().length>500)throw Error('Причина не должна превышать 500 символов');if(!confirm(`Сбросить эту попытку: ${r.full_name||r.discord_id}, ${course} курс? Результат будет перенесён в архив.`))return;await rpc('vch_admin_reset_exam_attempt',{p_student:r.id,p_attempt:a.id,p_reason:reason.trim()});await loadAttempts();$('pageMsg').textContent='Попытка сброшена. Для новой сдачи требуется обычный допуск.';}));group.append(line);}resetList.append(group);}const archive=el('details',null,'legal-section');archive.append(el('summary',`Архив сбросов (${(data.archive||[]).length})`));for(const a of data.archive||[])archive.append(el('p',`${a.course} курс · ${a.score==null?'Не завершён':a.score+'/'+a.question_count} · ${new Date(a.reset_at).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})} МСК · ${a.reason}`));resetList.append(archive);}
  editor.scrollIntoView({block:'start'});}
  search.oninput=()=>{page=0;draw();};filter.onchange=groupFilter.onchange=()=>{page=0;draw();};await load();
@@ -1047,8 +1197,13 @@ async function showCourse(c,course,seq){
  if(r.attempt)box.append(el('strong',r.attempt.finished_at?(examPassed(r.attempt)?'Сдан':(exhausted?'Не сдан. Все три попытки исчерпаны':'Не сдан. Попытка на сегодня исчерпана'))+' · '+r.attempt.score+'/'+examTotal(r.attempt):'Попытка начата'));
  if(r.passed)box.append(el('p','Экзамен уже сдан','training-pass'));
  const openAttempt=async()=>{
- const attemptId=r.attempt?.id||(await rpc('vch_course_start',{p_course:course})).id;if(seq!==pageSeq)return;
- const a=await pageRpc916('vch_course_resume',{p_id:attemptId},seq);if(seq!==pageSeq)return;pendingCourseRestore=null;
+ let a;
+ if(r.attempt?.id)a=await pageRpc916('vch_course_resume',{p_id:r.attempt.id},seq);
+ else {
+  try{a=await rpc('vch_course_open_v917',{p_course:course});}
+  catch(e){if(!missingRpc917(e))throw e;const started=await rpc('vch_course_start',{p_course:course});if(seq!==pageSeq)return;a=await pageRpc916('vch_course_resume',{p_id:started.id},seq);}
+ }
+ if(seq!==pageSeq)return;pendingCourseRestore=null;$('pageMsg').textContent='';
  if(!Array.isArray(a.questions)||![30,40].includes(a.questions.length))throw Error('Не удалось восстановить вопросы экзамена');
  const total=a.questions.length;
  const legacyKey='vch-course-'+a.id, key='vch-course-draft-76-'+current.id+'-'+a.id;
@@ -1063,36 +1218,73 @@ async function showCourse(c,course,seq){
  const savedQuestion=preferLocal?local.question:serverOk?server.question:null;
  let i=Number.isInteger(savedQuestion)&&savedQuestion>=0&&savedQuestion<total?savedQuestion:fallback;
  if(first>=0&&i>first)i=first;
- let version=Math.max(Date.now(),Number(local?.version)||0,Number(server?.client_version)||0),submitting=false,closed=false,saving=false,queued=null,retryTimer=null;
+ let version=Math.max(Date.now(),Number(local?.version)||0,Number(server?.client_version)||0),submitting=false,closed=false,saving=false,queued=null,retryTimer=null,debounceTimer=null,firstQueuedAt=0,retryCount=0,terminalDraft=false;
  let saveStatus=serverOk||localOk||old?'Черновик восстановлен':'Ответы сохраняются автоматически';
- const updateSaveStatus=t=>{saveStatus=t;const n=box.querySelector('.exam-draft-status');if(n)n.textContent=t;};
+ const live=()=>!closed&&seq===pageSeq;
+ function syncDraftControls(){const b=box.querySelector('.exam-draft-retry');if(b){b.hidden=!queued&&!terminalDraft;b.disabled=saving&&!terminalDraft;b.textContent=terminalDraft?'Сверить черновик с сервером':'Повторить синхронизацию';}}
+ const updateSaveStatus=t=>{saveStatus=t;const n=box.querySelector('.exam-draft-status');if(n)n.textContent=t;syncDraftControls();};
  function persistLocal(dirty,recordVersion=version){return localWrite(key,{answers:[...answers],question:i,clientId,version:recordVersion,dirty});}
- async function flushDraft(){if(saving||closed||!queued)return;saving=true;const item=queued;queued=null;try{
-  const result=await rpc('vch_course_draft_save',{p_id:a.id,p_answers:item.answers,p_question:item.question,p_client_id:clientId,p_client_version:item.version});
-  if(result?.saved===false){updateSaveStatus('Черновик изменён в другой вкладке. Обновите страницу для синхронизации.');return;}
-  if(!closed&&seq===pageSeq&&version===item.version){const stored=localRead(key);if(!stored||Number(stored.version)<=item.version)persistLocal(false,item.version);updateSaveStatus('Черновик сохранён на сервере');}
- }catch(e){if(!closed){if(!queued||queued.version<item.version)queued=item;updateSaveStatus('Сервер временно недоступен. Черновик '+(item.localSaved?'сохранён в браузере':'не удалось записать в браузер; не закрывайте страницу')+'.');clearTimeout(retryTimer);retryTimer=setTimeout(()=>{retryTimer=null;if(seq===pageSeq)flushDraft();},10000);}}finally{saving=false;if(queued&&!closed&&!retryTimer&&seq===pageSeq)void flushDraft();}}
- function saveDraft(){if(seq!==pageSeq||closed)return;const latest=localRead(key);version=Math.max(Date.now(),version+1,(Number(latest?.version)||0)+1);const localSaved=persistLocal(true);queued={answers:[...answers],question:i,version,localSaved};updateSaveStatus(localSaved?'Черновик сохранён в браузере · синхронизация…':'Сохранение на сервере…');clearTimeout(retryTimer);retryTimer=null;void flushDraft();}
+ function scheduleDraft(delay){
+  clearTimeout(debounceTimer);
+  if(!live()||terminalDraft||retryTimer||saving||!queued)return;
+  debounceTimer=setTimeout(()=>{debounceTimer=null;void flushDraft();},delay);
+ }
+ async function flushDraft(){
+  if(!live()||saving||!queued||terminalDraft)return;
+  if(navigator.onLine===false){updateSaveStatus(queued.localSaved?'Нет связи. Ответы сохранены на устройстве; синхронизация возобновится автоматически.':'Нет связи. Не закрывайте страницу: локальное сохранение недоступно.');return;}
+  clearTimeout(debounceTimer);debounceTimer=null;saving=true;const item=queued;queued=null;firstQueuedAt=0;
+  try{
+   const result=await rpc('vch_course_draft_save',{p_id:a.id,p_answers:item.answers,p_question:item.question,p_client_id:clientId,p_client_version:item.version});
+   if(result?.saved!==true){terminalDraft=true;if(!queued||queued.version<item.version)queued=item;updateSaveStatus('Черновик изменён в другой вкладке. Не закрывайте экзамен; обновите страницу для сверки ответов.');return;}
+   retryCount=0;
+   if(!closed&&version===item.version){const stored=localRead(key);if(stored?.clientId===clientId&&Number(stored.version)===item.version)persistLocal(false,item.version);if(live())updateSaveStatus('Ответы сохранены на сервере');}
+  }catch(e){
+   if(live()){
+    if(!queued||queued.version<item.version)queued=item;
+    if(/Нет доступа|Попытка уже завершена|Срок попытки истёк|Нет попытки|Некорректный черновик/i.test(String(e?.message||''))||['42501','PGRST301'].includes(e?.code)){
+     terminalDraft=true;updateSaveStatus(friendlyError917(e)+'. '+(queued.localSaved?'Ответы сохранены на устройстве.':'Не закрывайте страницу. Локальное сохранение недоступно.'));return;
+    }
+    const wait=[3000,7000,15000,30000][Math.min(retryCount++,3)];
+    updateSaveStatus(queued.localSaved?'Ответы сохранены на устройстве. Повторная синхронизация автоматически.':'Не удалось сохранить ответы. Не закрывайте страницу; повторяем отправку.');
+    clearTimeout(retryTimer);retryTimer=setTimeout(()=>{retryTimer=null;if(live())void flushDraft();},wait);
+   }
+  }finally{saving=false;if(live()){syncDraftControls();if(queued&&!retryTimer&&!terminalDraft)scheduleDraft(400);}}
+ }
+ function saveDraft(){
+  if(!live())return;
+  const latest=localRead(key);version=Math.max(Date.now(),version+1,(Number(latest?.version)||0)+1);
+  const localSaved=persistLocal(true);queued={answers:[...answers],question:i,version,localSaved};
+  if(!firstQueuedAt)firstQueuedAt=Date.now();
+  if(terminalDraft){updateSaveStatus(localSaved?'Ответы сохранены на устройстве. Требуется сверить черновик с сервером.':'Не закрывайте страницу: локальное сохранение недоступно.');return;}
+  updateSaveStatus(localSaved?(navigator.onLine===false?'Нет связи. Ответы сохранены на устройстве.':retryTimer?'Ответы сохранены на устройстве. Повторяем синхронизацию автоматически.':'Синхронизируем ответы…'):'Сохранение на сервере…');
+  if(!retryTimer)scheduleDraft(Math.min(850,Math.max(0,2500-(Date.now()-firstQueuedAt))));
+ }
+ function retryDraft(){if(!live())return;if(terminalDraft){void showPage('УБ',course+' курс');return;}clearTimeout(retryTimer);retryTimer=null;retryCount=0;void flushDraft();}
+ const onOnline=()=>{if(live())retryDraft();else window.removeEventListener('online',onOnline);};
+ const onHidden=()=>{if(!live()){document.removeEventListener('visibilitychange',onHidden);return;}if(document.hidden&&!retryTimer&&!terminalDraft)void flushDraft();};
+ window.addEventListener('online',onOnline);document.addEventListener('visibilitychange',onHidden);
+ registerDraftCleanup917(flush=>{clearTimeout(debounceTimer);clearTimeout(retryTimer);if(flush&&live()&&!terminalDraft&&!saving&&queued&&navigator.onLine!==false)void flushDraft();window.removeEventListener('online',onOnline);document.removeEventListener('visibilitychange',onHidden);});
+
  const draw=()=>{
  box.classList.remove('exam-intro');box.classList.add('exam-running');box.replaceChildren(el('h2',course+' курс · Экзамен'));
  const layout=el('div',null,'exam-running-grid'),main=el('div',null,'exam-question-area'),nav=el('aside',null,'exam-question-nav');box.append(layout);layout.append(main,nav);
  const count=answers.filter(x=>x!==null).length;
- main.append(el('p',`Вопрос ${i+1} из ${total} · Ответов: ${count}`));const progress=el('progress',null,'exam-progress');progress.max=total;progress.value=count;progress.setAttribute('aria-label','Количество ответов');main.append(progress,el('p',saveStatus,'exam-draft-status'),el('h3',a.questions[i].question));
+ main.append(el('p',`Вопрос ${i+1} из ${total} · Ответов: ${count}`));const progress=el('progress',null,'exam-progress');progress.max=total;progress.value=count;progress.setAttribute('aria-label','Количество ответов');const retry=el('button',terminalDraft?'Сверить черновик с сервером':'Повторить синхронизацию','secondary exam-draft-retry');retry.type='button';retry.hidden=!queued&&!terminalDraft;retry.disabled=saving&&!terminalDraft;retry.onclick=retryDraft;main.append(progress,el('p',saveStatus,'exam-draft-status'),retry,el('h3',a.questions[i].question));
  const opts=el('div',null,'exam-options');a.questions[i].options.forEach((v,j)=>{const l=el('label'),radio=el('input');radio.type='radio';radio.name='course-answer';radio.checked=answers[i]===j+1;radio.disabled=submitting;radio.onchange=()=>{answers[i]=j+1;saveDraft();draw();optsFocus(j);};l.append(radio,el('span',v));opts.append(l);});main.append(opts);
  const optsFocus=j=>box.querySelectorAll('.exam-options input')[j]?.focus({preventScroll:true});
  const hint=el('p',answers[i]===null?'Выберите ответ, чтобы продолжить.':'','exam-answer-hint');hint.setAttribute('role','status');main.append(hint);
  const actions=el('div',null,'actions');const prev=portalButton('Назад',()=>{if(i>0){i--;saveDraft();draw();}});prev.disabled=i===0||submitting;actions.append(prev);
  if(i<total-1){const next=portalButton('Далее',()=>{if(answers[i]===null){hint.textContent='Выберите ответ';return;}i++;saveDraft();draw();},false);next.disabled=answers[i]===null||submitting;actions.append(next);}
- const finish=portalButton('Завершить экзамен',async()=>{if(submitting||answers.some(x=>x===null)||!confirm('Завершить экзамен?'))return;submitting=true;draw();try{const result=await rpc('vch_course_finish',{p_id:a.id,p_answers:answers});closed=true;clearTimeout(retryTimer);queued=null;localRemove(key);localRemove(legacyKey);if(seq!==pageSeq)return;box.classList.remove('exam-running');box.replaceChildren(el('h2',result.passed?'Сдан':(used+(r.attempt?0:1)>=3?'Не сдан. Все три попытки исчерпаны':'Не сдан. Попытка на сегодня исчерпана'),result.passed?'training-pass':'exam-result'),el('p',`${result.score} из ${total} · ${(result.score/total*100).toLocaleString('ru-RU',{maximumFractionDigits:2})}%`),el('p',new Date(result.finished_at).toLocaleString('ru-RU')));}catch(e){submitting=false;if(seq===pageSeq)draw();throw e;}},false);finish.disabled=count!==total||submitting;actions.append(finish);main.append(actions);
+ const finish=portalButton('Завершить экзамен',async()=>{if(submitting||answers.some(x=>x===null)||!confirm('Завершить экзамен?'))return;submitting=true;draw();try{const result=await rpc('vch_course_finish',{p_id:a.id,p_answers:answers});if(!result||result.score==null||!Number.isInteger(Number(result.score))||typeof result.passed!=='boolean'||!result.finished_at)throw Error('Сервер не подтвердил итог экзамена');closed=true;clearTimeout(retryTimer);clearTimeout(debounceTimer);queued=null;window.removeEventListener('online',onOnline);document.removeEventListener('visibilitychange',onHidden);localRemove(key);localRemove(legacyKey);if(seq!==pageSeq)return;box.classList.remove('exam-running');box.replaceChildren(el('h2',result.passed?'Сдан':(used+(r.attempt?0:1)>=3?'Не сдан. Все три попытки исчерпаны':'Не сдан. Попытка на сегодня исчерпана'),result.passed?'training-pass':'exam-result'),el('p',`${result.score} из ${total} · ${(result.score/total*100).toLocaleString('ru-RU',{maximumFractionDigits:2})}%`),el('p',new Date(result.finished_at).toLocaleString('ru-RU')));}catch(e){submitting=false;if(seq===pageSeq){draw();$('pageMsg').textContent=friendlyError917(e)+' Проверьте статус экзамена перед повторной отправкой. Несинхронизированные ответы не удалены.';const check=portalButton('Проверить результат',()=>showPage('УБ',course+' курс'));box.querySelector('.exam-question-area')?.append(check);} }},false);finish.disabled=count!==total||submitting;actions.append(finish);main.append(actions);
  nav.append(el('h3','Вопросы 1–'+total));const numbers=el('div',null,'exam-number-grid');nav.append(numbers);for(let n=0;n<total;n++){const answered=answers[n]!==null,b=el('button',String(n+1));b.type='button';b.classList.toggle('answered',answered);b.classList.toggle('current',n===i);b.setAttribute('aria-label',`Вопрос ${n+1}: ${answered?'ответ выбран':'нет ответа'}`);if(n===i)b.setAttribute('aria-current','step');b.disabled=submitting;b.onclick=()=>{if(n>i&&answers[i]===null){hint.textContent='Выберите ответ';return;}const first=answers.indexOf(null);if(n>first&&first>=0&&!answered){hint.textContent='Сначала ответьте на вопрос '+(first+1);return;}i=n;saveDraft();draw();};numbers.append(b);}
  nav.append(el('p',`Отвечено: ${count} / ${total} · Осталось: ${total-count}`,'exam-nav-caption'),el('p','Зелёный — ответ выбран. Золотая рамка — текущий вопрос.','exam-nav-caption'));
- };draw();saveDraft();
+ };draw();if(serverOk){if(JSON.stringify(answers)!==JSON.stringify(cleanAnswers(server.answers))||i!==server.question)saveDraft();else updateSaveStatus('Ответы сохранены на сервере');}else if(localOk||old)saveDraft();
  };
  let resumeButton=null;
  if(!r.passed&&eligible){resumeButton=portalButton(r.attempt?'Продолжить экзамен':'Начать экзамен',openAttempt,false);box.append(resumeButton);}
  if(!eligible||r.passed){const disabled=el('button',r.passed?'Экзамен сдан':exhausted&&(!r.attempt||r.attempt.finished_at)?'Все три попытки исчерпаны':r.attempt?.finished_at?'Попытка на сегодня исчерпана':'Начать экзамен','exam-disabled');disabled.disabled=true;box.append(disabled);}  if(!r.passed&&!r.attempt&&!r.grant&&limitsReady&&!exhausted){const request=portalButton(req?.status==='pending'?'Заявка отправлена':req?.status==='rejected'?'Запросить допуск повторно':'Запросить допуск',async()=>{await rpc('vch_request_exam',{p_course:course});await showPage('УБ',course+' курс');},false);request.disabled=req?.status==='pending'||!current.static_verified||!r.ready;box.append(request);if(!current.static_verified)box.append(el('p','Для запроса допуска необходимо подтвердить статик.','muted'));if(req?.status==='pending')box.append(el('p','Ожидайте решения экзаменатора.','muted'));}box.append(portalButton('Обновить статус',()=>showPage('УБ',course+' курс')));if(trainingStaff||portalOwner||myUnits().includes('УБ'))box.append(portalButton('Все лекции',()=>showPage('УБ','Лекции')));c.append(box);
  // A previously started attempt is reopened automatically; never start a fresh attempt automatically.
- if(r.attempt&&!r.attempt.finished_at&&!r.passed&&resumeButton&&seq===pageSeq){resumeButton.disabled=true;resumeButton.textContent='Восстанавливаем экзамен…';void openAttempt().catch(e=>{if(seq===pageSeq){$('pageMsg').textContent='Не удалось восстановить экзамен: '+e.message+'. Нажмите «Продолжить экзамен».';pendingCourseRestore={seq,key:'УБ',tab:course+' курс'};resumeButton.disabled=false;resumeButton.textContent='Продолжить экзамен';}});}
+ if(r.attempt&&!r.attempt.finished_at&&!r.passed&&resumeButton&&seq===pageSeq){resumeButton.disabled=true;resumeButton.textContent='Восстанавливаем экзамен…';void openAttempt().catch(e=>{if(seq===pageSeq){$('pageMsg').textContent='Не удалось восстановить экзамен: '+friendlyError917(e)+'. Нажмите «Продолжить экзамен».';pendingCourseRestore={seq,key:'УБ',tab:course+' курс'};resumeButton.disabled=false;resumeButton.textContent='Продолжить экзамен';}});}
 }
 function closeExamResultCard(){document.getElementById('examResultOverlay')?.remove();}
 function examResultCanvas(a){
