@@ -188,7 +188,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .pdf-page-fit{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:0;margin:0;background:#101416;}
 .pdf-page-fit>img{display:block;box-sizing:border-box;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:76vh!important;max-height:76dvh!important;object-fit:contain!important;object-position:center!important;flex:0 1 auto;margin:0!important;padding:0!important;border:0!important;transform:none!important;}
 @media(max-width:700px){.pdf-page-fit>img{max-height:72vh!important;max-height:72dvh!important;}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><meta name="portal-version" content="9.1.9">
+/* Compact per-row action menu and exam history / confirmation dialog. */
+.course-results .exam-row-actions9112{display:flex;align-items:center;justify-content:flex-end;gap:7px}.course-results .exam-row-actions9112 .exam-more9112{font-size:23px;line-height:1;letter-spacing:1px;width:34px;height:38px;min-width:34px;padding:0!important;display:grid;place-items:center;color:#e4d8c8}.course-results:has(.exam-more9112) td:last-child,.course-results:has(.exam-more9112) th:last-child{min-width:188px}
+.exam-action-menu9112{position:fixed;z-index:100001;display:flex;flex-direction:column;gap:3px;box-sizing:border-box;width:min(256px,calc(100vw - 16px));padding:6px;border:1px solid #625a4e;background:#1a1e20;border-radius:6px;box-shadow:0 12px 30px #0008}.exam-action-menu9112 button{display:block;width:100%;margin:0;padding:10px 12px;border:1px solid transparent;border-radius:4px;background:transparent;text-align:left;white-space:normal;color:#eae5dd;line-height:1.35;font-size:13px;font-weight:600}.exam-action-menu9112 button:not(:disabled):hover,.exam-action-menu9112 button:focus-visible{background:#353330;border-color:#756b5e}.exam-action-menu9112 button.exam-action-danger9112{color:#eab1a9}.exam-action-menu9112 button:disabled{opacity:.42;cursor:not-allowed}.exam-action-menu9112 small{padding:5px 9px;white-space:normal;line-height:1.35}
+.exam-attempts-dialog9112{box-sizing:border-box;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #5b554c;border-radius:7px;background:#15191b;color:#f0ede7;box-shadow:0 20px 70px #000a;overflow:auto;overscroll-behavior:contain}.exam-attempts-dialog9112::backdrop{background:#000b}.exam-attempts-head9112{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px;background:#191d1f;border-bottom:1px solid #3c3b38}.exam-attempts-head9112 h3{margin:0 0 5px;font-size:21px}.exam-attempts-head9112 p{margin:0;overflow-wrap:anywhere}.exam-attempts-head9112>button{margin:0;width:36px;height:36px;padding:0;font-size:22px;line-height:1;flex:none}.exam-attempts-content9112{padding:16px 20px;display:grid;gap:10px}.exam-attempts-tools9112{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.exam-attempts-tools9112 button,.exam-attempt-line9112 button{width:auto;margin:0;padding:8px 11px}.exam-attempt-group9112{padding:11px 13px;border:1px solid #3c3b38;border-radius:4px;background:#1b1f21}.exam-attempt-group9112 h4{margin:0 0 8px}.exam-attempt-group9112 p{margin:5px 0}.exam-attempt-group9112 summary{font-weight:600;cursor:pointer;color:#d4c2ab}.exam-attempt-line9112{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 0;border-top:1px solid #373a3a}.exam-attempt-line9112 small{display:block;margin-top:3px}.exam-attempt-archive9112{white-space:normal;overflow-wrap:anywhere;margin-top:8px;padding:9px 0;border-top:1px solid #373a3a}.exam-attempts-status9112{margin:0;padding:0 20px 14px;min-height:14px;line-height:1.4;overflow-wrap:anywhere}.exam-attempts-status9112:empty{display:none}.exam-attempt-confirm9112{display:grid;gap:14px;margin:0;max-width:none}.exam-attempt-confirm9112 label{display:grid;gap:6px;margin:0}.exam-attempt-confirm9112 textarea{width:100%;box-sizing:border-box;margin:0;min-height:90px;resize:vertical}.exam-attempt-warning9112{border:1px solid #66534c;background:#252021;border-radius:4px;padding:12px;line-height:1.5}.exam-attempt-warning9112 p{margin:7px 0 0}.exam-reset-danger9112{color:#eab1a9!important}.exam-reset-confirm9112{background:#85463e!important;border-color:#b26c61!important;color:#fff!important}.exam-reset-confirm9112:disabled{opacity:.45;cursor:not-allowed}@media(max-width:600px){.exam-attempts-head9112,.exam-attempts-content9112{padding:12px}.exam-attempts-status9112{padding:0 12px 12px}.exam-attempts-head9112 h3{font-size:19px}}
+
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><meta name="portal-version" content="9.1.12">
 <style id="portal-v90-style">
 #profile .profile-head{gap:14px;margin-bottom:12px}#profile .profile-head img{width:64px;height:64px;object-fit:cover}#profile h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0}#profile #details{gap:12px 24px;margin:12px 0 18px}#profile #details div{min-width:0}#profile dd{overflow-wrap:anywhere}#profile .profile-roles{margin:12px 0;padding:8px 12px}#profile .profile-roles summary{cursor:pointer;font-weight:600}#profile .roles{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}#profile .role{font-size:11px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}#staticId:disabled{background:#333638!important;color:#aaa!important;cursor:not-allowed}#staticForm button:disabled{cursor:not-allowed;opacity:.55;background:#555!important;color:#ddd!important}.static-rejected{border-left-color:#d97d75}
 .static-review-table th,.static-review-table td{padding:5px 8px;line-height:1.3}.static-review-table button,.admin-users-table button,.exam-reset-compact button{min-height:28px!important;padding:5px 9px!important;font-size:12px}.static-review-table td:last-child{white-space:normal}.static-review-table td:last-child button{margin:2px}.admin-sticky-wrap{max-height:min(65vh,680px);overflow:auto;position:relative}.admin-users-table{border-collapse:separate;border-spacing:0}.admin-users-table thead th{position:sticky;top:0;z-index:5;background:#27292a}.admin-users-table td,.admin-users-table th{padding:5px 7px;overflow-wrap:anywhere}.exam-reset-compact{padding:10px!important;min-width:0;overflow-wrap:anywhere}.exam-reset-compact h3,.exam-reset-compact h4,.exam-reset-compact p{margin:6px 0;line-height:1.35}.exam-reset-compact .legal-section{padding:8px!important;margin:6px 0;min-width:0}.exam-reset-compact .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.exam-reset-compact .actions span{min-width:0;overflow-wrap:anywhere}
@@ -294,7 +299,7 @@ function friendlyError917(e){
  if(/AbortError|signal is aborted|TypeError: (Failed to fetch|NetworkError|Load failed)|Failed to fetch|NetworkError|Load failed|network request failed|fetch failed/i.test(message))return 'Нет устойчивой связи с сервером. Повторите операцию после восстановления соединения.';
  return message.replace(/^TypeError:\s*/i,'');
 }
-function readRpc917(path){return /^\/rest\/v1\/rpc\/(vch_portal_bootstrap_v915|vch_portal_bootstrap_v917|vch_connection_probe_v917|vch_portal_member|vch_portal_owner|vch_portal_admin|vch_training_staff|vch_site_content_staff|vch_personal_exam_access|vch_is_admin|vch_admin_data|vch_can_review_static|vch_my_roles|vch_can_read_course_results|vch_course_page_v916|vch_course_status|vch_my_exam_request|vch_course_resume|vch_training_report|vch_training_roster_v90|vch_course_overview|vch_course_results_v90|vch_admin_users_list|vch_admin_exam_attempts|vch_static_review_list|vch_exam_request_list_v90|vch_department_review_list)$/.test(path);}
+function readRpc917(path){return /^\/rest\/v1\/rpc\/(vch_portal_bootstrap_v915|vch_portal_bootstrap_v917|vch_connection_probe_v917|vch_portal_member|vch_portal_owner|vch_portal_admin|vch_training_staff|vch_site_content_staff|vch_personal_exam_access|vch_is_admin|vch_admin_data|vch_can_review_static|vch_my_roles|vch_can_read_course_results|vch_course_page_v916|vch_course_status|vch_my_exam_request|vch_course_resume|vch_training_report|vch_training_roster_v90|vch_course_overview|vch_course_results_v90|vch_admin_users_list|vch_admin_exam_attempts|vch_ub_exam_attempts_v9112|vch_static_review_list|vch_exam_request_list_v90|vch_department_review_list)$/.test(path);}
 async function portalFetch(input,init={}){
  const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.origin);
  if(u.origin!==URL_SUPABASE)return rawPortalFetch(input,init);
@@ -317,7 +322,7 @@ async function portalFetchCore917(input,init={}){
  const signedRead=method==='POST'&&url.pathname.startsWith('/storage/v1/object/sign/');
  const pageRead=(read&&!bootstrap)||signedRead;
  const draft=url.pathname==='/rest/v1/rpc/vch_course_draft_save';
- const shortWrite=/\/rest\/v1\/rpc\/(vch_submit_static_v917|vch_submit_static_v90|vch_course_open_v917|vch_course_start|vch_course_finish|vch_request_exam|vch_admin_reset_exam_attempt)$/.test(url.pathname);
+ const shortWrite=/\/rest\/v1\/rpc\/(vch_submit_static_v917|vch_submit_static_v90|vch_course_open_v917|vch_course_start|vch_course_finish|vch_request_exam|vch_admin_reset_exam_attempt|vch_ub_reset_exam_attempt_v9112)$/.test(url.pathname);
  if(!auth&&!sync&&!read&&!signedRead&&!draft&&!shortWrite)return rawPortalFetch(input,init);
  if(refresh&&Date.now()<authRateUntil)throw new TypeError('Temporary refresh rate limit');
  const parent=init.signal||(input instanceof Request?input.signal:null);
@@ -434,7 +439,7 @@ async function bootstrap917(){
 function missingRpc917(e){return ['PGRST202','42883'].includes(e?.code);}
 function initDiagnostics917(){
  const details=$('diagnostic917'),body=$('diagnosticBody917'),status=el('p','Проверка выполняется только по кнопке.','muted'),list=el('pre',null,'muted');
- const report=()=>['Портал 9.1.9','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
+ const report=()=>['Портал 9.1.12','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
  const draw=()=>{list.textContent=report();};details.addEventListener('toggle',()=>{if(details.open)draw();});
  const test=portalButton('Проверить соединение',async()=>{
   if(!portalReady){status.textContent='Сначала необходимо подтвердить доступ.';return;}
@@ -1286,7 +1291,7 @@ async function showCourse(c,course,seq){
  // A previously started attempt is reopened automatically; never start a fresh attempt automatically.
  if(r.attempt&&!r.attempt.finished_at&&!r.passed&&resumeButton&&seq===pageSeq){resumeButton.disabled=true;resumeButton.textContent='Восстанавливаем экзамен…';void openAttempt().catch(e=>{if(seq===pageSeq){$('pageMsg').textContent='Не удалось восстановить экзамен: '+friendlyError917(e)+'. Нажмите «Продолжить экзамен».';pendingCourseRestore={seq,key:'УБ',tab:course+' курс'};resumeButton.disabled=false;resumeButton.textContent='Продолжить экзамен';}});}
 }
-function closeExamResultCard(){document.getElementById('examResultOverlay')?.remove();}
+function closeExamResultCard(){closeExamMenu9112();closeExamDialog9112();document.getElementById('examResultOverlay')?.remove();}
 function examResultCanvas(a){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;const ctx=canvas.getContext('2d');const W=1080;
  const total=examTotal(a),threshold=total===30?24:30;const gold='#e7c89c',white='#f0ede7',muted='#aaaeb0';const done=!!a.finished_at&&a.score!=null&&Number.isInteger(Number(a.score))&&Number(a.score)>=0&&Number(a.score)<=total;const score=done?Number(a.score):null;const pct=done?score/total*100:null;const color=done?(score>=threshold?'#99d6ac':'#f0a39c'):gold;
@@ -1311,7 +1316,105 @@ function showExamResultCard(a){
  const copy=el('button','Копировать изображение','gold');copy.type='button';copy.onclick=async()=>{try{if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error();await navigator.clipboard.write([new ClipboardItem({'image/png':blobPromise})]);status.textContent='Изображение скопировано.';}catch{status.textContent='Копирование недоступно в этом браузере. Попробуйте удержать изображение и выбрать «Копировать».';}};
  actions.append(copy);dlg.append(bar,scroll,actions,status);overlay.append(dlg);document.body.append(overlay);overlay.onclick=e=>{if(e.target===overlay)closeExamResultCard();};overlay.addEventListener('keydown',e=>{if(e.key==='Escape')closeExamResultCard();if(e.key==='Tab'){const nodes=[close,copy];const i=nodes.indexOf(document.activeElement);if(e.shiftKey&&i===0){e.preventDefault();copy.focus();}else if(!e.shiftKey&&i===1){e.preventDefault();close.focus();}}});close.focus();
 }
-async function showCourseResults(c,seq){const rows=await pageRpc916('vch_course_results_v90',{},seq);if(seq!==pageSeq)return;c.append(el('h2','Сводка результатов экзаменов'),el('p','Результатов: '+rows.length,'muted'));const headers=['Дата и время','Курс','ФИО','Статик','Результат','Экзаменатор'];const data=rows.map(a=>[new Date(a.finished_at||a.started_at).toLocaleString('ru-RU'),String(a.course),a.full_name,a.static_id,a.finished_at?`${a.score}/${examTotal(a)} · ${examPassed(a)?'Сдан':'Не сдан'}`:'Начат',a.examiner_name]);c.append(portalButton('Скачать Excel',()=>exportCourseXlsx([headers,...data]),false));const table=el('table'),head=el('tr');[...headers,'Действие'].forEach(h=>head.append(el('th',h)));table.append(head);for(const [i,row] of data.entries()){const tr=el('tr');row.forEach((v,j)=>{const td=el('td',v||'—');td.dataset.label=headers[j];tr.append(td);});const td=el('td');td.className='exam-result-action';td.append(portalButton('Выгрузить карточку',()=>showExamResultCard(rows[i])));tr.append(td);table.append(tr);}const wrap=el('div',null,'course-results');wrap.append(table);c.append(wrap);}
+let examMenu9112=null,examDialog9112=null;
+function canManageSummaryAttempts9112(a){return !!(portalReady&&pageKey==='training'&&(trainingStaff||portalOwner)&&a?.can_manage_attempts===true&&a.id&&a.student_id);}
+function closeExamMenu9112(focus=false){if(!examMenu9112)return;const m=examMenu9112;examMenu9112=null;m.cleanup();m.menu.remove();m.anchor.setAttribute('aria-expanded','false');if(focus&&m.anchor.isConnected)m.anchor.focus();}
+function closeExamDialog9112(){if(!examDialog9112)return;const d=examDialog9112;examDialog9112=null;if(d.open)d.close();d.remove();}
+function examAttemptLabel9112(a){return a.finished_at?`${a.score}/${examTotal(a)} · ${examPassed(a)?'Сдан':'Не сдан'}`:'Не завершён';}
+function examAttemptTime9112(value){return value?`${new Date(value).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})} МСК`:'—';}
+function openExamMenu9112(anchor,a,seq,refresh){
+ if(examMenu9112?.anchor===anchor){closeExamMenu9112(true);return;}closeExamMenu9112();if(seq!==pageSeq)return;
+ const menu=el('div',null,'exam-action-menu9112');menu.setAttribute('aria-label','Действия с попыткой');
+ const allowed=canManageSummaryAttempts9112(a);
+ const action=(label,danger,fn)=>{const b=el('button',label,danger?'exam-action-danger9112':'');b.type='button';b.disabled=!allowed;b.onclick=()=>{closeExamMenu9112();if(seq===pageSeq&&canManageSummaryAttempts9112(a))fn();};menu.append(b);return b;};
+ action('История попыток',false,()=>openExamAttempts9112(a,seq,refresh));
+ action(a.finished_at?'Удалить результат и сбросить попытку':'Сбросить попытку',true,()=>openExamAttempts9112(a,seq,refresh,a));
+ if(!allowed)menu.append(el('small',a.can_manage_attempts===false?'Нет доступа к попыткам этого пользователя.':'Необходимо установить обновление SQL.','muted'));
+ document.body.append(menu);anchor.setAttribute('aria-expanded','true');
+ const pos=anchor.getBoundingClientRect(),width=menu.offsetWidth,height=menu.offsetHeight;
+ menu.style.left=Math.max(8,Math.min(pos.right-width,window.innerWidth-width-8))+'px';
+ menu.style.top=Math.max(8,Math.min(pos.bottom+height+6<=window.innerHeight?pos.bottom+6:pos.top-height-6,window.innerHeight-height-8))+'px';
+ const outside=e=>{if(!menu.contains(e.target)&&!anchor.contains(e.target))closeExamMenu9112();};
+ const key=e=>{if(e.key==='Escape'){e.preventDefault();closeExamMenu9112(true);}};
+ const reposition=()=>closeExamMenu9112();
+ document.addEventListener('pointerdown',outside,true);document.addEventListener('keydown',key);window.addEventListener('resize',reposition);window.addEventListener('scroll',reposition,true);
+ examMenu9112={menu,anchor,cleanup:()=>{document.removeEventListener('pointerdown',outside,true);document.removeEventListener('keydown',key);window.removeEventListener('resize',reposition);window.removeEventListener('scroll',reposition,true);}};
+ menu.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+}
+function openExamAttempts9112(target,seq,refresh,selected=null){
+ if(seq!==pageSeq||!canManageSummaryAttempts9112(target))return;
+ closeExamMenu9112();closeExamDialog9112();
+ const dlg=el('dialog',null,'exam-attempts-dialog9112');dlg.setAttribute('aria-label','Управление попытками экзамена');
+ const bar=el('div',null,'exam-attempts-head9112'),heading=el('div'),close=el('button','×','secondary');close.type='button';close.setAttribute('aria-label','Закрыть');
+ heading.append(el('h3','Управление попытками'),el('p',`${target.full_name||'Пользователь'} · ${target.static_id||'Статик не указан'}`,'muted'));bar.append(heading,close);
+ const content=el('div',null,'exam-attempts-content9112'),status=el('p','','exam-attempts-status9112 muted');status.setAttribute('role','status');
+ dlg.append(bar,content,status);document.body.append(dlg);examDialog9112=dlg;
+ let busy=false,version=0;
+ const active=()=>dlg.isConnected&&dlg.open&&seq===pageSeq&&canManageSummaryAttempts9112(target);
+ const setBusy=value=>{busy=value;close.disabled=value;};
+ const finishClose=()=>{if(examDialog9112===dlg)examDialog9112=null;dlg.remove();};
+ close.onclick=()=>{if(!busy)dlg.close();};dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dlg.addEventListener('close',finishClose,{once:true});
+ dlg.showModal();
+ function button(label,fn,cls='secondary'){const b=el('button',label,cls);b.type='button';b.onclick=fn;return b;}
+ async function history(){
+  if(!active()||busy)return;const v=++version;content.replaceChildren(el('p','Загрузка попыток…','muted'));
+  try{
+   const data=await pageRpc916('vch_ub_exam_attempts_v9112',{p_student:target.student_id},seq);if(!active()||v!==version)return;
+   const attempts=Array.isArray(data?.attempts)?data.attempts:[],archive=Array.isArray(data?.archive)?data.archive:[];
+   content.replaceChildren();const tools=el('div',null,'exam-attempts-tools9112');tools.append(button('Обновить попытки',()=>{status.textContent='';void history();}));content.append(tools);
+   for(const course of [1,2,3]){
+    const group=el('section',null,'exam-attempt-group9112');const list=attempts.filter(a=>Number(a.course)===course);
+    group.append(el('h4',`${course} курс · Использовано ${list.length}/3`));
+    if(!list.length)group.append(el('p','Нет попыток','muted'));
+    for(const a of list){const line=el('div',null,'exam-attempt-line9112');const summary=el('div');summary.append(el('strong',examAttemptLabel9112(a)),el('small',examAttemptTime9112(a.started_at),'muted'));line.append(summary,button(a.finished_at?'Удалить результат':'Сбросить попытку',()=>confirmReset(a),'secondary exam-reset-danger9112'));group.append(line);}
+    content.append(group);
+   }
+   const details=el('details',null,'exam-attempt-group9112');details.append(el('summary',`Архив сбросов (${archive.length})`));
+   if(!archive.length)details.append(el('p','Нет сброшенных попыток','muted'));
+   for(const a of archive){const item=el('div',null,'exam-attempt-archive9112');item.append(el('strong',`${a.course} курс · ${a.score==null?'Не завершён':a.score+'/'+a.question_count}`),el('p',`Сброс: ${examAttemptTime9112(a.reset_at)} · ${a.reset_by_name||'—'}`,'muted'),el('p',`Причина: ${a.reason||'—'}`));details.append(item);}
+   content.append(details);
+  }catch(e){if(!active()||v!==version)return;content.replaceChildren(el('p',friendlyError917(e),'muted'),button('Повторить загрузку',()=>void history()));}
+ }
+ function confirmReset(a){
+  if(!active()||busy)return;++version;status.textContent='';content.replaceChildren();
+  const form=el('form',null,'exam-attempt-confirm9112'),noticeText=el('div',null,'exam-attempt-warning9112');
+  noticeText.append(el('strong',`${a.course} курс · ${examAttemptLabel9112(a)}`),el('p',a.finished_at?'Результат будет удалён из сводной таблицы и учёта сдачи. Освободится одна попытка этого курса.':'Незавершённая попытка будет удалена из сводки. Освободится одна попытка этого курса.'),el('p','Запись о сбросе останется в архиве. Для повторной сдачи нужен обычный допуск.','muted'));
+  const label=el('label','Причина сброса'),reason=el('textarea');reason.name='reason';reason.required=true;reason.maxLength=500;reason.rows=3;reason.placeholder='Укажите причину…';label.append(reason);
+  const actions=el('div',null,'exam-attempts-tools9112'),back=button('Отмена',()=>void history()),submit=el('button','Удалить и сбросить','exam-reset-confirm9112');submit.type='submit';submit.disabled=true;
+  reason.addEventListener('input',()=>{submit.disabled=!reason.value.trim()||busy;});actions.append(back,submit);form.append(noticeText,label,actions);content.append(form);reason.focus();
+  form.onsubmit=async e=>{
+   e.preventDefault();if(!active()||busy||!reason.value.trim())return;
+   setBusy(true);submit.disabled=true;reason.disabled=true;back.disabled=true;status.textContent='Сохраняем изменения…';
+   try{await rpc('vch_ub_reset_exam_attempt_v9112',{p_student:target.student_id,p_attempt:a.id,p_reason:reason.value.trim()});}
+   catch(err){if(active()){setBusy(false);reason.disabled=true;back.disabled=false;submit.disabled=true;status.textContent=friendlyError917(err)+' Проверьте историю попыток перед повторным сбросом.';back.textContent='Проверить попытки';}return;}
+   if(!active())return;setBusy(false);status.textContent='Попытка сброшена. Результат перенесён в архив.';void history();
+   try{await refresh();}catch(e){if(active())status.textContent='Сброс сохранён. Не удалось обновить сводку: '+friendlyError917(e)+'. Обновите раздел.';}
+  };
+ }
+ if(selected)confirmReset(selected);else void history();
+}
+async function showCourseResults(c,seq){
+ const rows=await pageRpc916('vch_course_results_v90',{},seq);if(seq!==pageSeq)return;
+ const count=el('p','','muted'),headers=['Дата и время','Курс','ФИО','Статик','Результат','Экзаменатор'];let currentRows=[];
+ const table=el('table'),wrap=el('div',null,'course-results');wrap.append(table);
+ const excelRows=()=>currentRows.map(a=>[new Date(a.finished_at||a.started_at).toLocaleString('ru-RU'),String(a.course),a.full_name,a.static_id,a.finished_at?examAttemptLabel9112(a):'Начат',a.examiner_name]);
+ c.append(el('h2','Сводка результатов экзаменов'),count,portalButton('Скачать Excel',()=>exportCourseXlsx([headers,...excelRows()]),false),wrap);
+ function renderRows(data){
+  if(seq!==pageSeq)return;closeExamMenu9112();currentRows=Array.isArray(data)?data:[];count.textContent='Результатов: '+currentRows.length;
+  const head=el('tr');[...headers,'Действие'].forEach(h=>head.append(el('th',h)));table.replaceChildren(head);
+  const showActions=portalReady&&pageKey==='training'&&(trainingStaff||portalOwner);
+  for(const [i,row] of excelRows().entries()){
+   const a=currentRows[i],tr=el('tr');row.forEach((v,j)=>{const td=el('td',v||'—');td.dataset.label=headers[j];tr.append(td);});
+   const td=el('td',null,'exam-result-action'),actions=el('div',null,'exam-row-actions9112');
+   actions.append(portalButton('Выгрузить карточку',()=>showExamResultCard(a)));
+   if(showActions){const more=el('button','⋯','secondary exam-more9112');more.type='button';more.setAttribute('aria-label',`Действия: ${a.full_name||'Пользователь'}, ${a.course} курс`);more.setAttribute('aria-expanded','false');more.onclick=()=>openExamMenu9112(more,a,seq,refresh);actions.append(more);}
+   td.append(actions);tr.append(td);table.append(tr);
+  }
+ }
+ async function refresh(){if(seq!==pageSeq)return;renderRows(await pageRpc916('vch_course_results_v90',{},seq));}
+ renderRows(rows);
+}
+
 async function exportCourseXlsx(rows,filename='exam-results.xlsx',sheetName='Экзамены'){const Zip=await lectureZip(),zip=new Zip();const excelColumn=i=>{let n=i+1,v='';while(n){n--;v=String.fromCharCode(65+n%26)+v;n=Math.floor(n/26);}return v;};const esc=v=>String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');zip.file('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');zip.file('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');zip.file('xl/workbook.xml','<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+esc(sheetName)+'" sheetId="1" r:id="rId1"/></sheets></workbook>');zip.file('xl/_rels/workbook.xml.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>');zip.file('xl/worksheets/sheet1.xml','<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="2" width="10" customWidth="1"/><col min="3" max="6" width="28" customWidth="1"/></cols><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>`<c r="${excelColumn(j)}${i+1}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`).join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+excelColumn(rows[0].length-1)+rows.length+'"/></worksheet>');const url=URL.createObjectURL(await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=el('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
 async function showExamRequests(c,seq){
