@@ -213,7 +213,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .cms-news-feed9123{margin:0 0 24px}.cms-news-feed9123>h2{margin-top:0}.cms-news-list9123{display:grid;gap:16px;max-width:1050px}.cms-news-card9123{background:linear-gradient(145deg,#191d1f,#141819);border:1px solid var(--line);border-radius:5px;padding:22px}.cms-news-date9123{font-size:12px}.cms-pin9123{color:#e4c59b}.cms-news-card9123 h3{font-size:clamp(20px,2.4vw,27px);margin:10px 0 14px}.cms-news-card9123>.muted:last-child{font-size:12px;margin-top:16px}.cms-news-feed9123>button{margin-top:12px}
 @media(max-width:760px){.cms-entry9123{align-items:flex-start;flex-direction:column}.cms-entry-actions9123{width:100%}.cms-doc9123{padding:10px;min-height:250px}.cms-toolbar9123 button,.cms-toolbar9123 select{font-size:11px;padding:4px 6px}.cms-news-card9123{padding:14px}}
 
-</style><link rel="preconnect" href="https://sjzuhmqsrjicfikicluz.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><meta name="portal-version" content="9.1.28">
+</style><link rel="preconnect" href="https://sjzuhmqsrjicfikicluz.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><meta name="portal-version" content="9.1.29">
 <style id="portal-v90-style">
 #profile .profile-head{gap:14px;margin-bottom:12px}#profile .profile-head img{width:64px;height:64px;object-fit:cover}#profile h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0}#profile #details{gap:12px 24px;margin:12px 0 18px}#profile #details div{min-width:0}#profile dd{overflow-wrap:anywhere}#profile .profile-roles{margin:12px 0;padding:8px 12px}#profile .profile-roles summary{cursor:pointer;font-weight:600}#profile .roles{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}#profile .role{font-size:11px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}#staticId:disabled{background:#333638!important;color:#aaa!important;cursor:not-allowed}#staticForm button:disabled{cursor:not-allowed;opacity:.55;background:#555!important;color:#ddd!important}.static-rejected{border-left-color:#d97d75}
 .static-review-table th,.static-review-table td{padding:5px 8px;line-height:1.3}.static-review-table button,.admin-users-table button,.exam-reset-compact button{min-height:28px!important;padding:5px 9px!important;font-size:12px}.static-review-table td:last-child{white-space:normal}.static-review-table td:last-child button{margin:2px}.admin-sticky-wrap{max-height:min(65vh,680px);overflow:auto;position:relative}.admin-users-table{border-collapse:separate;border-spacing:0}.admin-users-table thead th{position:sticky;top:0;z-index:5;background:#27292a}.admin-users-table td,.admin-users-table th{padding:5px 7px;overflow-wrap:anywhere}.exam-reset-compact{padding:10px!important;min-width:0;overflow-wrap:anywhere}.exam-reset-compact h3,.exam-reset-compact h4,.exam-reset-compact p{margin:6px 0;line-height:1.35}.exam-reset-compact .legal-section{padding:8px!important;margin:6px 0;min-width:0}.exam-reset-compact .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.exam-reset-compact .actions span{min-width:0;overflow-wrap:anywhere}
@@ -367,7 +367,7 @@ function friendlyError917(e){
  if(/AbortError|signal is aborted|TypeError: (Failed to fetch|NetworkError|Load failed)|Failed to fetch|NetworkError|Load failed|network request failed|fetch failed/i.test(message))return 'Нет устойчивой связи с сервером. Повторите операцию после восстановления соединения.';
  return message.replace(/^TypeError:\s*/i,'');
 }
-function readRpc917(path){return /^\/rest\/v1\/rpc\/(vch_portal_bootstrap_v9123|vch_cms_page_v9123|vch_news_feed_v9123|vch_cms_list_v9123|vch_cms_get_v9123|vch_cms_history_list_v9123|vch_portal_bootstrap_v9121|vch_journal_snapshot_v9121|vch_journal_reports_v9121|vch_portal_bootstrap_v915|vch_portal_bootstrap_v917|vch_connection_probe_v917|vch_portal_member|vch_portal_owner|vch_portal_admin|vch_training_staff|vch_site_content_staff|vch_personal_exam_access|vch_is_admin|vch_admin_data|vch_my_roles|vch_can_read_course_results|vch_course_page_v9119|vch_course_page_v916|vch_journal_reports_v9119|vch_lesson_catalog_v9119|vch_course_status|vch_my_exam_request|vch_course_resume|vch_training_report|vch_my_training_progress_v9117|vch_training_roster_v90|vch_course_overview|vch_course_results_v90|vch_admin_users_list|vch_admin_exam_attempts|vch_ub_exam_attempts_v9112|vch_exam_request_list_v90|vch_department_review_list)$/.test(path);}
+function readRpc917(path){return /^\/rest\/v1\/rpc\/(vch_portal_bootstrap_v9129|vch_cms_index_v9129|vch_journal_snapshot_v9129|vch_portal_bootstrap_v9123|vch_cms_page_v9123|vch_news_feed_v9123|vch_cms_list_v9123|vch_cms_get_v9123|vch_cms_history_list_v9123|vch_portal_bootstrap_v9121|vch_journal_snapshot_v9121|vch_journal_reports_v9121|vch_portal_bootstrap_v915|vch_portal_bootstrap_v917|vch_connection_probe_v917|vch_portal_member|vch_portal_owner|vch_portal_admin|vch_training_staff|vch_site_content_staff|vch_personal_exam_access|vch_is_admin|vch_admin_data|vch_my_roles|vch_can_read_course_results|vch_course_page_v9119|vch_course_page_v916|vch_journal_reports_v9119|vch_lesson_catalog_v9119|vch_course_status|vch_my_exam_request|vch_course_resume|vch_training_report|vch_my_training_progress_v9117|vch_training_roster_v90|vch_course_overview|vch_course_results_v90|vch_admin_users_list|vch_admin_exam_attempts|vch_ub_exam_attempts_v9112|vch_exam_request_list_v90|vch_department_review_list)$/.test(path);}
 async function portalFetch(input,init={}){
  const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url,location.origin);
  if(u.origin!==URL_SUPABASE)return rawPortalFetch(input,init);
@@ -387,7 +387,7 @@ async function portalFetchCore917(input,init={}){
  const sync=url.pathname==='/functions/v1/sync-discord';
  const lessonMedia=method==='GET'&&/^\/storage\/v1\/object\/(?:authenticated\/)?vch-lesson-images\//.test(url.pathname);
  const read=lessonMedia||url.pathname.startsWith('/rest/v1/')&&(['GET','HEAD'].includes(method)||readRpc917(url.pathname));
- const bootstrap=/\/vch_portal_bootstrap_v91(?:5|7|21|23)$/.test(url.pathname);
+ const bootstrap=/\/vch_portal_bootstrap_v91(?:5|7|21|23|29)$/.test(url.pathname);
  const signedRead=method==='POST'&&url.pathname.startsWith('/storage/v1/object/sign/');
  const pageRead=(read&&!bootstrap)||signedRead;
  const draft=url.pathname==='/rest/v1/rpc/vch_course_draft_save';
@@ -513,8 +513,9 @@ async function restoreOwnProfile(session){
 function showSyncError(e){clearContent917();roleNames917=null;roleNamesFlight917=null;if(!current){$('staticStatus917').replaceChildren();diagnostics917.length=0;}closeExamResultCard();clearTimeout(roleExpiryTimer);$('reauthDiscord').hidden=!['discord_reauth','identity_mismatch','auth_required'].includes(e.code);cancelPageReads916();++pageSeq;portalReady=false;trainingStaff=false;journalAllowed9121=false;practiceAllowed9121=false;myProgressAllowed9121=false;journalLessonsAllowed9122=false;cmsScopes9123=[];examAccess=false;portalAdmin=false;portalOwner=false;siteContentStaff=false;adminData=null;departments=[];unitRoles=[];for(const id of ['nav','portalPage','adminPanel','mobileNavToggle'])$(id).hidden=true;$('pageContent').replaceChildren();$('unitTabs').replaceChildren();$('adminPanel').hidden=true;$('peopleList').replaceChildren();$('roleList').replaceChildren();if($('profileTrainingReport')){$('profileTrainingReport').replaceChildren();$('profileTrainingReport').hidden=true;}updateAdminBadge();if(current){$('login').hidden=true;$('profile').hidden=false;$('headerProfile').hidden=false;$('staticForm').hidden=true;pageKey='profile';updateStaticReminder(current);$('profileRetry').hidden=['discord_reauth','identity_mismatch','auth_required'].includes(e.code);}else{$('login').hidden=false;$('profile').hidden=true;$('headerProfile').hidden=true;$('exit').hidden=false;$('retrySync').hidden=terminalSyncError(e);}notice((e.code==='auth_required'?'Требуется повторный вход. ':'Проверка доступа: ')+(/AbortError|signal is aborted/i.test(e.message||'')?'Сетевой запрос прерван. Повторим проверку автоматически':(e.message||'Ошибка'))+'. Закрытые разделы временно недоступны. После восстановления доступа сайт вернётся к сохранённой вкладке.');}
 // 9.1.5: access is granted exclusively by a fresh authenticated database snapshot.
 function snapshotAge915(p){const stamp=Date.parse(p?.last_sync||'');return Number.isFinite(stamp)?Math.max(0,Date.now()-stamp):Infinity;}
-let bootstrap917Available=true,bootstrap9121Available=true,bootstrap9123Available=true;
+let bootstrap917Available=true,bootstrap9121Available=true,bootstrap9123Available=true,bootstrap9129Available=true;
 async function bootstrap917(){
+ if(bootstrap9129Available){try{return await rpc('vch_portal_bootstrap_v9129');}catch(e){if(!missingRpc917(e))throw e;bootstrap9129Available=false;}}
  if(bootstrap9123Available){try{return await rpc('vch_portal_bootstrap_v9123');}catch(e){if(!missingRpc917(e))throw e;bootstrap9123Available=false;}}
  if(bootstrap9121Available){try{return await rpc('vch_portal_bootstrap_v9121');}catch(e){if(!missingRpc917(e))throw e;bootstrap9121Available=false;}}
  if(bootstrap917Available){try{return await rpc('vch_portal_bootstrap_v917');}catch(e){if(!missingRpc917(e))throw e;bootstrap917Available=false;}}
@@ -523,7 +524,7 @@ async function bootstrap917(){
 function missingRpc917(e){return ['PGRST202','42883'].includes(e?.code);}
 function initDiagnostics917(){
  const details=$('diagnostic917'),body=$('diagnosticBody917'),status=el('p','Проверка выполняется только по кнопке.','muted'),list=el('pre',null,'muted');
- const report=()=>['Портал 9.1.28','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
+ const report=()=>['Портал 9.1.29','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
  const draw=()=>{list.textContent=report();};details.addEventListener('toggle',()=>{if(details.open)draw();});
  const test=portalButton('Проверить соединение',async()=>{
   if(!portalReady){status.textContent='Сначала необходимо подтвердить доступ.';return;}
@@ -765,21 +766,49 @@ function watchDiscordRoles(){const stamp=Date.parse(current?.last_sync||'');last
 async function query(q){const {data,error}=await q;if(error)throw error;return data;}
 let profileReadAt916=0;
 const pageReads916=new Set();
-const contentCache917=new Map();let contentGeneration917=0,initialLessonIndex917=null;
-function seedLessonIndex917(snapshot,p){if(Array.isArray(snapshot.lessonIndex))initialLessonIndex917={id:p.id,epoch:authEpoch,at:Date.now(),data:snapshot.lessonIndex};}
-function clearContent917(){contentCache917.clear();clearLectureBlobs9119();initialLessonIndex917=null;contentGeneration917++;}
+const contentCache917=new Map(),contentFlights9129=new Map(),cmsMenus9129=new Map(),signedMedia9129=new Map();let contentGeneration917=0,initialLessonIndex917=null;
+function seedLessonIndex917(snapshot,p){
+ if(Array.isArray(snapshot.lessonIndex))initialLessonIndex917={id:p.id,epoch:authEpoch,at:Date.now(),data:snapshot.lessonIndex};
+ if(snapshot.cmsIndex&&typeof snapshot.cmsIndex==='object'&&!Array.isArray(snapshot.cmsIndex)){
+  cmsMenus9129.clear();for(const [unit,tabs] of Object.entries(snapshot.cmsIndex))if(Array.isArray(tabs))cmsMenus9129.set(unit,{id:p.id,epoch:authEpoch,at:Date.now(),tabs});
+ }
+}
+function clearContent917(){contentCache917.clear();contentFlights9129.clear();cmsMenus9129.clear();signedMedia9129.clear();clearLectureBlobs9119();initialLessonIndex917=null;contentGeneration917++;}
 function contentScope917(){return portalReady&&current?.id&&snapshotAge915(current)<ROLE_VALIDITY?JSON.stringify([authEpoch,current.id,roleFingerprint(current),trainingStaff,portalAdmin,siteContentStaff,examAccess]):null;}
 async function cachedRead917(key,seq,make,ttl=180000){
  const scope=contentScope917(),gen=contentGeneration917,cached=contentCache917.get(key);
  if(seq!==pageSeq)throw Error('Раздел уже закрыт');
  if(scope&&cached?.scope===scope&&Date.now()-cached.at<ttl)return cached.data;
  if(scope&&key==='lesson-list'&&initialLessonIndex917?.id===current.id&&initialLessonIndex917.epoch===authEpoch&&Date.now()-initialLessonIndex917.at<ttl)return initialLessonIndex917.data;
- const data=await pageRead916(make(),seq);
- if(seq===pageSeq&&scope&&scope===contentScope917()&&gen===contentGeneration917){
-  const size=JSON.stringify(data)?.length||0;
-  if(size<=600000){if(contentCache917.size>=24)contentCache917.delete(contentCache917.keys().next().value);contentCache917.set(key,{scope,at:Date.now(),data});}
+ const flight=contentFlights9129.get(key);
+ if(scope&&flight?.scope===scope&&flight.seq===seq&&flight.gen===gen)return flight.promise;
+ const job={scope,seq,gen,promise:null};job.promise=(async()=>{
+  const data=await pageRead916(make(),seq);
+  if(seq===pageSeq&&scope&&scope===contentScope917()&&gen===contentGeneration917){
+   const size=JSON.stringify(data)?.length||0;
+   if(size<=600000){if(contentCache917.size>=24)contentCache917.delete(contentCache917.keys().next().value);contentCache917.set(key,{scope,at:Date.now(),data});}
+  }
+  return data;
+ })();if(scope)contentFlights9129.set(key,job);
+ try{return await job.promise;}finally{if(contentFlights9129.get(key)===job)contentFlights9129.delete(key);}
+}
+// Short-lived in-memory reads, bound to verified account/rights; invalidated on writes and sign-out.
+function publishedRpc9129(name,args,seq,ttl=30000){return cachedRead917('published:'+name+':'+JSON.stringify(args),seq,()=>db.rpc(name,args),ttl);}
+function knownCmsMenu9129(unit){const m=cmsMenus9129.get(unit);return contentScope917()&&m?.id===current?.id&&m.epoch===authEpoch&&Date.now()-m.at<120000?m.tabs:null;}
+function rememberCmsMenu9129(unit,tabs){if(contentScope917()&&Array.isArray(tabs))cmsMenus9129.set(unit,{id:current.id,epoch:authEpoch,at:Date.now(),tabs});}
+async function signedImages9129(bucket,paths,seq){
+ const scope=contentScope917(),gen=contentGeneration917,map=new Map();if(!scope||seq!==pageSeq)return map;
+ const live=()=>seq===pageSeq&&scope===contentScope917()&&gen===contentGeneration917;
+ const missing=[];for(const path of new Set(paths.filter(Boolean))){const key=bucket+'|'+path,item=signedMedia9129.get(key);if(item?.scope===scope&&Date.now()-item.at<60000)map.set(path,item.url);else missing.push(path);}
+ const remember=(path,url)=>{if(!live()||!path||!url)return;map.set(path,url);const key=bucket+'|'+path;if(signedMedia9129.size>=160&&!signedMedia9129.has(key))signedMedia9129.delete(signedMedia9129.keys().next().value);signedMedia9129.set(key,{scope,at:Date.now(),url});};
+ const storage=db.storage.from(bucket);
+ for(let i=0;i<missing.length&&live();i+=40){const batch=missing.slice(i,i+40),result=await storage.createSignedUrls(batch,600);if(!live())return new Map();
+  if(result.error){if(!['404','405','501'].includes(String(result.error.statusCode||result.error.status)))throw result.error;
+   // Only an unsupported batch endpoint warrants limited individual requests.
+   for(let j=0;j<batch.length&&live();j+=4)await Promise.all(batch.slice(j,j+4).map(async path=>{try{const {data,error}=await storage.createSignedUrl(path,600);if(!error&&data?.signedUrl)remember(path,data.signedUrl);}catch{}}));
+  }else for(const item of result.data||[])if(batch.includes(item.path)&&item.signedUrl&&!item.error)remember(item.path,item.signedUrl);
  }
- return data;
+ return live()?map:new Map();
 }
 let draftCleanup917=null,courseRetryTimer9116=null;
 function registerDraftCleanup917(fn){draftCleanup917?.();draftCleanup917=fn;}
@@ -844,7 +873,7 @@ async function showPageInternal(key,tab='Главная'){closeExamResultCard();
  if(portalReady&&current?.id&&myProgressAllowed9121)showMyProgress9117(report,seq);
  return;
 }const c=$('pageContent');c.replaceChildren();$('unitTabs').replaceChildren();$('pageMsg').textContent='';const d=departments.find(x=>x.code===key);$('pageTitle').textContent=d?.name||({home:'Главная',leaders:'Руководство',regulations:'Уставы ВС РФ',cms:'Управление сайтом',users:'Пользователи','course-results':'Сводка экзаменов',training:'Управление УБ',journal:'Журнал успеваемости'}[key]||key);const loading=el('p','Загружаем раздел…','muted page-loading916');loading.setAttribute('role','status');c.append(loading);
-try{if(key==='home'){await cmsNewsFeed9123(c,seq);if(seq!==pageSeq)return;c.append(el('h2','Подразделения'));const g=el('div',null,'unit-grid');for(const u of departments.filter(x=>x.code!=='ПС')){const card=el('article',null,'unit-card');card.append(el('h3',u.code==='ВП'?'УВП':u.code),el('strong',u.name),portalButton('Подробнее',()=>showPage(u.code)));g.append(card);}c.append(g);return;}if(key==='regulations'){showRegulations914(c);return;}if(key==='leaders'){const f=el('select',null,'leader-filter');f.add(new Option('Все подразделения',''));f.add(new Option('Командование','command'));for(const u of departments)f.add(new Option(u.name,u.code));const list=el('div');c.append(f,list);let request=0;const refresh=async()=>{const n=++request;const temp=el('div');list.replaceChildren(temp);await showLeaders(temp,f.value||null,seq);if(n!==request||seq!==pageSeq)temp.remove();};f.onchange=()=>refresh().catch(e=>$('pageMsg').textContent=e.message);await refresh();return;}if(key==='journal'){loading.remove();if(journalAllowed9121)await trainingJournal(c,seq);return;}if(key==='training'){if(trainingStaff||portalOwner)await showTrainingCMS(c,seq,tab);return;}if(key==='users'){await showUsers(c,seq,tab);return;}if(key==='course-results'){await showCourseResults(c,seq);return;}if(key==='cms'){if(cmsHasAccess9123())await showCMS(c,seq);return;}if(!d)return;await cmsDepartment9123(c,d,tab,seq);return;}catch(e){if(seq===pageSeq){$('pageMsg').textContent=friendlyError917(e);c.append(portalButton('Повторить загрузку',()=>showPage(key,tab)));if(key==='УБ'&&(/^[123] курс$/.test(tab)||tab==='Экзамен'))pendingCourseRestore={seq,key,tab};}}finally{loading.remove();}}
+try{if(key==='home'){loading.remove();const news=cmsNewsFeed9123(c,seq);if(seq!==pageSeq)return;c.append(el('h2','Подразделения'));const g=el('div',null,'unit-grid');for(const u of departments.filter(x=>x.code!=='ПС')){const card=el('article',null,'unit-card');card.append(el('h3',u.code==='ВП'?'УВП':u.code),el('strong',u.name),portalButton('Подробнее',()=>showPage(u.code)));g.append(card);}c.append(g);await news;return;}if(key==='regulations'){showRegulations914(c);return;}if(key==='leaders'){const f=el('select',null,'leader-filter');f.add(new Option('Все подразделения',''));f.add(new Option('Командование','command'));for(const u of departments)f.add(new Option(u.name,u.code));const list=el('div');c.append(f,list);let request=0;const refresh=async()=>{const n=++request;const temp=el('div');list.replaceChildren(temp);await showLeaders(temp,f.value||null,seq);if(n!==request||seq!==pageSeq)temp.remove();};f.onchange=()=>refresh().catch(e=>$('pageMsg').textContent=e.message);await refresh();return;}if(key==='journal'){loading.remove();if(journalAllowed9121)await trainingJournal(c,seq);return;}if(key==='training'){if(trainingStaff||portalOwner)await showTrainingCMS(c,seq,tab);return;}if(key==='users'){await showUsers(c,seq,tab);return;}if(key==='course-results'){await showCourseResults(c,seq);return;}if(key==='cms'){if(cmsHasAccess9123())await showCMS(c,seq);return;}if(!d)return;await cmsDepartment9123(c,d,tab,seq);return;}catch(e){if(seq===pageSeq){$('pageMsg').textContent=friendlyError917(e);c.append(portalButton('Повторить загрузку',()=>showPage(key,tab)));if(key==='УБ'&&(/^[123] курс$/.test(tab)||tab==='Экзамен'))pendingCourseRestore={seq,key,tab};}}finally{loading.remove();}}
 
 function normalizeDepartment90(t){const x=String(t||'').trim().toLowerCase();return ({'управление военной полиции':'военная полиция','пресс-служба вс рф':'пресс-служба','медицинская служба центра':'медицинская служба','батальон специального назначения сил специальных операций':'батальон специального назначения ссо'})[x]||x;}
 // Department copy is stored as data, never injected as HTML.
@@ -1024,6 +1053,11 @@ function showMyProgress9117(report,seq){
 
 async function trainingReport(c,id,editable,seq,examOnly=false,refresh=null){const r=await pageRpc916('vch_training_report',{p_student:id},seq);if(seq!==pageSeq)return;const card=r.card||{},done=r.lessons.filter(x=>x.passed).length;c.replaceChildren();c.append(el('h2',examOnly?'Персональный допуск к экзамену':`Успеваемость: ${done} из ${r.lessons.length}`));const progress=el('progress');progress.max=Math.max(1,r.lessons.length);progress.value=done;progress.style.width='100%';if(!examOnly)c.append(progress);if(!examOnly)for(const l of r.lessons){const row=el('div',null,'training-row');row.append(el('strong',l.title),el('span',l.passed?'Зачтено':'Не сдано',l.passed?'training-pass':'muted'));if(l.at)row.append(el('small',`${new Date(l.at).toLocaleString('ru-RU')} · ${l.by||'Старший состав'}`));if(editable)row.append(portalButton(l.passed?'Снять зачёт':'Зачесть',async()=>{await rpc('vch_mark_lesson',{p_student:id,p_lesson:l.id,p_passed:!l.passed});await refresh();}));c.append(row);}if(!examOnly)c.append(el('p','Персональные допуски — во вкладках 1, 2 и 3 курса.','muted'));if(examOnly){c.append(el('p','Тестирование пока не подключено.'));return;}const ticket=el('div',null,'training-row');ticket.append(el('strong','Военный билет'),el('span',card.ticket_issued?'Выдан':'Не выдан',card.ticket_issued?'training-pass':'muted'));if(card.ticket_issued&&card.ticket_issued_at)ticket.append(el('small',new Date(card.ticket_issued_at).toLocaleString('ru-RU')));if(editable)ticket.append(portalButton(card.ticket_issued?'Снять отметку':'Отметить выдачу',async()=>{if(!confirm(card.ticket_issued?'Снять отметку о выдаче военного билета?':'Подтвердить выдачу военного билета?'))return;await rpc('vch_set_training_ticket',{p_student:id,p_issued:!card.ticket_issued});await refresh();}));c.append(ticket);if(editable){const f=el('form',null,'cms-form'),note=field(f,'Комментарий старшего состава','note',card.note||'','textarea'),ad=field(f,'Персональный допуск','ad','','select');ad.add(new Option('Закрыт','false'));ad.add(new Option('Разрешён','true'));ad.value=String(!!card.admitted);submitForm(f,async()=>{await rpc('vch_save_training_card',{p_student:id,p_admitted:ad.value==='true',p_note:note.value});await refresh();});c.append(f);const h=el('details',null,'legal-section');h.append(el('summary','История изменений'));for(const v of r.history)h.append(el('p',`${new Date(v.created_at).toLocaleString('ru-RU')} · ${v.actor||'Старший состав'} · ${v.action} · ${v.detail.title|| (v.detail.admitted?'Допуск разрешён':'Допуск закрыт')}${v.action==='Лекция'?(v.detail.passed?' — зачтено':' — зачёт снят'):''}`));c.append(h);}else if(card.note)c.append(el('p',card.note));}
 const practiceTitle9121='Практический курс по огневой подготовке';
+let journalFast9129Available=true;
+async function journalSnapshot9129(seq){
+ if(journalFast9129Available){try{return await pageRpc916('vch_journal_snapshot_v9129',{},seq);}catch(e){if(!missingRpc917(e))throw e;journalFast9129Available=false;}}
+ return pageRpc916('vch_journal_snapshot_v9121',{},seq);
+}
 async function journalReports9121(students,seq){
  return pageRpc916('vch_journal_reports_v9121',{p_students:students.map(p=>p.id)},seq);
 }
@@ -1031,7 +1065,7 @@ async function trainingJournal(c,seq){
  if(!journalAllowed9121)return;
  const canEditCard=trainingStaff||portalOwner,canEditLessons=canEditCard||journalLessonsAllowed9122,canEditPractice=practiceAllowed9121;
  const search=el('input');search.placeholder='Имя или статик';search.className='journal-search';search.setAttribute('aria-label','Поиск курсанта');
- const list=el('div'),status=el('p',null,'muted');let roster=[],lessons=[],page=0,rosterLoaded=false,rosterLoading=false;const limit=20;
+ const list=el('div'),status=el('p',null,'muted');let roster=[],lessons=[],page=0,rosterLoaded=false,rosterLoading=false,firstReports=null;const limit=20;
  const toolbar=el('div',null,'journal-toolbar'),group=el('select');group.setAttribute('aria-label','Категория курсантов');
  for(const t of ['Все категории','Академия УБ','Курсант УКМБ','Учебный батальон','Прочие'])group.add(new Option(t,t==='Все категории'?'':t));
  group.value='';search.disabled=group.disabled=true;
@@ -1065,7 +1099,8 @@ async function trainingJournal(c,seq){
   const placeholders=[];
   for(const p of batch){const tr=el('tr'),pending=el('td','Загружаем отметки…','muted');tr.append(el('td',p.name||'Без имени'),el('td',p.static||'—'),pending);tr.children[0].dataset.label='ФИО';tr.children[1].dataset.label='Статик';pending.colSpan=headers(lessons).length-2;pending.dataset.label='Отметки';placeholders.push(pending);tbody.append(tr);}
   status.textContent=countLabel+' · Загружаем отметки…';
-  let reports;try{reports=await journalReports9121(batch,seq);}catch(e){if(live()&&token===drawVersion){status.textContent=countLabel+' · Не удалось загрузить отметки: '+friendlyError917(e);for(const cell of placeholders)cell.textContent='Отметки не загружены. Обновите журнал.';}return;}
+  let reports;const prepared=firstReports;firstReports=null;
+  try{reports=prepared&&batch.every(p=>Object.prototype.hasOwnProperty.call(prepared,p.id))?prepared:await journalReports9121(batch,seq);}catch(e){if(live()&&token===drawVersion){status.textContent=countLabel+' · Не удалось загрузить отметки: '+friendlyError917(e);for(const cell of placeholders)cell.textContent='Отметки не загружены. Обновите журнал.';}return;}
   if(!live()||token!==drawVersion)return;
   tbody.replaceChildren();
   for(const p of batch){
@@ -1116,15 +1151,15 @@ async function trainingJournal(c,seq){
  search.oninput=()=>{if(!rosterLoaded||rosterLoading)return;clearTimeout(debounce);page=0;debounce=setTimeout(()=>{if(live())draw().catch(e=>status.textContent=friendlyError917(e));},250);};
  async function refresh(){
   if(!live()||rosterLoading)return;
-  const token=++refreshVersion;drawVersion++;clearTimeout(debounce);rosterLoading=true;rosterLoaded=false;
+  const token=++refreshVersion;drawVersion++;clearTimeout(debounce);rosterLoading=true;rosterLoaded=false;firstReports=null;
   search.disabled=group.disabled=refreshButton.disabled=exportButton.disabled=true;
   list.replaceChildren();status.textContent='Загружаем список курсантов…';
   const slow=setTimeout(()=>{if(live()&&token===refreshVersion&&rosterLoading)status.textContent='Сервер отвечает медленнее обычного. Ожидаем список курсантов…';},6000);
   try{
-   const snapshot=await pageRpc916('vch_journal_snapshot_v9121',{},seq);
+   const snapshot=await journalSnapshot9129(seq);
    if(!live()||token!==refreshVersion)return;
    if(!Array.isArray(snapshot?.roster)||!Array.isArray(snapshot?.lessons))throw Error('Сервер не вернул корректный список курсантов');
-   roster=snapshot.roster;lessons=snapshot.lessons;rosterLoaded=true;
+   roster=snapshot.roster;lessons=snapshot.lessons;firstReports=snapshot.firstReports&&typeof snapshot.firstReports==='object'&&!Array.isArray(snapshot.firstReports)?snapshot.firstReports:null;rosterLoaded=true;
   }catch(e){if(live()&&token===refreshVersion){status.textContent='Не удалось загрузить список курсантов: '+friendlyError917(e);list.replaceChildren();}}
   finally{clearTimeout(slow);if(live()&&token===refreshVersion){rosterLoading=false;refreshButton.disabled=false;search.disabled=group.disabled=exportButton.disabled=!rosterLoaded;}}
   if(live()&&token===refreshVersion&&rosterLoaded)await draw();
@@ -1134,36 +1169,25 @@ async function trainingJournal(c,seq){
 
 function leaderCrop(r){return {x:Number(r?.crop_x??50),y:Number(r?.crop_y??50),z:Number(r?.crop_zoom??1)};}
 function paintLeaderCrop(img,crop){if(!img.naturalWidth)return;const w=img.naturalWidth,h=img.naturalHeight,base=Math.min(w,h)/crop.z;const wp=100*w/base,hp=100*h/base;img.style.width=wp+'%';img.style.height=hp+'%';img.style.left=-(wp-100)*crop.x/100+'%';img.style.top=-(hp-100)*crop.y/100+'%';}
-function leaderPortrait(r,url){const box=el('div','Фотография не загружена','leader-photo leader-square');if(url){const img=el('img');img.alt='Фото игрового персонажа';img.onload=()=>paintLeaderCrop(img,leaderCrop(r));box.replaceChildren(img);img.src=url;}return box;}
+function leaderPortrait(r,url){const box=el('div','Фотография не загружена','leader-photo leader-square');if(url){const img=el('img');img.alt='Фото игрового персонажа';img.loading='lazy';img.decoding='async';img.onload=()=>paintLeaderCrop(img,leaderCrop(r));box.replaceChildren(img);img.src=url;}return box;}
 function leaderCard(r,url){const card=el('article',null,'leader-card');card.append(leaderPortrait(r,url),el('p',r.rank,'muted'),el('h3',r.full_name||'Вакантная должность'),el('p',r.position),el('small',r.unit==='ВП'?'УВП':r.unit||'Командование'));return card;}
 function leaderSlots(rows){const slots=[];for(const r of rows){const n=r.layout_slot;if(Number.isInteger(n)&&n>=0&&n<10000&&!slots[n])slots[n]=r;else{let i=0;while(slots[i])i++;slots[i]=r;}}return Array.from(slots,x=>x||null);}
-async function leaderUrls(rows){
+async function leaderUrls(rows,seq=pageSeq){
  const urls=new Map(),paths=[...new Set(rows.map(r=>r.photo_path).filter(Boolean))];if(!paths.length)return urls;
- const storage=db.storage.from('vch-leadership');let result;
- try{result=await storage.createSignedUrls(paths,3600);}catch{return urls;}
- if(Array.isArray(result.data)){
-  const byPath=new Map(result.data.filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]));
-  for(const r of rows)if(byPath.has(r.photo_path))urls.set(r.id,byPath.get(r.photo_path));
- }else if(['404','405','501'].includes(String(result.error?.statusCode||result.error?.status))){
-  // Only a missing/unsupported batch endpoint warrants individual reads.
-  // Never flood a slow connection with dozens of additional requests.
-  const list=rows.filter(r=>r.photo_path);
-  for(let i=0;i<list.length;i+=4)await Promise.all(list.slice(i,i+4).map(async r=>{try{const {data}=await storage.createSignedUrl(r.photo_path,3600);if(data?.signedUrl)urls.set(r.id,data.signedUrl);}catch{}}));
- }
- return urls;
+ const signed=await signedImages9129('vch-leadership',paths,seq);if(seq!==pageSeq)return urls;
+ for(const r of rows)if(signed.has(r.photo_path))urls.set(r.id,signed.get(r.photo_path));return urls;
 }
 async function showLeaders(c,unit,seq){
- let q=db.from('vch_leadership').select('*').eq('v90_archived',false).order('sort_order').order('id');
- if(unit==='command')q=q.is('unit',null);else if(unit)q=q.eq('unit',unit);
- const rows=await cachedRead917('leaders:'+(unit||'all'),seq,()=>q);if(seq!==pageSeq)return;
+ const all=await cachedRead917('leaders:all',seq,()=>db.from('vch_leadership').select('*').eq('v90_archived',false).order('sort_order').order('id'),60000);if(seq!==pageSeq)return;
+ const rows=unit==='command'?all.filter(r=>r.unit==null):unit?all.filter(r=>r.unit===unit):all;
  const g=el('div',null,'leader-grid leader-layout'+(unit?' compact-layout':''));c.append(g);
  const cards=new Map(),slots=unit?rows:leaderSlots(rows);
  for(const r of slots){if(r){const card=leaderCard(r,null);if(r.photo_path)card.firstChild.textContent='Загрузка фото…';cards.set(r.id,{card,r});g.append(card);}else g.append(el('div',null,'leader-gap'));}
  if(!rows.length)c.append(el('p','Руководители пока не добавлены.','muted'));
- void leaderUrls(rows).then(urls=>{if(seq!==pageSeq||!g.isConnected)return;for(const [id,{card,r}] of cards){const portrait=leaderPortrait(r,urls.get(id));if(r.photo_path&&!urls.has(id))portrait.textContent='Не удалось загрузить фото';card.firstChild.replaceWith(portrait);}}).catch(()=>{if(seq===pageSeq)for(const {card,r} of cards.values())if(r.photo_path)card.firstChild.textContent='Не удалось загрузить фото';});
+ void leaderUrls(rows,seq).then(urls=>{if(seq!==pageSeq||!g.isConnected)return;for(const [id,{card,r}] of cards){const portrait=leaderPortrait(r,urls.get(id));if(r.photo_path&&!urls.has(id))portrait.textContent='Не удалось загрузить фото';card.firstChild.replaceWith(portrait);}}).catch(()=>{if(seq===pageSeq)for(const {card,r} of cards.values())if(r.photo_path)card.firstChild.textContent='Не удалось загрузить фото';});
 }
 async function leadershipEditor(a,leaders,seq){
- const urls=await leaderUrls(leaders);if(seq!==pageSeq)return;
+ let urls=new Map();try{urls=await leaderUrls(leaders,seq);}catch{}if(seq!==pageSeq)return;
  const form=el('form',null,'cms-form');let editing=null,crop=leaderCrop(null),objectUrl=null,loaded=false;
  const name=field(form,'Имя и фамилия персонажа','name');name.placeholder='Оставьте пустым для вакансии';const rank=field(form,'Звание','rank');const pos=field(form,'Должность','position');pos.required=true;const u=unitSelect(form,'Подразделение','unit','',true);const file=field(form,'Фото (JPEG, PNG, WebP, до 5 МБ)','photo');file.type='file';file.accept='image/jpeg,image/png,image/webp';
  const editor=el('div',null,'leader-crop-editor'),preview=el('div',null,'leader-photo leader-square crop-preview'),img=el('img'),status=el('p','Выберите фотографию или карточку для редактирования.','muted');img.alt='Предпросмотр квадратного кадра';preview.append(img);const controls=el('div');const sliders={};for(const [k,label,min,max,step] of [['z','Масштаб',1,4,.01],['x','По горизонтали',0,100,1],['y','По вертикали',0,100,1]]){const inp=field(controls,label,k,String(crop[k]));inp.type='range';inp.min=min;inp.max=max;inp.step=step;inp.oninput=()=>{crop[k]=Number(inp.value);paintLeaderCrop(img,crop);};sliders[k]=inp;}
@@ -1263,7 +1287,7 @@ function lectureContent(row){
   if(slides&&nodes[n].dataset.slideTheme!=='pdf')requestAnimationFrame(()=>{if(live(rev)&&slideOverflow(a)&&!errors)status.textContent='Дополнительное содержимое: прокрутите внутри слайда или текстового блока.';});
   // No speculative files on slow/data-saving networks; at most next page otherwise.
   const connection=navigator.connection;
-  if(!alternate&&!errors&&slides&&n+1<pageCount&&performance.now()-started<2500&&!connection?.saveData&&connection?.effectiveType==='4g'){
+  if(!alternate&&!errors&&slides&&n+1<pageCount&&performance.now()-started<2500&&!connection?.saveData&&(!connection?.effectiveType||connection.effectiveType==='4g')){
    const nextPath=nodes[n+1].querySelector('img[data-path]')?.dataset.path;
    if(nextPath)preloadTimer=setTimeout(()=>{if(live(rev)&&root.closest('details')?.open!==false)void downloadLectureImage9119(nextPath).catch(()=>{});},1200);
   }
@@ -1295,7 +1319,7 @@ async function importOriginalPdf(file, progress, isCurrent=()=>true){
    try{
     await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport:vp,transform:[canvas.width/vp.width,0,0,canvas.height/vp.height,0,0],background:'#ffffff'}).promise;
     const encode=(type,quality)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Не удалось создать изображение страницы')),type,quality));
-    let blob=await encode('image/webp',0.92);let ext=blob.type==='image/webp'?'webp':'png';
+    let blob=await encode('image/webp',0.86);let ext=blob.type==='image/webp'?'webp':'png';
     let path=crypto.randomUUID()+'.'+ext;
     if(!isCurrent())throw Error('Импорт отменён: страница закрыта.');
     progress(`Загрузка слайда ${n} из ${doc.numPages}…`);
@@ -1367,19 +1391,11 @@ function cmsRender9123(target,raw,scope){
  return target;
 }
 async function cmsLoadMedia9123(target,seq){
- // Fetch short-lived signed URLs only for the images in this material, actual downloads lazy.
- const imgs=[...target.querySelectorAll('img[data-cms-path]')].filter(n=>!n.src&&cmsPath9123.test(n.dataset.cmsPath||''));
+ const imgs=[...target.querySelectorAll('img[data-cms-path]')].filter(n=>!n.getAttribute('src')&&cmsPath9123.test(n.dataset.cmsPath||''));
  if(!imgs.length||seq!==pageSeq)return;
- const paths=[...new Set(imgs.map(n=>n.dataset.cmsPath))];
- for(let i=0;i<paths.length;i+=40){
-  if(seq!==pageSeq)return;
-  try{
-   const {data,error}=await db.storage.from('vch-cms-media').createSignedUrls(paths.slice(i,i+40),1800);if(error)throw error;
-   if(seq!==pageSeq)return;
-   const map=new Map((data||[]).filter(r=>r.signedUrl&&!r.error).map(r=>[r.path,r.signedUrl]));
-   for(const n of imgs){const url=map.get(n.dataset.cmsPath);if(!url)continue;n.src=url;n.onerror=()=>{n.title='Изображение не загрузилось. Обновите страницу.';};}
-  }catch(e){if(seq===pageSeq)for(const n of imgs)if(!n.src)n.title='Фото недоступно: '+friendlyError917(e);}
- }
+ try{const signed=await signedImages9129('vch-cms-media',imgs.map(n=>n.dataset.cmsPath),seq);if(seq!==pageSeq)return;
+  for(const n of imgs){const url=signed.get(n.dataset.cmsPath);if(!url)continue;n.src=url;n.onerror=()=>{n.title='Изображение не загрузилось. Обновите страницу.';};}
+ }catch(e){if(seq===pageSeq)for(const n of imgs)if(!n.getAttribute('src'))n.title='Фото недоступно: '+friendlyError917(e);}
 }
 function cmsSerialize9123(root,scope){
  let count=0;
@@ -1478,9 +1494,9 @@ async function cmsNewsFeed9123(c,seq){
  section.append(title,list,status,more);c.append(section);
  async function load(){
   if(busy||seq!==pageSeq)return;busy=true;status.textContent='Загружаем новости…';
-  try{const rows=await pageRpc916('vch_news_feed_v9123',{p_offset:offset},seq);if(seq!==pageSeq)return;
-   for(const r of rows){const article=el('article',null,'cms-news-card9123'),date=el('div',cmsDate9123(r.published_at),'muted cms-news-date9123');if(r.pinned)date.append(el('span',' · Закреплено','cms-pin9123'));const content=el('div',null,'cms-doc-published9123');cmsRender9123(content,r.body,'NEWS');article.append(date,el('h3',r.title),content,el('div','Пресс-служба','muted'));list.append(article);void cmsLoadMedia9123(content,seq);}
-   offset+=rows.length;more.hidden=rows.length<8;status.textContent=offset?'':'Новостей пока нет.';
+  try{const rows=offset===0?await publishedRpc9129('vch_news_feed_v9123',{p_offset:0},seq):await pageRpc916('vch_news_feed_v9123',{p_offset:offset},seq);if(seq!==pageSeq)return;
+   for(const r of rows){const article=el('article',null,'cms-news-card9123'),date=el('div',cmsDate9123(r.published_at),'muted cms-news-date9123');if(r.pinned)date.append(el('span',' · Закреплено','cms-pin9123'));const content=el('div',null,'cms-doc-published9123');cmsRender9123(content,r.body,'NEWS');article.append(date,el('h3',r.title),content,el('div','Пресс-служба','muted'));list.append(article);}
+   void cmsLoadMedia9123(list,seq);offset+=rows.length;more.hidden=rows.length<8;status.textContent=offset?'':'Новостей пока нет.';
   }catch(e){if(seq===pageSeq){status.textContent='Не удалось загрузить новости: '+friendlyError917(e);more.hidden=false;}}finally{busy=false;}
  }
  await load();
@@ -1541,10 +1557,16 @@ function cmsSlot9123(tab){return isCourseTab(tab)?'exams':String(tab||'').starts
 function cmsRoute9123(slot){return slot==='home'?'Главная':slot==='lessons'?'Лекции':slot==='exams'?'Экзамены':'cms-tab:'+slot;}
 async function cmsDepartment9123(c,d,tab,seq){
  const requested=cmsSlot9123(tab);
- const data=await pageRpc916('vch_cms_page_v9123',{p_scope:d.code,p_slot:requested},seq);
+ const known=knownCmsMenu9129(d.code);
+ const drawMenu=(tabs,active)=>{$('unitTabs').replaceChildren();for(const t of tabs||[]){const b=portalButton(t.title,()=>showPage(d.code,cmsRoute9123(t.slot)));b.classList.toggle('active',t.slot===active);$('unitTabs').append(b);}};
+ // Navigation is lightweight and verified through bootstrap. The locked UB tabs
+ // need no extra CMS call; the lesson and exam pages still check their own server rights.
+ if(known)drawMenu(known,requested);
+ const special=d.code==='УБ'&&['lessons','exams'].includes(requested)&&known?.find(t=>t.slot===requested);
+ const data=special?{tabs:known,entry:{slot:requested,title:special.title}}:await publishedRpc9129('vch_cms_page_v9123',{p_scope:d.code,p_slot:requested},seq);
  if(seq!==pageSeq)return;
  const entry=data.entry||{},slot=entry.slot;
- for(const t of data.tabs||[]){const b=portalButton(t.title,()=>showPage(d.code,cmsRoute9123(t.slot)));b.classList.toggle('active',t.slot===slot);$('unitTabs').append(b);}
+ if(!special){rememberCmsMenu9129(d.code,data.tabs);drawMenu(data.tabs,slot);}
  if(slot!==requested)rememberRoute(d.code,cmsRoute9123(slot||'home'));
  if(slot==='exams'){
   const allowed=trainingStaff||portalOwner||portalAdmin||myUnits().includes('УБ')||examAccess;
@@ -1845,21 +1867,23 @@ function openExamAttempts9112(target,seq,refresh){
 }
 async function showCourseResults(c,seq){
  const rows=await pageRpc916('vch_course_results_v90',{},seq);if(seq!==pageSeq)return;
- const count=el('p','','muted'),headers=['Дата и время','Курс','ФИО','Статик','Результат','Экзаменатор'];let currentRows=[];
- const table=el('table'),wrap=el('div',null,'course-results');wrap.append(table);
- const excelRows=()=>currentRows.map(a=>[new Date(a.finished_at||a.started_at).toLocaleString('ru-RU'),String(a.course),a.full_name,a.static_id,a.finished_at?examAttemptLabel9112(a):'Начат',a.examiner_name]);
- c.append(el('h2','Сводка результатов экзаменов'),count,portalButton('Скачать Excel',()=>exportCourseXlsx([headers,...excelRows()]),false),wrap);
+ const count=el('p','','muted'),headers=['Дата и время','Курс','ФИО','Статик','Результат','Экзаменатор'];let currentRows=[],resultsPage=0;const resultsLimit=50;
+ const table=el('table'),wrap=el('div',null,'course-results'),pager=el('div',null,'journal-pager');wrap.append(table);
+ const excelRow=a=>[new Date(a.finished_at||a.started_at).toLocaleString('ru-RU'),String(a.course),a.full_name,a.static_id,a.finished_at?examAttemptLabel9112(a):'Начат',a.examiner_name];
+ const excelRows=()=>currentRows.map(excelRow);
+ c.append(el('h2','Сводка результатов экзаменов'),count,portalButton('Скачать Excel',()=>exportCourseXlsx([headers,...excelRows()]),false),wrap,pager);
  function renderRows(data){
-  if(seq!==pageSeq)return;currentRows=Array.isArray(data)?data:[];count.textContent='Результатов: '+currentRows.length;
+  if(seq!==pageSeq)return;currentRows=Array.isArray(data)?data:[];const pages=Math.max(1,Math.ceil(currentRows.length/resultsLimit));resultsPage=Math.min(Math.max(0,resultsPage),pages-1);count.textContent='Результатов: '+currentRows.length;
   const head=el('tr');[...headers,'Действие'].forEach(h=>head.append(el('th',h)));table.replaceChildren(head);
   const showActions=portalReady&&pageKey==='training'&&(trainingStaff||portalOwner);
-  for(const [i,row] of excelRows().entries()){
-   const a=currentRows[i],tr=el('tr');row.forEach((v,j)=>{const td=el('td',v||'—');td.dataset.label=headers[j];tr.append(td);});
+  for(const a of currentRows.slice(resultsPage*resultsLimit,(resultsPage+1)*resultsLimit)){
+   const row=excelRow(a),tr=el('tr');row.forEach((v,j)=>{const td=el('td',v||'—');td.dataset.label=headers[j];tr.append(td);});
    const td=el('td',null,'exam-result-action'),actions=el('div',null,'exam-row-actions9112');
    actions.append(portalButton('Выгрузить карточку',()=>showExamResultCard(a)));
    if(showActions){const more=el('button','⋯','secondary exam-more9112');more.type='button';more.setAttribute('aria-label',`Управление попытками: ${a.full_name||'Пользователь'}`);more.setAttribute('aria-haspopup','dialog');more.disabled=!canManageSummaryAttempts9112(a);more.title=more.disabled?(a.can_manage_attempts===false?'Нет доступа к попыткам этого пользователя':'Необходимо установить SQL 9.1.12'):'Управление попытками';more.onclick=()=>openExamAttempts9112(a,seq,refresh);actions.append(more);}
    td.append(actions);tr.append(td);table.append(tr);
   }
+  pager.replaceChildren();if(pages>1){const prev=portalButton('Назад',()=>{resultsPage--;renderRows(currentRows);}),next=portalButton('Далее',()=>{resultsPage++;renderRows(currentRows);});prev.disabled=resultsPage===0;next.disabled=resultsPage>=pages-1;pager.append(prev,el('span',(resultsPage+1)+' / '+pages),next);}
  }
  async function refresh(){if(seq!==pageSeq)return;renderRows(await pageRpc916('vch_course_results_v90',{},seq));}
  renderRows(rows);
