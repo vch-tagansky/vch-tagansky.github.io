@@ -182,7 +182,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .lecture-slide.pdf-original-slide img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;}
 
 /* 8.7: uninterrupted lecture navigation */
-.lecture-page-stage{min-width:0;overflow-anchor:none}.lecture-page-status{font-size:12px;color:#d1ad7c;margin:0;min-height:0}.lecture-page-status:empty{display:none}.slide-reader-controls{overflow-anchor:none}
+.lecture-page-stage{min-width:0;overflow-anchor:none}.lecture-page-stage:empty[aria-busy="true"]{min-height:clamp(120px,24vw,240px);background:#101416;border-radius:4px}.lecture-page-status{font-size:12px;color:#d1ad7c;margin:0;min-height:0}.lecture-page-status:empty{display:none}.slide-reader-controls{overflow-anchor:none}
 
 /* 8.10 — fit the complete original page, independently of legacy slide styles */
 .slide-reader{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);}
@@ -216,7 +216,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .cms-news-feed9123{margin:0 0 24px}.cms-news-feed9123>h2{margin-top:0}.cms-news-list9123{display:grid;gap:16px;max-width:1050px}.cms-news-card9123{background:linear-gradient(145deg,#191d1f,#141819);border:1px solid var(--line);border-radius:5px;padding:22px}.cms-news-date9123{font-size:12px}.cms-pin9123{color:#e4c59b}.cms-news-card9123 h3{font-size:clamp(20px,2.4vw,27px);margin:10px 0 14px}.cms-news-card9123>.muted:last-child{font-size:12px;margin-top:16px}.cms-news-feed9123>button{margin-top:12px}
 @media(max-width:760px){.cms-entry9123{align-items:flex-start;flex-direction:column}.cms-entry-actions9123{width:100%}.cms-doc9123{padding:10px;min-height:250px}.cms-toolbar9123 button,.cms-toolbar9123 select{font-size:11px;padding:4px 6px}.cms-news-card9123{padding:14px}}
 
-</style><link rel="preconnect" href="https://sjzuhmqsrjicfikicluz.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><meta name="portal-version" content="9.1.32">
+</style><link rel="preconnect" href="https://sjzuhmqsrjicfikicluz.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><meta name="portal-version" content="9.1.33">
 <style id="portal-v90-style">
 #profile .profile-head{gap:14px;margin-bottom:12px}#profile .profile-head img{width:64px;height:64px;object-fit:cover}#profile h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0}#profile #details{gap:12px 24px;margin:12px 0 18px}#profile #details div{min-width:0}#profile dd{overflow-wrap:anywhere}#profile .profile-roles{margin:12px 0;padding:8px 12px}#profile .profile-roles summary{cursor:pointer;font-weight:600}#profile .roles{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}#profile .role{font-size:11px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}#staticId:disabled{background:#333638!important;color:#aaa!important;cursor:not-allowed}#staticForm button:disabled{cursor:not-allowed;opacity:.55;background:#555!important;color:#ddd!important}.static-rejected{border-left-color:#d97d75}
 .static-review-table th,.static-review-table td{padding:5px 8px;line-height:1.3}.static-review-table button,.admin-users-table button,.exam-reset-compact button{min-height:28px!important;padding:5px 9px!important;font-size:12px}.static-review-table td:last-child{white-space:normal}.static-review-table td:last-child button{margin:2px}.admin-sticky-wrap{max-height:min(65vh,680px);overflow:auto;position:relative}.admin-users-table{border-collapse:separate;border-spacing:0}.admin-users-table thead th{position:sticky;top:0;z-index:5;background:#27292a}.admin-users-table td,.admin-users-table th{padding:5px 7px;overflow-wrap:anywhere}.exam-reset-compact{padding:10px!important;min-width:0;overflow-wrap:anywhere}.exam-reset-compact h3,.exam-reset-compact h4,.exam-reset-compact p{margin:6px 0;line-height:1.35}.exam-reset-compact .legal-section{padding:8px!important;margin:6px 0;min-width:0}.exam-reset-compact .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.exam-reset-compact .actions span{min-width:0;overflow-wrap:anywhere}
@@ -528,7 +528,7 @@ async function bootstrap917(){
 function missingRpc917(e){return ['PGRST202','42883'].includes(e?.code);}
 function initDiagnostics917(){
  const details=$('diagnostic917'),body=$('diagnosticBody917'),status=el('p','Проверка выполняется только по кнопке.','muted'),list=el('pre',null,'muted');
- const report=()=>['Портал 9.1.32','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
+ const report=()=>['Портал 9.1.33','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
  const draw=()=>{list.textContent=report();};details.addEventListener('toggle',()=>{if(details.open)draw();});
  const test=portalButton('Проверить соединение',async()=>{
   if(!portalReady){status.textContent='Сначала необходимо подтвердить доступ.';return;}
@@ -1257,16 +1257,17 @@ async function downloadLectureImage9119(path){
 // Cancelling a slide clears handlers and stops native image requests where possible.
 function loadLectureImg9130(img,url,signal,timeout=45000){
  return new Promise((resolve,reject)=>{
-  let done=false,timer;
+  let done=false,decoding=false,timer;
   const finish=(error,clearSrc=false)=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;signal?.removeEventListener('abort',abort);if(clearSrc)img.removeAttribute('src');error?reject(error):resolve();};
   const abort=()=>finish(Error('Загрузка слайда отменена'),true);
+  const ready=()=>{if(done||decoding)return;decoding=true;if(typeof img.decode==='function'){Promise.resolve().then(()=>img.decode()).then(()=>finish(),()=>finish(Error('Браузер не смог декодировать изображение'),true));}else finish();};
   if(signal?.aborted)return abort();
   signal?.addEventListener('abort',abort,{once:true});
-  img.decoding='async';img.referrerPolicy='no-referrer';
-  img.onload=()=>finish();img.onerror=()=>finish(Error('Браузер не смог открыть изображение'),true);
+  img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.onload=ready;img.onerror=()=>finish(Error('Браузер не смог открыть изображение'),true);
   timer=setTimeout(()=>finish(Error('Изображение не загрузилось вовремя'),true),timeout);
   img.src=url;
-  if(img.complete&&img.naturalWidth>0)finish();
+  if(img.complete&&img.naturalWidth>0)ready();
  });
 }
 function isLectureAccessDenied9130(e){const code=String(e?.statusCode||e?.status||'');return ['401','403'].includes(code)||/access denied|unauthorized|permission denied|нет доступа/i.test(String(e?.message||''));}
@@ -1341,42 +1342,144 @@ function lectureContent(row){
  const root=el('div',null,slides?'slide-reader':'legal-content lesson-body rich-lecture');
  const stage=el('div',null,'lecture-page-stage'),status=el('p',null,'lecture-page-status');status.setAttribute('role','status');
  const retry=el('button','Повторить загрузку изображений','secondary');retry.type='button';retry.hidden=true;
- let index=0,revision=0,disposed=false,urls=[],controller=null,slowTimer=null;
- const seq=pageSeq,live=(rev)=>!disposed&&seq===pageSeq&&root.isConnected&&rev===revision&&!!contentScope917();
- function release(){controller?.abort();controller=null;clearTimeout(slowTimer);for(const u of urls)URL.revokeObjectURL(u);urls=[];}
- const dispose=()=>{disposed=true;revision++;release();};pageMediaCleanups9119.add(dispose);
  const prev=el('button','← Назад','secondary'),next=el('button','Далее →','secondary'),counter=el('span');prev.type=next.type='button';counter.setAttribute('aria-live','polite');
- const pageCount=slides?nodes.length:1;
- async function renderPage(n,manualRetry=false){
-  if(disposed||seq!==pageSeq||!root.isConnected||n<0||n>=pageCount)return;
-  const rev=++revision;release();controller=new AbortController();const signal=controller.signal;index=n;retry.hidden=true;retry.textContent='Повторить загрузку изображений';
-  counter.textContent=(n+1)+' / '+pageCount;prev.disabled=n===0;next.disabled=n===pageCount-1;
-  let a;
-  if(slides){a=nodes[n].cloneNode(true);a.className='lecture-slide rich-lecture';if(a.dataset.slideTheme==='pdf'){const img=a.querySelector('img[data-path]');if(!img){stage.replaceChildren(el('p','В PDF-слайде отсутствует изображение.','muted'));return;}a.className='pdf-page-fit';a.removeAttribute('data-slide-theme');for(const attr of ['style','width','height'])img.removeAttribute(attr);a.replaceChildren(img);}}
-  else {a=el('div');if(row.rich_body)a.append(...[...clean.childNodes].map(x=>x.cloneNode(true)));else a.textContent=row.body||'';}
-  stage.replaceChildren(a);
-  const imgs=[...a.querySelectorAll('img[data-path]')];let errors=0,signJob=null;
-  stage.setAttribute('aria-busy',String(!!imgs.length));status.textContent=imgs.length?'Открываем слайд…':'';
-  // Only sign a few neighboring paths in the same lightweight metadata request.
-  // Never download neighboring files automatically: this avoids extra traffic on slow networks.
-  const paths=imgs.map(x=>x.dataset.path);
-  if(slides&&nodes[n].dataset.slideTheme==='pdf')for(let k=n+1;k<Math.min(pageCount,n+4);k++){const path=nodes[k].querySelector('img[data-path]')?.dataset.path;if(path)paths.push(path);}
-  if(manualRetry)for(const img of imgs){signedMedia9129.delete('vch-lesson-images|'+img.dataset.path);forgetLectureBlob9130(img.dataset.path);}
-  const signed=()=>signJob||(signJob=signedImages9129('vch-lesson-images',[...new Set(paths)],seq,240000));
-  if(imgs.length)slowTimer=setTimeout(()=>{if(live(rev)&&!errors){status.textContent='Хранилище отвечает медленно. Ожидаем изображение слайда…';retry.textContent=manualRetry?'Повторить загрузку изображений':'Попробовать резервную загрузку';retry.hidden=false;}},7000);
-  const fetchImage=async(img)=>{
-   try{await loadLectureFile9130(img,{signal,live:()=>live(rev),signed,urls,onFallback:(method)=>{if(live(rev)){clearTimeout(slowTimer);retry.hidden=true;status.textContent=method==='proxy'?'Открываем слайд через резервный сервер…':method==='signed'?'Открываем слайд по временной ссылке…':'Пробуем прямую загрузку изображения…';}},preferBlob:!manualRetry&&lectureBlobCached9130(img.dataset.path),preferProxy:manualRetry||lectureProxyScope9132===contentScope917()});}
-   catch(e){if(live(rev)&&!signal.aborted){errors++;img.alt='Изображение недоступно';status.textContent=isLectureAccessDenied9130(e)?'Хранилище не подтвердило доступ к слайду. Обновите данные в личном кабинете.':'Не удалось открыть слайд доступными способами: '+friendlyError917(e);retry.textContent='Повторить загрузку изображений';retry.hidden=false;}}
-  };
-  // Rich slides load two images at most in parallel; PDF slides load just one.
-  for(let i=0;i<imgs.length&&live(rev);i+=2)await Promise.all(imgs.slice(i,i+2).map(fetchImage));
-  if(!live(rev))return;
-  clearTimeout(slowTimer);stage.setAttribute('aria-busy','false');if(!errors){status.textContent='';retry.hidden=true;}
-  if(slides&&nodes[n].dataset.slideTheme!=='pdf')requestAnimationFrame(()=>{if(live(rev)&&slideOverflow(a)&&!errors)status.textContent='Дополнительное содержимое: прокрутите внутри слайда или текстового блока.';});
+ const pageCount=slides?nodes.length:1,seq=pageSeq,scope=contentScope917(),gen=contentGeneration917;
+ // The current DOM and its object URLs remain untouched until the destination
+ // slide is fully decoded. A detached frame owns its own cancellation and URLs.
+ const frames=new Map();let shown=null,pending=null,retryIndex=0,wanted=0,nav=0,disposed=false,slowTimer=null,prefetchTimer=null,details=null;
+ const active=()=>!disposed&&seq===pageSeq&&root.isConnected&&!!scope&&scope===contentScope917()&&gen===contentGeneration917;
+ const open=()=>active()&&(!details||details.open);
+ const live=f=>open()&&!f.controller.signal.aborted&&frames.get(f.n)===f;
+ function release(f){
+  if(!f)return;
+  if(frames.get(f.n)===f)frames.delete(f.n);
+  f.controller.abort();
+  for(const u of f.urls)URL.revokeObjectURL(u);f.urls.length=0;
+  if(f!==shown)for(const img of f.node?.querySelectorAll('img[data-path]')||[])img.removeAttribute('src');
  }
- prev.onclick=()=>void renderPage(index-1);next.onclick=()=>void renderPage(index+1);retry.onclick=()=>void renderPage(index,true);
- root.append(stage);if(slides){const controls=el('div',null,'slide-reader-controls');controls.append(prev,counter,next);root.append(controls);}root.append(status,retry);
- queueMicrotask(()=>{if(root.isConnected)void renderPage(0);});return root;
+ function discardOthers(keep){for(const [n,f] of [...frames])if(!keep.has(n)&&f!==shown)release(f);}
+ function stopTimers(){clearTimeout(slowTimer);clearTimeout(prefetchTimer);slowTimer=prefetchTimer=null;}
+ const dispose=()=>{disposed=true;nav++;stopTimers();details?.removeEventListener('toggle',onToggle);shown=null;for(const f of [...frames.values()])release(f);pending=null;};
+ pageMediaCleanups9119.add(dispose);
+ function setControls(){
+  const n=shown?.n??0;counter.textContent=(n+1)+' / '+pageCount;
+  prev.disabled=!!pending||!shown||n===0;next.disabled=!!pending||!shown||n===pageCount-1;
+ }
+ function makeFrame(n,manual=false){
+  const existing=frames.get(n);
+  if(existing&&!manual&&!existing.error)return existing;
+  if(existing&&existing!==shown)release(existing);
+  const f={n,node:null,urls:[],controller:new AbortController(),ready:false,error:null,promise:null,method:null};
+  frames.set(n,f);
+  const signal=f.controller.signal;
+  f.promise=(async()=>{
+   try{
+    let a;
+    if(slides){
+     a=nodes[n].cloneNode(true);a.className='lecture-slide rich-lecture';
+     if(a.dataset.slideTheme==='pdf'){
+      const img=a.querySelector('img[data-path]');
+      if(!img)throw Error('В PDF-слайде отсутствует изображение');
+      a.className='pdf-page-fit';a.removeAttribute('data-slide-theme');
+      for(const attr of ['style','width','height'])img.removeAttribute(attr);
+      a.replaceChildren(img);
+     }
+    }else{
+     a=el('div');
+     if(row.rich_body)a.append(...[...clean.childNodes].map(x=>x.cloneNode(true)));else a.textContent=row.body||'';
+    }
+    f.node=a;
+    const imgs=[...a.querySelectorAll('img[data-path]')];
+    let signJob=null;
+    const paths=imgs.map(x=>x.dataset.path);
+    // URLs for the visible slide and its neighbor only; at most one neighboring
+    // slide is actually fetched ahead, and only after the current slide is ready.
+    if(slides&&nodes[n].dataset.slideTheme==='pdf'&&n+1<pageCount){const p=nodes[n+1].querySelector('img[data-path]')?.dataset.path;if(p)paths.push(p);}
+    if(manual)for(const img of imgs){signedMedia9129.delete('vch-lesson-images|'+img.dataset.path);forgetLectureBlob9130(img.dataset.path);}
+    const signed=()=>signJob||(signJob=signedImages9129('vch-lesson-images',[...new Set(paths)],seq,240000));
+    async function fetchImage(img){
+     img.loading='eager';
+     await loadLectureFile9130(img,{signal,live:()=>live(f),signed,urls:f.urls,
+      onFallback:method=>{f.method=method;if(pending===f&&live(f))updateWait(f);},
+      preferBlob:!manual&&lectureBlobCached9130(img.dataset.path),preferProxy:manual||lectureProxyScope9132===scope});
+    }
+    // Existing limit of two images in a rich slide, one in PDF.
+    for(let i=0;i<imgs.length&&live(f);i+=2)await Promise.all(imgs.slice(i,i+2).map(fetchImage));
+    if(!live(f))throw Error('Загрузка слайда отменена');
+    f.ready=true;return f;
+   }catch(e){f.error=e;return f;}
+  })();
+  return f;
+ }
+ function updateWait(f){
+  if(pending!==f||!live(f))return;
+  const title=shown?'Загружаем слайд '+(f.n+1)+'…':'Открываем слайд…';
+  status.textContent=f.method==='proxy'?title+' Резервный сервер.':f.method==='blob'?title+' Прямая загрузка.':title;
+ }
+ function schedulePrefetch(direction=1){
+  clearTimeout(prefetchTimer);
+  if(!slides||!shown||!open()||navigator.connection?.saveData)return;
+  const target=shown.n+direction;
+  if(target<0||target>=pageCount||frames.has(target))return;
+  prefetchTimer=setTimeout(()=>{
+   if(!open()||pending||!shown||shown.n+direction!==target||frames.has(target))return;
+   const f=makeFrame(target);
+   // No repeated background retry on a failed transfer.
+   void f.promise.then(()=>{if(f.error&&pending!==f&&frames.get(f.n)===f)release(f);});
+  },120);
+ }
+ async function request(n,manual=false){
+  if(!open()||n<0||n>=pageCount)return;
+  if(pending&&pending.n===n&&!manual)return;
+  if(shown?.n===n&&!manual&&!pending)return;
+  if(pending&&!manual)return;
+  const version=++nav,prior=shown?.n??n;wanted=n;retryIndex=n;
+  stopTimers();
+  // Never abort/revoke the slide currently displayed. Reuse an already
+  // loading or decoded next frame, without downloading it a second time.
+  if(pending&&pending!==shown)release(pending);
+  pending=null;
+  discardOthers(new Set([n,prior]));
+  let f=frames.get(n);
+  if(f?.error){release(f);f=null;}
+  if(manual&&f&&f!==shown){release(f);f=null;}
+  f=f||makeFrame(n,manual);
+  pending=f;retry.hidden=true;retry.textContent='Повторить загрузку изображений';
+  stage.setAttribute('aria-busy','true');setControls();updateWait(f);
+  if(!f.ready){
+   slowTimer=setTimeout(()=>{if(version===nav&&pending===f&&live(f)){status.textContent='Слайд '+(n+1)+' ещё загружается. '+(shown?'Текущий слайд остаётся на экране.':'Ожидаем изображение.');retry.textContent='Попробовать резервную загрузку';retry.hidden=false;}},7000);
+   await f.promise;
+  }
+  if(version!==nav||!open()||pending!==f)return;
+  clearTimeout(slowTimer);pending=null;stage.setAttribute('aria-busy','false');
+  if(f.error||!f.ready){
+   if(f!==shown)release(f);
+   status.textContent=isLectureAccessDenied9130(f.error)?'Хранилище не подтвердило доступ к слайду. Обновите данные в личном кабинете.':'Не удалось открыть слайд '+(n+1)+': '+friendlyError917(f.error||Error('Изображение недоступно'));
+   retry.textContent='Повторить загрузку изображений';retry.hidden=false;setControls();return;
+  }
+  // Atomic swap: the new element has already loaded and decoded all its
+  // images. The preceding view is never replaced with an empty image.
+  shown=f;stage.replaceChildren(f.node);wanted=n;retry.hidden=true;status.textContent='';setControls();
+  // Keep the immediate previous slide in memory for instant Back. Otherwise
+  // release image URLs; retain only current + adjacent frames per lecture.
+  discardOthers(new Set([n,n-1,n+1]));
+  if(slides&&nodes[n].dataset.slideTheme!=='pdf')requestAnimationFrame(()=>{if(open()&&shown===f&&!pending&&slideOverflow(f.node))status.textContent='Дополнительное содержимое: прокрутите внутри слайда или текстового блока.';});
+  schedulePrefetch(n<prior?-1:1);
+ }
+ function onToggle(){
+  if(!details)return;
+  if(!details.open){
+   nav++;stopTimers();
+   if(pending&&pending!==shown)release(pending);
+   pending=null;discardOthers(new Set(shown?[shown.n]:[]));stage.setAttribute('aria-busy','false');setControls();
+  }else if(active()){
+   if(!shown||wanted!==shown.n)void request(wanted);
+   else{status.textContent='';retry.hidden=true;setControls();schedulePrefetch(1);}
+  }
+ }
+ prev.onclick=()=>{if(shown)void request(shown.n-1);};next.onclick=()=>{if(shown)void request(shown.n+1);};retry.onclick=()=>void request(retryIndex,true);
+ root.append(stage);if(slides){const controls=el('div',null,'slide-reader-controls');controls.append(prev,counter,next);root.append(controls);}root.append(status,retry);setControls();
+ queueMicrotask(()=>{if(!active())return;details=root.closest('details');details?.addEventListener('toggle',onToggle);if(open())void request(0);});return root;
 }
 let pdfModulePromise;
 async function lecturePdfModule(){
