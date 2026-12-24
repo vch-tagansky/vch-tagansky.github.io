@@ -216,7 +216,55 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e7
 .cms-news-feed9123{margin:0 0 24px}.cms-news-feed9123>h2{margin-top:0}.cms-news-list9123{display:grid;gap:16px;max-width:1050px}.cms-news-card9123{background:linear-gradient(145deg,#191d1f,#141819);border:1px solid var(--line);border-radius:5px;padding:22px}.cms-news-date9123{font-size:12px}.cms-pin9123{color:#e4c59b}.cms-news-card9123 h3{font-size:clamp(20px,2.4vw,27px);margin:10px 0 14px}.cms-news-card9123>.muted:last-child{font-size:12px;margin-top:16px}.cms-news-feed9123>button{margin-top:12px}
 @media(max-width:760px){.cms-entry9123{align-items:flex-start;flex-direction:column}.cms-entry-actions9123{width:100%}.cms-doc9123{padding:10px;min-height:250px}.cms-toolbar9123 button,.cms-toolbar9123 select{font-size:11px;padding:4px 6px}.cms-news-card9123{padding:14px}}
 
-</style><link rel="preconnect" href="https://sjzuhmqsrjicfikicluz.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><meta name="portal-version" content="9.1.33">
+
+/* 9.1.34 — stable exam geometry. Fixed slots, independently scrollable long
+   question/answer text, and persistent controls. No question-specific heights. */
+.exam-stable9134 .exam-question-area{
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;
+ --exam-question-height:clamp(78px,11vh,112px);
+ --exam-choice-height:clamp(58px,8.5vh,80px);
+ overflow-anchor:none;
+}
+.exam-stable9134 .exam-position9134{height:22px;line-height:22px;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;font-size:14px}
+.exam-stable9134 .exam-progress{display:block;height:7px;min-height:7px;margin:0;width:100%}
+.exam-stable9134 .exam-draft-row9134{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;align-items:center;
+ height:52px;min-height:52px;min-width:0;
+}
+.exam-stable9134 .exam-draft-status{font-size:12px;line-height:1.35;margin:0;max-height:100%;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+.exam-stable9134 .exam-draft-retry{height:38px;min-height:38px;max-width:100%;font-size:12px;padding:5px 9px;margin:0;white-space:normal}
+.exam-stable9134 .exam-draft-retry[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.exam-stable9134 .exam-question9134{
+ box-sizing:border-box;height:var(--exam-question-height);min-height:var(--exam-question-height);max-height:var(--exam-question-height);
+ overflow:auto;scrollbar-width:thin;scrollbar-gutter:stable;margin:0;padding:3px 4px 3px 0;line-height:1.35;
+ overflow-wrap:anywhere;font-size:clamp(16px,1.9vw,20px);
+}
+.exam-stable9134 .exam-options{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--exam-choice-count,4),var(--exam-choice-height));gap:7px;margin:0;min-width:0}
+.exam-stable9134 .exam-options label{
+ box-sizing:border-box;height:var(--exam-choice-height);min-height:0;min-width:0;margin:0;padding:8px 11px;gap:11px;align-items:center;overflow:hidden;
+}
+.exam-stable9134 .exam-options label[hidden]{display:none!important}
+.exam-stable9134 .exam-option-text9134{flex:1;min-width:0;min-height:0;max-height:100%;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere;line-height:1.35;}
+.exam-stable9134 .exam-answer-hint{height:22px;min-height:22px;max-height:22px;overflow:auto;white-space:normal;margin:0;line-height:22px;font-size:12px}
+.exam-stable9134 .exam-fixed-actions9134{
+ position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:minmax(95px,150px) minmax(0,250px);
+ justify-content:start;align-items:stretch;gap:8px;margin:0;padding:7px 0;background:#1b1e20;min-width:0;
+}
+.exam-stable9134 .exam-fixed-actions9134 button{width:100%;height:46px;min-height:46px;min-width:0;margin:0;padding:7px 9px;white-space:normal;line-height:1.15;}
+.exam-stable9134 .exam-result-check9134[hidden]{display:none!important}
+@media(max-width:850px){
+ .exam-stable9134 .exam-question-area{--exam-question-height:104px;--exam-choice-height:76px}
+}
+@media(max-width:480px){
+ .exam-stable9134 .exam-question-area{gap:7px;--exam-question-height:112px;--exam-choice-height:82px}
+ .exam-stable9134 .exam-position9134{font-size:clamp(11px,3.8vw,14px)}
+ .exam-stable9134 .exam-draft-row9134{height:84px;min-height:84px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 34px;gap:4px}
+ .exam-stable9134 .exam-draft-retry{height:34px;min-height:34px;justify-self:start}
+ .exam-stable9134 .exam-options label{padding:7px 8px;gap:9px}
+ .exam-stable9134 .exam-fixed-actions9134{grid-template-columns:minmax(75px,1fr) minmax(0,2fr)}
+ .exam-stable9134 .exam-fixed-actions9134 button{font-size:13px}
+}
+</style><link rel="preconnect" href="https://sjzuhmqsrjicfikicluz.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><meta name="portal-version" content="9.1.34">
 <style id="portal-v90-style">
 #profile .profile-head{gap:14px;margin-bottom:12px}#profile .profile-head img{width:64px;height:64px;object-fit:cover}#profile h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:0}#profile #details{gap:12px 24px;margin:12px 0 18px}#profile #details div{min-width:0}#profile dd{overflow-wrap:anywhere}#profile .profile-roles{margin:12px 0;padding:8px 12px}#profile .profile-roles summary{cursor:pointer;font-weight:600}#profile .roles{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}#profile .role{font-size:11px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}#staticId:disabled{background:#333638!important;color:#aaa!important;cursor:not-allowed}#staticForm button:disabled{cursor:not-allowed;opacity:.55;background:#555!important;color:#ddd!important}.static-rejected{border-left-color:#d97d75}
 .static-review-table th,.static-review-table td{padding:5px 8px;line-height:1.3}.static-review-table button,.admin-users-table button,.exam-reset-compact button{min-height:28px!important;padding:5px 9px!important;font-size:12px}.static-review-table td:last-child{white-space:normal}.static-review-table td:last-child button{margin:2px}.admin-sticky-wrap{max-height:min(65vh,680px);overflow:auto;position:relative}.admin-users-table{border-collapse:separate;border-spacing:0}.admin-users-table thead th{position:sticky;top:0;z-index:5;background:#27292a}.admin-users-table td,.admin-users-table th{padding:5px 7px;overflow-wrap:anywhere}.exam-reset-compact{padding:10px!important;min-width:0;overflow-wrap:anywhere}.exam-reset-compact h3,.exam-reset-compact h4,.exam-reset-compact p{margin:6px 0;line-height:1.35}.exam-reset-compact .legal-section{padding:8px!important;margin:6px 0;min-width:0}.exam-reset-compact .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.exam-reset-compact .actions span{min-width:0;overflow-wrap:anywhere}
@@ -528,7 +576,7 @@ async function bootstrap917(){
 function missingRpc917(e){return ['PGRST202','42883'].includes(e?.code);}
 function initDiagnostics917(){
  const details=$('diagnostic917'),body=$('diagnosticBody917'),status=el('p','Проверка выполняется только по кнопке.','muted'),list=el('pre',null,'muted');
- const report=()=>['Портал 9.1.33','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
+ const report=()=>['Портал 9.1.34','Соединение: '+(navigator.onLine===false?'нет сети':'браузер в сети'),...diagnostics917.slice(-20).map(x=>x.kind+' '+x.label+' — '+x.ms+' мс · '+x.status)].join('\n');
  const draw=()=>{list.textContent=report();};details.addEventListener('toggle',()=>{if(details.open)draw();});
  const test=portalButton('Проверить соединение',async()=>{
   if(!portalReady){status.textContent='Сначала необходимо подтвердить доступ.';return;}
@@ -1968,19 +2016,57 @@ async function showCourse(c,course,seq,coursePage=null){
  window.addEventListener('online',onOnline);document.addEventListener('visibilitychange',onHidden);
  registerDraftCleanup917(flush=>{clearTimeout(debounceTimer);clearTimeout(retryTimer);if(flush&&live()&&!terminalDraft&&!saving&&queued&&navigator.onLine!==false)void flushDraft();window.removeEventListener('online',onOnline);document.removeEventListener('visibilitychange',onHidden);});
 
+ let examView=null,examRenderedQuestion=-1;
  const draw=()=>{
- box.classList.remove('exam-intro');box.classList.add('exam-running');box.replaceChildren(el('h2',course+' курс · Экзамен'));
- const layout=el('div',null,'exam-running-grid'),main=el('div',null,'exam-question-area'),nav=el('aside',null,'exam-question-nav');box.append(layout);layout.append(main,nav);
- const count=answers.filter(x=>x!==null).length;
- main.append(el('p',`Вопрос ${i+1} из ${total} · Ответов: ${count}`));const progress=el('progress',null,'exam-progress');progress.max=total;progress.value=count;progress.setAttribute('aria-label','Количество ответов');const retry=el('button',terminalDraft?'Сверить черновик с сервером':'Повторить синхронизацию','secondary exam-draft-retry');retry.type='button';retry.hidden=!queued&&!terminalDraft;retry.disabled=saving&&!terminalDraft;retry.onclick=retryDraft;main.append(progress,el('p',saveStatus,'exam-draft-status'),retry,el('h3',a.questions[i].question));
- const opts=el('div',null,'exam-options');a.questions[i].options.forEach((v,j)=>{const l=el('label'),radio=el('input');radio.type='radio';radio.name='course-answer';radio.checked=answers[i]===j+1;radio.disabled=submitting;radio.onchange=()=>{answers[i]=j+1;saveDraft();draw();optsFocus(j);};l.append(radio,el('span',v));opts.append(l);});main.append(opts);
- const optsFocus=j=>box.querySelectorAll('.exam-options input')[j]?.focus({preventScroll:true});
- const hint=el('p',answers[i]===null?'Выберите ответ, чтобы продолжить.':'','exam-answer-hint');hint.setAttribute('role','status');main.append(hint);
- const actions=el('div',null,'actions');
- if(i<total-1){const next=portalButton('Далее',()=>{if(answers[i]===null){hint.textContent='Выберите ответ';return;}i++;saveDraft();draw();},false);next.disabled=answers[i]===null||submitting;actions.append(next);}
- const finish=portalButton('Завершить экзамен',async()=>{if(submitting||answers.some(x=>x===null)||!confirm('Завершить экзамен?'))return;submitting=true;draw();try{const result=await rpc('vch_course_finish',{p_id:a.id,p_answers:answers});if(!result||result.score==null||!Number.isInteger(Number(result.score))||typeof result.passed!=='boolean'||!result.finished_at)throw Error('Сервер не подтвердил итог экзамена');closed=true;clearTimeout(retryTimer);clearTimeout(debounceTimer);queued=null;window.removeEventListener('online',onOnline);document.removeEventListener('visibilitychange',onHidden);localRemove(key);localRemove(legacyKey);if(seq!==pageSeq)return;box.classList.remove('exam-running');box.replaceChildren(el('h2',result.passed?'Сдан':(used+(r.attempt?0:1)>=3?'Не сдан. Все три попытки исчерпаны':'Не сдан. Попытка на сегодня исчерпана'),result.passed?'training-pass':'exam-result'),el('p',`${result.score} из ${total} · ${(result.score/total*100).toLocaleString('ru-RU',{maximumFractionDigits:2})}%`),el('p',new Date(result.finished_at).toLocaleString('ru-RU')));if(!result.passed)appendCourseRetry9116(box,{...result,exam_day:r.attempt?.exam_day,started_at:r.attempt?.started_at,question_count:total},used+(r.attempt?0:1),course,seq);}catch(e){submitting=false;if(seq===pageSeq){draw();$('pageMsg').textContent=friendlyError917(e)+' Проверьте статус экзамена перед повторной отправкой. Несинхронизированные ответы не удалены.';const check=portalButton('Проверить результат',()=>showPage('УБ',course+' курс'));box.querySelector('.exam-question-area')?.append(check);} }},false);finish.disabled=count!==total||submitting;actions.append(finish);main.append(actions);
- nav.append(el('h3','Вопросы 1–'+total));const numbers=el('div',null,'exam-number-grid');nav.append(numbers);for(let n=0;n<total;n++){const answered=answers[n]!==null,b=el('button',String(n+1));b.type='button';b.classList.toggle('answered',answered);b.classList.toggle('current',n===i);b.setAttribute('aria-label',`Вопрос ${n+1}: ${answered?'ответ выбран':'нет ответа'}`);if(n===i)b.setAttribute('aria-current','step');b.disabled=submitting;b.onclick=()=>{if(n>i&&answers[i]===null){hint.textContent='Выберите ответ';return;}const first=answers.indexOf(null);if(n>first&&first>=0&&!answered){hint.textContent='Сначала ответьте на вопрос '+(first+1);return;}i=n;saveDraft();draw();};numbers.append(b);}
- nav.append(el('p',`Отвечено: ${count} / ${total} · Осталось: ${total-count}`,'exam-nav-caption'),el('p','Бронзовый — ответ выбран. Золотая рамка — текущий вопрос.','exam-nav-caption'));
+ // Build the exam UI once. Changing an answer, question or save status never
+ // removes/recreates a focused control, shifts the footer, or changes the layout.
+ if(!examView){
+  box.classList.remove('exam-intro');box.classList.add('exam-running');box.replaceChildren(el('h2',course+' курс · Экзамен'));
+  const layout=el('div',null,'exam-running-grid exam-stable9134'),main=el('div',null,'exam-question-area'),nav=el('aside',null,'exam-question-nav');box.append(layout);layout.append(main,nav);
+  const position=el('p',null,'exam-position9134'),progress=el('progress',null,'exam-progress');progress.max=total;progress.setAttribute('aria-label','Количество ответов');
+  const draftRow=el('div',null,'exam-draft-row9134'),draftStatus=el('p',saveStatus,'exam-draft-status');draftStatus.setAttribute('role','status');
+  const retry=el('button','Повторить синхронизацию','secondary exam-draft-retry');retry.type='button';retry.hidden=true;retry.onclick=retryDraft;draftRow.append(draftStatus,retry);
+  const question=el('h3',null,'exam-question9134');question.tabIndex=0;
+  const opts=el('div',null,'exam-options'),optionViews=[];
+  const maxChoices=Math.max(4,...a.questions.map(q=>q.options.length));opts.style.setProperty('--exam-choice-count',String(maxChoices));
+  for(let j=0;j<maxChoices;j++){
+   const l=el('label'),radio=el('input'),text=el('span',null,'exam-option-text9134');
+   radio.type='radio';radio.name='course-answer';
+   radio.onchange=()=>{if(!live()||submitting||j>=a.questions[i].options.length||!radio.checked)return;answers[i]=j+1;saveDraft();draw();};
+   l.append(radio,text);opts.append(l);optionViews.push({l,radio,text});
+  }
+  const hint=el('p',null,'exam-answer-hint');hint.setAttribute('role','status');
+  const actions=el('div',null,'actions exam-fixed-actions9134');
+  const next=el('button','Далее','gold');next.type='button';
+  next.onclick=()=>{if(!live()||submitting||i>=total-1)return;if(answers[i]===null){hint.textContent='Выберите ответ';return;}i++;saveDraft();draw();};
+  const finish=el('button','Завершить экзамен','gold');finish.type='button';
+  finish.onclick=async()=>{if(!live()||submitting||answers.some(x=>x===null)||!confirm('Завершить экзамен?'))return;submitting=true;draw();try{const result=await rpc('vch_course_finish',{p_id:a.id,p_answers:answers});if(!result||result.score==null||!Number.isInteger(Number(result.score))||typeof result.passed!=='boolean'||!result.finished_at)throw Error('Сервер не подтвердил итог экзамена');closed=true;clearTimeout(retryTimer);clearTimeout(debounceTimer);queued=null;window.removeEventListener('online',onOnline);document.removeEventListener('visibilitychange',onHidden);localRemove(key);localRemove(legacyKey);if(seq!==pageSeq)return;box.classList.remove('exam-running');box.replaceChildren(el('h2',result.passed?'Сдан':(used+(r.attempt?0:1)>=3?'Не сдан. Все три попытки исчерпаны':'Не сдан. Попытка на сегодня исчерпана'),result.passed?'training-pass':'exam-result'),el('p',`${result.score} из ${total} · ${(result.score/total*100).toLocaleString('ru-RU',{maximumFractionDigits:2})}%`),el('p',new Date(result.finished_at).toLocaleString('ru-RU')));if(!result.passed)appendCourseRetry9116(box,{...result,exam_day:r.attempt?.exam_day,started_at:r.attempt?.started_at,question_count:total},used+(r.attempt?0:1),course,seq);}catch(e){submitting=false;if(seq===pageSeq){draw();$('pageMsg').textContent=friendlyError917(e)+' Проверьте статус экзамена перед повторной отправкой. Несинхронизированные ответы не удалены.';examView.check.hidden=false;} }};
+  const check=portalButton('Проверить результат',()=>showPage('УБ',course+' курс'));check.hidden=true;check.classList.add('exam-result-check9134');
+  actions.append(next,finish);main.append(position,progress,draftRow,question,opts,hint,actions,check);
+  nav.append(el('h3','Вопросы 1–'+total));const numbers=el('div',null,'exam-number-grid');nav.append(numbers);
+  const numberViews=[];
+  for(let n=0;n<total;n++){
+   const b=el('button',String(n+1));b.type='button';
+   b.onclick=()=>{if(!live()||submitting)return;const answered=answers[n]!==null;if(n>i&&answers[i]===null){hint.textContent='Выберите ответ';return;}const first=answers.indexOf(null);if(n>first&&first>=0&&!answered){hint.textContent='Сначала ответьте на вопрос '+(first+1);return;}i=n;saveDraft();draw();};
+   numbers.append(b);numberViews.push(b);
+  }
+  const navCount=el('p',null,'exam-nav-caption');nav.append(navCount,el('p','Бронзовый — ответ выбран. Золотая рамка — текущий вопрос.','exam-nav-caption'));
+  examView={position,progress,draftStatus,retry,question,optionViews,hint,next,finish,check,numberViews,navCount};
+ }
+ const v=examView,count=answers.filter(x=>x!==null).length,q=a.questions[i],changed=examRenderedQuestion!==i;
+ v.position.textContent=`Вопрос ${i+1} из ${total} · Ответов: ${count}`;v.progress.value=count;v.draftStatus.textContent=saveStatus;syncDraftControls();
+ if(changed){v.question.textContent=q.question;v.question.scrollTop=0;examRenderedQuestion=i;}
+ v.optionViews.forEach(({l,radio,text},j)=>{
+  const present=j<q.options.length;l.hidden=!present;radio.disabled=submitting||!present;radio.checked=present&&answers[i]===j+1;
+  if(changed){text.textContent=present?q.options[j]:'';text.scrollTop=0;}
+ });
+ if(changed)requestAnimationFrame(()=>{if(!live()||examRenderedQuestion!==i)return;for(const {l,text} of v.optionViews)text.tabIndex=!l.hidden&&text.scrollHeight>text.clientHeight+1?0:-1;});
+ v.hint.textContent=answers[i]===null?'Выберите ответ, чтобы продолжить.':'';
+ // Keep Next in its slot even at the last question. Only its enabled state changes.
+ v.next.disabled=i>=total-1||answers[i]===null||submitting;
+ v.finish.disabled=count!==total||submitting;
+ v.numberViews.forEach((b,n)=>{const answered=answers[n]!==null;b.classList.toggle('answered',answered);b.classList.toggle('current',n===i);b.setAttribute('aria-label',`Вопрос ${n+1}: ${answered?'ответ выбран':'нет ответа'}`);if(n===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.disabled=submitting;});
+ v.navCount.textContent=`Отвечено: ${count} / ${total} · Осталось: ${total-count}`;
  };draw();if(serverOk){if(JSON.stringify(answers)!==JSON.stringify(cleanAnswers(server.answers))||i!==server.question)saveDraft();else updateSaveStatus('Ответы сохранены на сервере');}else if(localOk||old)saveDraft();
  };
  let resumeButton=null;
